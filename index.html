@@ -3,1360 +3,1378 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>现代汉语 · 词汇学 — Từ Vựng Tiếng Trung</title>
+<title>现代汉语 · Văn Tự — Chữ Hán</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   DESIGN SYSTEM — Academic Pastel
+   DESIGN TOKENS
    ============================================================ */
 :root {
-  --primary:       #6C63FF;
-  --primary-light: #EEF0FF;
-  --primary-mid:   #C5C2FF;
-  --accent-teal:   #38B2AC;
-  --accent-peach:  #F6AD55;
-  --accent-rose:   #FC8181;
-  --accent-green:  #68D391;
-  --accent-blue:   #63B3ED;
+  --bg:          #F4F6FB;
+  --surface:     #FFFFFF;
+  --surface-2:   #EEF2FF;
+  --surface-3:   #E8F4FD;
+  --border:      #DDE3F0;
 
-  --bg-main:   #F7F8FC;
-  --bg-card:   #FFFFFF;
-  --bg-lavender: #F0F0FF;
-  --bg-peach:    #FFF5EB;
-  --bg-mint:     #F0FFF8;
-  --bg-sky:      #EBF8FF;
-  --bg-rose:     #FFF5F5;
+  --accent-blue:  #5B8DEF;
+  --accent-teal:  #3DBFA8;
+  --accent-rose:  #E8748A;
+  --accent-amber: #F0A500;
+  --accent-purple:#8B6FD4;
+  --accent-green: #4CAF82;
 
-  --text-dark:  #2D3748;
-  --text-mid:   #4A5568;
-  --text-light: #718096;
-  --text-tiny:  #A0AEC0;
+  --text-primary:   #1A2340;
+  --text-secondary: #4A5568;
+  --text-muted:     #8A96A8;
+  --text-on-accent: #FFFFFF;
 
-  --border:     #E2E8F0;
-  --border-mid: #CBD5E0;
   --radius-sm:  8px;
   --radius-md:  14px;
   --radius-lg:  20px;
   --radius-xl:  28px;
 
-  --shadow-sm: 0 1px 4px rgba(0,0,0,.06);
-  --shadow-md: 0 4px 16px rgba(0,0,0,.08);
-  --shadow-lg: 0 8px 32px rgba(0,0,0,.10);
+  --shadow-sm:  0 2px 8px rgba(91,141,239,.08);
+  --shadow-md:  0 6px 24px rgba(91,141,239,.12);
+  --shadow-lg:  0 12px 40px rgba(91,141,239,.16);
 
   --nav-h: 64px;
-  --tab-h: 52px;
+  --transition: 220ms cubic-bezier(.4,0,.2,1);
 }
 
-/* ── Reset ── */
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
 body {
-  font-family: 'Segoe UI', 'PingFang SC', 'Noto Sans SC', sans-serif;
-  background: var(--bg-main);
-  color: var(--text-dark);
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
   line-height: 1.7;
   min-height: 100vh;
 }
+.hanzi { font-family: 'Noto Serif SC', serif; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
 
 /* ============================================================
-   TOP HEADER
+   SCROLLBAR
    ============================================================ */
-.site-header {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(255,255,255,.95);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-}
-.header-inner {
-  max-width: 960px; margin: 0 auto;
-  padding: 0 20px;
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   height: var(--nav-h);
-  display: flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 24px;
+  gap: 8px;
 }
-.header-logo {
-  font-size: 1.5rem; font-weight: 800;
-  background: linear-gradient(135deg, var(--primary), var(--accent-teal));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  white-space: nowrap;
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  margin-right: 16px; flex-shrink: 0;
 }
-.header-sub {
-  font-size: .78rem; color: var(--text-light);
-  border-left: 2px solid var(--border-mid);
-  padding-left: 14px; line-height: 1.4;
+.nav-brand .logo {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px; font-weight: 700; color: #fff;
 }
-.header-badge {
-  margin-left: auto;
-  background: var(--primary-light);
-  color: var(--primary);
-  font-size: .72rem; font-weight: 700;
-  padding: 4px 10px; border-radius: 20px;
-  white-space: nowrap;
+.nav-brand .brand-text {
+  font-size: 13px; font-weight: 600; color: var(--text-primary);
+  line-height: 1.3;
+}
+.nav-brand .brand-sub {
+  font-size: 11px; color: var(--text-muted); font-weight: 400;
 }
 
-/* ============================================================
-   TAB NAVIGATION
-   ============================================================ */
-.tab-nav {
-  position: sticky; top: var(--nav-h); z-index: 90;
-  background: rgba(255,255,255,.97);
-  backdrop-filter: blur(8px);
-  border-bottom: 2px solid var(--border);
-  overflow-x: auto;
+.nav-tabs {
+  display: flex; align-items: center; gap: 4px;
+  overflow-x: auto; flex: 1;
   scrollbar-width: none;
 }
-.tab-nav::-webkit-scrollbar { display: none; }
-.tab-list {
-  max-width: 960px; margin: 0 auto;
-  padding: 0 12px;
-  display: flex; gap: 2px;
-  height: var(--tab-h);
-  align-items: flex-end;
+.nav-tabs::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px; font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer; white-space: nowrap;
+  transition: all var(--transition);
+  border: none; background: none;
+  position: relative;
 }
-.tab-btn {
-  flex-shrink: 0;
-  padding: 10px 16px 12px;
-  border: none; background: none; cursor: pointer;
-  font-size: .82rem; font-weight: 600;
-  color: var(--text-light);
-  border-bottom: 3px solid transparent;
-  transition: all .2s;
-  white-space: nowrap;
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+.nav-tab:hover { background: var(--surface-2); color: var(--accent-blue); }
+.nav-tab.active {
+  background: var(--accent-blue);
+  color: #fff;
 }
-.tab-btn:hover { color: var(--primary); background: var(--primary-light); }
-.tab-btn.active {
-  color: var(--primary);
-  border-bottom-color: var(--primary);
-  background: var(--primary-light);
+.nav-tab .tab-icon { font-size: 15px; }
+.nav-tab .tab-badge {
+  font-size: 10px; background: rgba(255,255,255,.3);
+  padding: 1px 5px; border-radius: 99px;
 }
-.tab-btn .tab-num {
-  display: inline-block;
-  background: var(--primary-mid);
-  color: var(--primary);
-  font-size: .65rem; font-weight: 800;
-  padding: 1px 6px; border-radius: 10px;
-  margin-right: 5px;
+.nav-tab.active .tab-badge { background: rgba(255,255,255,.35); }
+
+/* Mobile hamburger */
+.nav-toggle {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 8px; margin-left: auto;
+  background: none; border: none;
 }
-.tab-btn.active .tab-num { background: var(--primary); color: #fff; }
+.nav-toggle span {
+  display: block; width: 22px; height: 2px;
+  background: var(--text-primary); border-radius: 2px;
+  transition: all var(--transition);
+}
+
+/* Mobile nav drawer */
+.nav-drawer {
+  display: none;
+  position: fixed; top: var(--nav-h); left: 0; right: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  z-index: 99;
+  flex-direction: column; gap: 4px;
+}
+.nav-drawer.open { display: flex; }
+.nav-drawer .nav-tab { justify-content: flex-start; }
 
 /* ============================================================
-   MAIN LAYOUT
+   LAYOUT
    ============================================================ */
-.main-wrap {
-  max-width: 960px; margin: 0 auto;
-  padding: 32px 20px 80px;
+.page-wrapper {
+  padding-top: calc(var(--nav-h) + 32px);
+  padding-bottom: 80px;
 }
-.section-panel { display: none; }
-.section-panel.active { display: block; }
+.section {
+  display: none;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+  animation: fadeUp .35s ease both;
+}
+.section.active { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 
 /* ============================================================
-   SECTION HERO
+   SECTION HEADER
    ============================================================ */
-.section-hero {
-  background: linear-gradient(135deg, var(--primary-light) 0%, var(--bg-mint) 100%);
-  border-radius: var(--radius-xl);
-  padding: 32px 36px;
-  margin-bottom: 32px;
-  border: 1px solid var(--primary-mid);
-  position: relative; overflow: hidden;
+.section-header {
+  margin-bottom: 36px;
 }
-.section-hero::before {
-  content: attr(data-hanzi);
-  position: absolute; right: 24px; top: 50%; transform: translateY(-50%);
-  font-size: 6rem; font-weight: 900; opacity: .07;
-  color: var(--primary); line-height: 1;
-  pointer-events: none;
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--accent-blue);
+  margin-bottom: 10px;
 }
-.hero-tag {
-  display: inline-block;
-  background: var(--primary); color: #fff;
-  font-size: .72rem; font-weight: 700;
-  padding: 3px 12px; border-radius: 20px;
-  margin-bottom: 10px; letter-spacing: .05em;
+.section-eyebrow::before {
+  content: ''; display: block;
+  width: 20px; height: 2px;
+  background: var(--accent-blue); border-radius: 2px;
 }
-.hero-title {
-  font-size: 1.7rem; font-weight: 800;
-  color: var(--text-dark); margin-bottom: 6px;
+.section-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 700; line-height: 1.25;
+  color: var(--text-primary);
+  margin-bottom: 12px;
 }
-.hero-title .hanzi { color: var(--primary); }
-.hero-pinyin { font-size: .9rem; color: var(--primary); font-style: italic; margin-bottom: 8px; }
-.hero-desc { font-size: .92rem; color: var(--text-mid); max-width: 560px; }
+.section-title span { color: var(--accent-blue); }
+.section-desc {
+  font-size: 15px; color: var(--text-secondary);
+  max-width: 620px; line-height: 1.8;
+}
 
 /* ============================================================
    CARDS
    ============================================================ */
 .card {
-  background: var(--bg-card);
+  background: var(--surface);
   border-radius: var(--radius-lg);
-  padding: 24px 28px;
-  margin-bottom: 20px;
   border: 1px solid var(--border);
+  padding: 28px;
   box-shadow: var(--shadow-sm);
-  transition: box-shadow .2s, transform .2s;
+  transition: box-shadow var(--transition), transform var(--transition);
 }
-.card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
-
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
 .card-title {
-  font-size: 1.05rem; font-weight: 700;
-  color: var(--text-dark); margin-bottom: 14px;
+  font-size: 16px; font-weight: 700;
+  color: var(--text-primary); margin-bottom: 10px;
   display: flex; align-items: center; gap: 8px;
 }
 .card-title .icon {
-  width: 30px; height: 30px; border-radius: 8px;
+  width: 32px; height: 32px; border-radius: var(--radius-sm);
   display: flex; align-items: center; justify-content: center;
-  font-size: 1rem; flex-shrink: 0;
+  font-size: 16px; flex-shrink: 0;
 }
-.icon-purple { background: var(--primary-light); }
-.icon-teal   { background: #E6FFFA; }
-.icon-peach  { background: #FFFAF0; }
-.icon-rose   { background: var(--bg-rose); }
-.icon-green  { background: var(--bg-mint); }
-.icon-blue   { background: var(--bg-sky); }
+.card p { font-size: 14px; color: var(--text-secondary); line-height: 1.8; }
 
-/* ── Colored card variants ── */
-.card-lavender { background: var(--bg-lavender); border-color: var(--primary-mid); }
-.card-peach    { background: var(--bg-peach);    border-color: #FBD38D; }
-.card-mint     { background: var(--bg-mint);     border-color: #9AE6B4; }
-.card-sky      { background: var(--bg-sky);      border-color: #90CDF4; }
-.card-rose     { background: var(--bg-rose);     border-color: #FEB2B2; }
+/* Accent card variants */
+.card-blue  { border-top: 3px solid var(--accent-blue);  }
+.card-teal  { border-top: 3px solid var(--accent-teal);  }
+.card-rose  { border-top: 3px solid var(--accent-rose);  }
+.card-amber { border-top: 3px solid var(--accent-amber); }
+.card-purple{ border-top: 3px solid var(--accent-purple);}
+.card-green { border-top: 3px solid var(--accent-green); }
 
-/* ============================================================
-   VOCAB CHIP — 汉字 + pīnyīn + nghĩa
-   ============================================================ */
-.vocab-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 12px; margin-top: 12px;
-}
-.vocab-chip {
-  background: var(--bg-card);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 12px 14px;
-  text-align: center;
-  transition: all .2s; cursor: default;
-  position: relative;
-}
-.vocab-chip:hover {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-light);
-  transform: translateY(-2px);
-}
-.vc-hanzi {
-  font-size: 1.4rem; font-weight: 700;
-  color: var(--text-dark); display: block; margin-bottom: 2px;
-}
-.vc-pinyin {
-  font-size: .75rem; color: var(--primary);
-  font-style: italic; display: block; margin-bottom: 4px;
-}
-.vc-viet {
-  font-size: .72rem; color: var(--text-mid);
-  display: block; line-height: 1.3;
-}
+.icon-blue   { background: #EEF4FF; color: var(--accent-blue);   }
+.icon-teal   { background: #E6FAF7; color: var(--accent-teal);   }
+.icon-rose   { background: #FEF0F3; color: var(--accent-rose);   }
+.icon-amber  { background: #FFF8E6; color: var(--accent-amber);  }
+.icon-purple { background: #F3EFFF; color: var(--accent-purple); }
+.icon-green  { background: #EDFAF3; color: var(--accent-green);  }
 
 /* ============================================================
-   DEFINITION BOX
+   HERO BANNER
    ============================================================ */
-.def-box {
-  background: var(--bg-lavender);
-  border-left: 4px solid var(--primary);
+.hero-banner {
+  background: linear-gradient(135deg, #5B8DEF 0%, #8B6FD4 60%, #3DBFA8 100%);
+  border-radius: var(--radius-xl);
+  padding: 40px 36px;
+  color: #fff;
+  margin-bottom: 36px;
+  position: relative; overflow: hidden;
+}
+.hero-banner::before {
+  content: '文';
+  font-family: 'Noto Serif SC', serif;
+  font-size: 200px; font-weight: 700;
+  position: absolute; right: -20px; top: -40px;
+  opacity: .08; line-height: 1; pointer-events: none;
+}
+.hero-banner h1 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 700; margin-bottom: 10px;
+}
+.hero-banner p {
+  font-size: 15px; opacity: .88; max-width: 520px; line-height: 1.8;
+}
+.hero-tags {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px;
+}
+.hero-tag {
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 99px;
+  padding: 4px 14px; font-size: 12px; font-weight: 500;
+}
+
+/* ============================================================
+   HIGHLIGHT BOX
+   ============================================================ */
+.highlight-box {
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent-blue);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  padding: 14px 18px;
-  margin: 12px 0;
-  font-size: .9rem; color: var(--text-mid);
+  padding: 18px 22px;
+  margin: 20px 0;
+  font-size: 14px; color: var(--text-secondary);
 }
-.def-box strong { color: var(--primary); }
-
-/* ============================================================
-   EXAMPLE SENTENCE
-   ============================================================ */
-.example {
-  background: var(--bg-sky);
-  border-radius: var(--radius-md);
-  padding: 12px 16px;
-  margin: 8px 0;
-  font-size: .88rem;
+.highlight-box strong { color: var(--text-primary); }
+.highlight-box.amber {
+  background: #FFFBF0; border-left-color: var(--accent-amber);
 }
-.ex-zh { color: var(--text-dark); font-weight: 600; margin-bottom: 2px; }
-.ex-py { color: var(--accent-teal); font-style: italic; font-size: .82rem; margin-bottom: 2px; }
-.ex-vn { color: var(--text-mid); font-size: .82rem; }
+.highlight-box.teal {
+  background: #F0FDFB; border-left-color: var(--accent-teal);
+}
+.highlight-box.rose {
+  background: #FFF5F7; border-left-color: var(--accent-rose);
+}
 
 /* ============================================================
    COMPARISON TABLE
    ============================================================ */
-.cmp-table {
+.compare-table {
   width: 100%; border-collapse: collapse;
-  font-size: .88rem; margin-top: 12px;
+  font-size: 14px; margin: 20px 0;
+  border-radius: var(--radius-md); overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
-.cmp-table th {
-  background: var(--primary);
-  color: #fff; font-weight: 700;
-  padding: 10px 14px; text-align: left;
+.compare-table th {
+  background: var(--accent-blue); color: #fff;
+  padding: 12px 16px; text-align: left; font-weight: 600;
 }
-.cmp-table th:first-child { border-radius: var(--radius-sm) 0 0 0; }
-.cmp-table th:last-child  { border-radius: 0 var(--radius-sm) 0 0; }
-.cmp-table td {
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
+.compare-table th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+.compare-table th:last-child  { border-radius: 0 var(--radius-sm) 0 0; }
+.compare-table td {
+  padding: 11px 16px; border-bottom: 1px solid var(--border);
+  background: var(--surface); vertical-align: top;
 }
-.cmp-table tr:nth-child(even) td { background: var(--bg-lavender); }
-.cmp-table tr:last-child td { border-bottom: none; }
-.cmp-table .zh { font-weight: 700; color: var(--text-dark); }
-.cmp-table .py { color: var(--primary); font-style: italic; font-size: .82rem; }
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:nth-child(even) td { background: var(--surface-2); }
+.compare-table .hanzi-cell {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px; font-weight: 600; color: var(--accent-blue);
+}
 
 /* ============================================================
-   STRUCTURE DIAGRAM (词的结构)
+   PINYIN DISPLAY
    ============================================================ */
-.struct-grid {
+.pinyin-block {
+  display: inline-flex; flex-direction: column;
+  align-items: center; gap: 2px;
+  margin: 0 4px;
+}
+.pinyin-block .py {
+  font-size: 11px; color: var(--accent-blue);
+  font-weight: 500; letter-spacing: .02em;
+}
+.pinyin-block .hz {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 22px; font-weight: 600; color: var(--text-primary);
+}
+.pinyin-block .vn {
+  font-size: 10px; color: var(--text-muted);
+}
+
+.hanzi-row {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  align-items: flex-end; padding: 16px 0;
+}
+
+/* ============================================================
+   SECTION 1 — 汉字的性质
+   ============================================================ */
+.nature-intro {
+  background: linear-gradient(135deg, #EEF4FF 0%, #F3EFFF 100%);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 28px;
+  border: 1px solid #DDE3F0;
+}
+.nature-intro .big-hanzi {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 64px; font-weight: 700;
+  color: var(--accent-blue); opacity: .15;
+  float: right; line-height: 1; margin: -8px 0 0 16px;
+}
+.nature-intro h2 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 20px; font-weight: 700; margin-bottom: 10px;
+}
+.nature-intro p { font-size: 14px; color: var(--text-secondary); line-height: 1.9; }
+
+.system-compare {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px; margin-top: 16px;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px; margin: 24px 0;
 }
-.struct-card {
+.sys-card {
   border-radius: var(--radius-md);
-  padding: 18px 20px;
-  border: 1.5px solid var(--border);
-  background: var(--bg-card);
-  transition: all .2s;
+  padding: 20px;
+  text-align: center;
 }
-.struct-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-.sc-header {
-  display: flex; align-items: center; gap: 10px;
-  margin-bottom: 12px;
+.sys-card.phonetic {
+  background: linear-gradient(135deg, #FFF5F7, #FEE8EC);
+  border: 1px solid #F5C6CE;
 }
-.sc-num {
-  width: 28px; height: 28px; border-radius: 50%;
+.sys-card.logographic {
+  background: linear-gradient(135deg, #EEF4FF, #E4EDFF);
+  border: 1px solid #C5D5F5;
+}
+.sys-card .sys-icon { font-size: 36px; margin-bottom: 10px; }
+.sys-card h3 {
+  font-size: 15px; font-weight: 700; margin-bottom: 6px;
+}
+.sys-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+.sys-card .examples {
+  margin-top: 12px; display: flex; flex-wrap: wrap;
+  gap: 6px; justify-content: center;
+}
+.sys-card .ex-tag {
+  background: rgba(255,255,255,.7);
+  border-radius: 99px; padding: 3px 10px;
+  font-size: 12px; font-weight: 500;
+}
+
+.feature-list {
+  list-style: none; display: flex; flex-direction: column; gap: 12px;
+  margin: 16px 0;
+}
+.feature-list li {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 14px; color: var(--text-secondary);
+}
+.feature-list li .bullet {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent-blue); color: #fff;
   display: flex; align-items: center; justify-content: center;
-  font-size: .8rem; font-weight: 800; flex-shrink: 0;
+  font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
 }
-.sc-title { font-size: .95rem; font-weight: 700; }
-.sc-pinyin { font-size: .75rem; color: var(--text-light); font-style: italic; }
-.sc-desc { font-size: .83rem; color: var(--text-mid); margin-bottom: 10px; line-height: 1.5; }
-.sc-examples {
-  display: flex; flex-wrap: wrap; gap: 6px;
+.feature-list li strong { color: var(--text-primary); }
+
+/* ============================================================
+   SECTION 2 — TIMELINE
+   ============================================================ */
+.timeline {
+  position: relative;
+  padding: 8px 0;
+  margin: 32px 0;
 }
-.sc-ex-chip {
-  background: var(--bg-main);
+.timeline::before {
+  content: '';
+  position: absolute; left: 28px; top: 0; bottom: 0;
+  width: 2px; background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple), var(--accent-teal));
+  border-radius: 2px;
+}
+.tl-item {
+  display: flex; gap: 20px;
+  margin-bottom: 32px;
+  position: relative;
+}
+.tl-dot {
+  width: 58px; height: 58px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 22px; font-weight: 700; color: #fff;
+  flex-shrink: 0; position: relative; z-index: 1;
+  box-shadow: 0 4px 16px rgba(0,0,0,.15);
+}
+.tl-content {
+  flex: 1; background: var(--surface);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 3px 10px;
-  font-size: .8rem;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
 }
-.sc-ex-chip .zh { font-weight: 700; color: var(--text-dark); }
-.sc-ex-chip .py { color: var(--primary); font-size: .72rem; margin-left: 3px; }
+.tl-content:hover { box-shadow: var(--shadow-md); }
+.tl-era {
+  font-size: 11px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.tl-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 20px; font-weight: 700; margin-bottom: 8px;
+}
+.tl-subtitle {
+  font-size: 13px; color: var(--text-muted); margin-bottom: 12px;
+}
+.tl-body { font-size: 14px; color: var(--text-secondary); line-height: 1.85; }
+.tl-chars {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-top: 14px; padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.tl-char-item {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px; min-width: 52px;
+}
+.tl-char-item .ancient {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 20px; font-weight: 600;
+}
+.tl-char-item .modern {
+  font-size: 10px; color: var(--text-muted);
+}
+.tl-tag {
+  display: inline-block;
+  background: var(--surface-2); border-radius: 99px;
+  padding: 3px 10px; font-size: 11px; font-weight: 600;
+  margin-top: 8px; margin-right: 4px;
+}
 
-/* Color variants for struct cards */
-.sc-1 { border-color: #C5C2FF; background: #F5F4FF; }
-.sc-1 .sc-num { background: var(--primary); color: #fff; }
-.sc-2 { border-color: #9AE6B4; background: #F0FFF8; }
-.sc-2 .sc-num { background: var(--accent-green); color: #fff; }
-.sc-3 { border-color: #90CDF4; background: #EBF8FF; }
-.sc-3 .sc-num { background: var(--accent-blue); color: #fff; }
-.sc-4 { border-color: #FBD38D; background: #FFFAF0; }
-.sc-4 .sc-num { background: var(--accent-peach); color: #fff; }
-.sc-5 { border-color: #FEB2B2; background: #FFF5F5; }
-.sc-5 .sc-num { background: var(--accent-rose); color: #fff; }
-.sc-6 { border-color: #B2F5EA; background: #E6FFFA; }
-.sc-6 .sc-num { background: var(--accent-teal); color: #fff; }
+/* Script evolution chart */
+.evolution-chart {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin: 28px 0;
+  box-shadow: var(--shadow-sm);
+}
+.evo-header {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  color: #fff; padding: 16px 24px;
+  font-weight: 700; font-size: 15px;
+  display: flex; align-items: center; gap: 8px;
+}
+.evo-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 13px;
+}
+.evo-table th {
+  background: var(--surface-2);
+  padding: 10px 14px; text-align: center;
+  font-weight: 600; color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.evo-table td {
+  padding: 12px 14px; text-align: center;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.evo-table tr:last-child td { border-bottom: none; }
+.evo-table .script-name {
+  font-weight: 700; color: var(--text-primary);
+  text-align: left; font-size: 14px;
+}
+.evo-table .script-hanzi {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 22px; font-weight: 600; color: var(--accent-blue);
+}
+.evo-table .period-tag {
+  background: var(--surface-2); border-radius: 99px;
+  padding: 3px 10px; font-size: 11px; font-weight: 600;
+  color: var(--text-secondary); white-space: nowrap;
+}
+.evo-table tr:hover td { background: var(--surface-2); }
 
-/* ============================================================
-   TIP / NOTE BOX
-   ============================================================ */
+/* Tip box */
 .tip-box {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: #FFFBF0;
+  border: 1px solid #F5E0A0;
   border-radius: var(--radius-md);
-  padding: 14px 18px;
-  margin: 14px 0;
-  font-size: .87rem;
-  display: flex; gap: 10px; align-items: flex-start;
+  padding: 16px 20px;
+  margin: 20px 0;
+  font-size: 14px;
 }
-.tip-box .tip-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
-.tip-box .tip-body { color: var(--text-mid); line-height: 1.6; }
-.tip-box .tip-body strong { color: var(--text-dark); }
-.tip-warn  { background: #FFFBEB; border: 1px solid #F6E05E; }
-.tip-info  { background: var(--bg-sky); border: 1px solid #90CDF4; }
-.tip-good  { background: var(--bg-mint); border: 1px solid #9AE6B4; }
-.tip-error { background: var(--bg-rose); border: 1px solid #FEB2B2; }
+.tip-box .tip-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+.tip-box .tip-body { color: var(--text-secondary); line-height: 1.8; }
+.tip-box .tip-body strong { color: var(--text-primary); }
+
+.error-box {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: #FFF5F7;
+  border: 1px solid #F5C6CE;
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin: 20px 0;
+  font-size: 14px;
+}
+.error-box .tip-icon { font-size: 22px; flex-shrink: 0; }
+.error-box .tip-body { color: var(--text-secondary); line-height: 1.8; }
+.error-box .tip-body strong { color: var(--accent-rose); }
 
 /* ============================================================
-   SECTION DIVIDER
+   PROGRESS INDICATOR
    ============================================================ */
-.sec-divider {
-  display: flex; align-items: center; gap: 12px;
-  margin: 28px 0 20px;
+.progress-bar {
+  display: flex; gap: 6px; margin-bottom: 32px;
+  flex-wrap: wrap;
 }
-.sec-divider-line { flex: 1; height: 1px; background: var(--border); }
-.sec-divider-label {
-  font-size: .78rem; font-weight: 700;
-  color: var(--text-light); letter-spacing: .08em;
-  text-transform: uppercase; white-space: nowrap;
-}
-
-/* ============================================================
-   PROGRESS PILL
-   ============================================================ */
-.progress-row {
-  display: flex; flex-wrap: wrap; gap: 8px;
-  margin-bottom: 24px;
-}
-.prog-pill {
-  background: var(--bg-card);
-  border: 1.5px solid var(--border);
-  border-radius: 20px;
-  padding: 6px 14px;
-  font-size: .78rem; font-weight: 600;
-  color: var(--text-mid);
+.prog-step {
   display: flex; align-items: center; gap: 6px;
-  cursor: pointer; transition: all .2s;
+  font-size: 12px; font-weight: 500; color: var(--text-muted);
 }
-.prog-pill:hover, .prog-pill.active {
-  background: var(--primary-light);
-  border-color: var(--primary);
-  color: var(--primary);
+.prog-step .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border);
 }
-.prog-pill .dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--border-mid);
-}
-.prog-pill.active .dot { background: var(--primary); }
-
-/* ============================================================
-   HIGHLIGHT INLINE
-   ============================================================ */
-.hl-purple { background: var(--primary-light); color: var(--primary); padding: 1px 6px; border-radius: 4px; font-weight: 700; }
-.hl-teal   { background: #E6FFFA; color: #2C7A7B; padding: 1px 6px; border-radius: 4px; font-weight: 700; }
-.hl-peach  { background: #FFFAF0; color: #C05621; padding: 1px 6px; border-radius: 4px; font-weight: 700; }
-.hl-rose   { background: var(--bg-rose); color: #C53030; padding: 1px 6px; border-radius: 4px; font-weight: 700; }
-.hl-green  { background: var(--bg-mint); color: #276749; padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+.prog-step.done .dot { background: var(--accent-teal); }
+.prog-step.active .dot { background: var(--accent-blue); }
+.prog-step.done { color: var(--accent-teal); }
+.prog-step.active { color: var(--accent-blue); font-weight: 600; }
+.prog-sep { color: var(--border); font-size: 12px; }
 
 /* ============================================================
    RESPONSIVE
    ============================================================ */
-@media (max-width: 640px) {
-  .header-inner { gap: 8px; }
-  .header-logo  { font-size: 1.2rem; }
-  .header-sub   { display: none; }
-  .section-hero { padding: 22px 20px; }
-  .hero-title   { font-size: 1.3rem; }
-  .section-hero::before { font-size: 4rem; }
-  .card         { padding: 18px 16px; }
-  .struct-grid  { grid-template-columns: 1fr; }
-  .vocab-grid   { grid-template-columns: repeat(2, 1fr); }
-  .main-wrap    { padding: 20px 12px 60px; }
-  .tab-btn      { padding: 8px 12px 10px; font-size: .76rem; }
+@media (max-width: 680px) {
+  .nav-tabs { display: none; }
+  .nav-toggle { display: flex; }
+  .nav-brand .brand-sub { display: none; }
+
+  .system-compare { grid-template-columns: 1fr; }
+  .card-grid { grid-template-columns: 1fr; }
+
+  .timeline::before { left: 22px; }
+  .tl-dot { width: 46px; height: 46px; font-size: 18px; }
+  .tl-content { padding: 16px 18px; }
+
+  .hero-banner { padding: 28px 22px; }
+  .hero-banner::before { font-size: 120px; }
+
+  .section { padding: 0 14px; }
+  .card { padding: 20px; }
 }
 
-/* ============================================================
-   SCROLL ANIMATION
-   ============================================================ */
-.fade-in {
-  opacity: 0; transform: translateY(16px);
-  transition: opacity .4s ease, transform .4s ease;
-}
-.fade-in.visible { opacity: 1; transform: translateY(0); }
-
-/* ============================================================
-   FOOTER
-   ============================================================ */
-.site-footer {
-  text-align: center; padding: 24px;
-  font-size: .78rem; color: var(--text-tiny);
-  border-top: 1px solid var(--border);
-  margin-top: 40px;
+@media (max-width: 420px) {
+  .evo-table { font-size: 12px; }
+  .evo-table .script-hanzi { font-size: 18px; }
 }
 </style>
 </head>
 <body>
 
-<!-- ══════════════════════════════════════════════════════════
-     HEADER
-══════════════════════════════════════════════════════════ -->
-<header class="site-header">
-  <div class="header-inner">
-    <div class="header-logo">现代汉语 · 词汇</div>
-    <div class="header-sub">Từ Vựng Tiếng Trung Hiện Đại<br>Chương 3 — Giáo trình đại học</div>
-    <div class="header-badge">📚 Phase 1</div>
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="logo">文</div>
+    <div>
+      <div class="brand-text">现代汉语</div>
+      <div class="brand-sub">Chương: Văn Tự</div>
+    </div>
   </div>
-</header>
 
-<!-- ══════════════════════════════════════════════════════════
-     TAB NAVIGATION
-══════════════════════════════════════════════════════════ -->
-<nav class="tab-nav" role="navigation">
-  <div class="tab-list">
-    <button class="tab-btn active" onclick="switchTab('s1')" data-tab="s1">
-      <span class="tab-num">1</span>词汇学 Tổng quan
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" onclick="showSection('s1', this)">
+      <span class="tab-icon">🔤</span> Bản chất chữ Hán
     </button>
-    <button class="tab-btn" onclick="switchTab('s2')" data-tab="s2">
-      <span class="tab-num">2</span>词的结构 Cấu tạo từ
+    <button class="nav-tab" onclick="showSection('s2', this)">
+      <span class="tab-icon">📜</span> Lịch sử tiến hóa
     </button>
-    <button class="tab-btn" onclick="switchTab('s3')" data-tab="s3">
-      <span class="tab-num">3</span>词义 Nghĩa từ
+    <button class="nav-tab" onclick="showSection('s3', this)">
+      <span class="tab-icon">🧩</span> Lục Thư
+      <span class="tab-badge">Sắp ra</span>
     </button>
-    <button class="tab-btn" onclick="switchTab('s4')" data-tab="s4">
-      <span class="tab-num">4</span>词义变化 Biến đổi nghĩa
+    <button class="nav-tab" onclick="showSection('s4', this)">
+      <span class="tab-icon">📐</span> Chuẩn hóa
+      <span class="tab-badge">Sắp ra</span>
     </button>
-    <button class="tab-btn" onclick="switchTab('s5')" data-tab="s5">
-      <span class="tab-num">5</span>词汇构成 Thành phần
-    </button>
-    <button class="tab-btn" onclick="switchTab('s6')" data-tab="s6">
-      <span class="tab-num">6</span>熟语 Thành ngữ
+    <button class="nav-tab" onclick="showSection('s5', this)">
+      <span class="tab-icon">🎯</span> Luyện tập
+      <span class="tab-badge">Sắp ra</span>
     </button>
   </div>
+
+  <button class="nav-toggle" id="navToggle" onclick="toggleDrawer()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
-<!-- ══════════════════════════════════════════════════════════
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="navDrawer">
+  <button class="nav-tab active" onclick="showSection('s1', this, true)">
+    <span class="tab-icon">🔤</span> Bản chất chữ Hán
+  </button>
+  <button class="nav-tab" onclick="showSection('s2', this, true)">
+    <span class="tab-icon">📜</span> Lịch sử tiến hóa
+  </button>
+  <button class="nav-tab" onclick="showSection('s3', this, true)">
+    <span class="tab-icon">🧩</span> Lục Thư
+  </button>
+  <button class="nav-tab" onclick="showSection('s4', this, true)">
+    <span class="tab-icon">📐</span> Chuẩn hóa
+  </button>
+  <button class="nav-tab" onclick="showSection('s5', this, true)">
+    <span class="tab-icon">🎯</span> Luyện tập
+  </button>
+</div>
+
+<!-- ============================================================
      MAIN CONTENT
-══════════════════════════════════════════════════════════ -->
-<main class="main-wrap">
+     ============================================================ -->
+<div class="page-wrapper">
 
-<!-- ╔══════════════════════════════════════════════════════╗
-     ║  SECTION 1 — 词汇和词汇学                            ║
-     ╚══════════════════════════════════════════════════════╝ -->
-<div id="s1" class="section-panel active">
+  <!-- ==================== SECTION 1 ==================== -->
+  <section class="section active" id="s1">
 
-  <div class="section-hero" data-hanzi="词">
-    <div class="hero-tag">第一节 · Section 1</div>
-    <div class="hero-title"><span class="hanzi">词汇</span>和<span class="hanzi">词汇学</span></div>
-    <div class="hero-pinyin">cí huì hé cí huì xué</div>
-    <div class="hero-desc">Từ vựng là gì? Từ vựng học nghiên cứu điều gì? Phân biệt <strong>词</strong> và <strong>语素</strong> — nền tảng để hiểu toàn bộ hệ thống từ tiếng Trung.</div>
-  </div>
-
-  <!-- Khái niệm cơ bản -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-purple">🔑</span>
-      Khái niệm cốt lõi
+    <div class="section-header">
+      <div class="section-eyebrow">Chương 2 · 现代汉语</div>
+      <h1 class="section-title">
+        <span class="hanzi">汉字的性质</span><br>
+        Bản chất của chữ Hán
+      </h1>
+      <p class="section-desc">
+        Chữ Hán là gì? Nó thuộc loại hệ thống chữ viết nào? Tại sao nó khác biệt hoàn toàn so với chữ cái Latin hay chữ Quốc ngữ của tiếng Việt?
+      </p>
     </div>
 
-    <div class="def-box">
-      <strong>词汇 (cí huì)</strong> — Từ vựng: Toàn bộ tập hợp các từ và ngữ cố định trong một ngôn ngữ, hoặc trong một tác phẩm / lĩnh vực cụ thể.
-    </div>
-    <div class="def-box" style="border-color: var(--accent-teal); background: var(--bg-mint);">
-      <strong>词汇学 (cí huì xué)</strong> — Từ vựng học: Ngành ngôn ngữ học chuyên nghiên cứu từ vựng — nguồn gốc, cấu tạo, nghĩa, sự biến đổi và hệ thống từ vựng.
+    <!-- Hero -->
+    <div class="hero-banner">
+      <div class="big-hanzi">字</div>
+      <h1>汉字 — Hệ thống chữ viết độc đáo nhất thế giới</h1>
+      <p>Chữ Hán là hệ thống chữ viết <strong>biểu ý kết hợp biểu âm</strong> — mỗi ký tự mang đồng thời hình dạng, âm đọc và ý nghĩa. Đây là hệ thống chữ viết cổ đại duy nhất còn được sử dụng rộng rãi đến ngày nay.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">📅 Hơn 3.000 năm lịch sử</span>
+        <span class="hero-tag">📊 ~50.000+ ký tự tổng cộng</span>
+        <span class="hero-tag">🌏 1,4 tỷ người sử dụng</span>
+        <span class="hero-tag">🏛️ Biểu ý + Biểu âm</span>
+      </div>
     </div>
 
-    <div class="tip-box tip-warn">
+    <!-- Định nghĩa -->
+    <div class="card card-blue" style="margin-bottom:20px;">
+      <div class="card-title">
+        <div class="icon icon-blue">📖</div>
+        Định nghĩa cốt lõi
+      </div>
+      <p>
+        <strong>汉字 (Hànzì)</strong> là hệ thống chữ viết ghi lại tiếng Hán. Mỗi chữ Hán là một <strong>đơn vị tối thiểu</strong> mang ba thuộc tính không thể tách rời:
+      </p>
+      <div class="hanzi-row" style="margin-top:16px;">
+        <div class="pinyin-block">
+          <span class="py">xíng</span>
+          <span class="hz">形</span>
+          <span class="vn">Hình dạng</span>
+        </div>
+        <div style="font-size:24px; color:var(--border); align-self:center;">+</div>
+        <div class="pinyin-block">
+          <span class="py">yīn</span>
+          <span class="hz">音</span>
+          <span class="vn">Âm đọc</span>
+        </div>
+        <div style="font-size:24px; color:var(--border); align-self:center;">+</div>
+        <div class="pinyin-block">
+          <span class="py">yì</span>
+          <span class="hz">义</span>
+          <span class="vn">Ý nghĩa</span>
+        </div>
+        <div style="font-size:24px; color:var(--border); align-self:center;">=</div>
+        <div class="pinyin-block">
+          <span class="py">hànzì</span>
+          <span class="hz">汉字</span>
+          <span class="vn">Chữ Hán</span>
+        </div>
+      </div>
+      <div class="highlight-box" style="margin-top:16px; margin-bottom:0;">
+        <strong>Lưu ý sư phạm:</strong> Khác với chữ cái Latin (chỉ ghi âm), mỗi chữ Hán là một <em>khối ý nghĩa độc lập</em>. Người học cần ghi nhớ cả ba yếu tố hình–âm–nghĩa cùng lúc.
+      </div>
+    </div>
+
+    <!-- So sánh hệ thống chữ viết -->
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-title">
+        <div class="icon icon-purple">🌐</div>
+        Phân loại hệ thống chữ viết thế giới
+      </div>
+      <p style="margin-bottom:16px;">Trên thế giới có hai loại hệ thống chữ viết chính. Hiểu sự khác biệt này giúp bạn định vị chữ Hán trong bức tranh ngôn ngữ học toàn cầu:</p>
+
+      <div class="system-compare">
+        <div class="sys-card phonetic">
+          <div class="sys-icon">🔤</div>
+          <h3>Chữ biểu âm<br><small style="font-weight:400; font-size:12px;">表音文字 (biǎoyīn wénzì)</small></h3>
+          <p>Ký tự ghi lại <strong>âm thanh</strong> của ngôn ngữ. Không mang nghĩa trực tiếp — phải biết ngôn ngữ mới hiểu.</p>
+          <div class="examples">
+            <span class="ex-tag">🇻🇳 Quốc ngữ</span>
+            <span class="ex-tag">🇬🇧 Latin</span>
+            <span class="ex-tag">🇯🇵 Hiragana</span>
+            <span class="ex-tag">🇰🇷 Hangul</span>
+          </div>
+        </div>
+        <div class="sys-card logographic">
+          <div class="sys-icon">🀄</div>
+          <h3>Chữ biểu ý–âm<br><small style="font-weight:400; font-size:12px;">意音文字 (yìyīn wénzì)</small></h3>
+          <p>Ký tự mang cả <strong>ý nghĩa lẫn âm đọc</strong>. Nhiều chữ có thể đoán nghĩa qua hình dạng dù không biết cách đọc.</p>
+          <div class="examples">
+            <span class="ex-tag">🇨🇳 Chữ Hán</span>
+            <span class="ex-tag">🏛️ Chữ Ai Cập cổ</span>
+            <span class="ex-tag">🗿 Chữ Maya</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <div class="tip-body">
+          <strong>Mẹo ghi nhớ:</strong> Hãy nghĩ đến chữ <span class="hanzi" style="font-size:18px; color:var(--accent-blue);">山</span> (shān – núi). Nhìn vào hình dạng, bạn thấy ngay ba đỉnh núi. Đây chính là đặc trưng <em>biểu ý</em> của chữ Hán — hình dạng gợi lên ý nghĩa.
+        </div>
+      </div>
+    </div>
+
+    <!-- Đặc điểm nổi bật -->
+    <div class="card card-teal" style="margin-bottom:20px;">
+      <div class="card-title">
+        <div class="icon icon-teal">⭐</div>
+        5 đặc điểm nổi bật của chữ Hán
+      </div>
+      <ul class="feature-list">
+        <li>
+          <span class="bullet">1</span>
+          <div><strong>Hình–Âm–Nghĩa thống nhất:</strong> Mỗi chữ là một đơn vị hoàn chỉnh mang đủ ba yếu tố, không thể tách rời như chữ cái.</div>
+        </li>
+        <li>
+          <span class="bullet">2</span>
+          <div><strong>Độc lập với âm thanh:</strong> Người nói tiếng Quảng Đông, Phúc Kiến, Thượng Hải đọc khác nhau nhưng đều hiểu cùng một văn bản chữ Hán.</div>
+        </li>
+        <li>
+          <span class="bullet">3</span>
+          <div><strong>Đơn tiết–đơn hình:</strong> Mỗi chữ Hán thường tương ứng với một âm tiết (syllable) và chiếm một ô vuông đều nhau khi viết.</div>
+        </li>
+        <li>
+          <span class="bullet">4</span>
+          <div><strong>Số lượng lớn:</strong> Từ điển <em>Khang Hi</em> (康熙字典) ghi hơn 47.000 chữ; thực tế giao tiếp hàng ngày chỉ cần ~3.500 chữ thông dụng.</div>
+        </li>
+        <li>
+          <span class="bullet">5</span>
+          <div><strong>Tính kế thừa lịch sử:</strong> Người Trung Quốc hiện đại có thể đọc văn bản 2.000 năm tuổi — điều hiếm thấy ở bất kỳ ngôn ngữ nào khác.</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Lỗi người Việt hay gặp -->
+    <div class="error-box">
       <span class="tip-icon">⚠️</span>
       <div class="tip-body">
-        <strong>Lỗi người Việt hay mắc:</strong> Nhầm lẫn <span class="hl-purple">词汇</span> (toàn bộ vốn từ) với <span class="hl-teal">词</span> (một từ đơn lẻ). Ví dụ: "Tôi học được nhiều <em>词汇</em>" ✅ — không nói "Tôi học được nhiều <em>词</em>" khi muốn nói về số lượng từ đã học.
+        <strong>Lỗi người Việt thường gặp:</strong> Nhiều học viên nhầm tưởng chữ Hán là "chữ tượng hình thuần túy" — tức là mỗi chữ đều vẽ hình ảnh thực tế. Thực ra chỉ khoảng <strong>4% chữ Hán</strong> là tượng hình (象形). Phần lớn (~80%) là chữ <strong>hình thanh</strong> (形声) — có bộ phận chỉ nghĩa và bộ phận chỉ âm. Hiểu đúng điều này sẽ giúp bạn học nhanh hơn rất nhiều!
       </div>
     </div>
-  </div>
 
-  <!-- Phân biệt 词 vs 语素 -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-teal">⚖️</span>
-      Phân biệt: <span class="hl-purple">词 cí</span> vs <span class="hl-teal">语素 yǔsù</span>
+    <!-- Bảng so sánh -->
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-title">
+        <div class="icon icon-amber">📊</div>
+        So sánh: Chữ Hán vs Chữ Quốc ngữ (tiếng Việt)
+      </div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Tiêu chí</th>
+            <th>Chữ Hán (汉字)</th>
+            <th>Chữ Quốc ngữ (Việt)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Loại hệ thống</strong></td>
+            <td>Biểu ý–âm (意音文字)</td>
+            <td>Biểu âm (表音文字)</td>
+          </tr>
+          <tr>
+            <td><strong>Đơn vị cơ bản</strong></td>
+            <td>Chữ (字) = hình + âm + nghĩa</td>
+            <td>Chữ cái (字母) = chỉ ghi âm</td>
+          </tr>
+          <tr>
+            <td><strong>Số ký tự</strong></td>
+            <td>~50.000 (dùng thường: 3.500)</td>
+            <td>29 chữ cái + dấu thanh</td>
+          </tr>
+          <tr>
+            <td><strong>Đọc không biết nghĩa?</strong></td>
+            <td>Có thể đọc nhưng không hiểu</td>
+            <td>Đọc được = hiểu âm (chưa chắc nghĩa)</td>
+          </tr>
+          <tr>
+            <td><strong>Nhận biết qua hình?</strong></td>
+            <td>✅ Nhiều chữ gợi ý nghĩa qua hình</td>
+            <td>❌ Không thể đoán nghĩa qua hình</td>
+          </tr>
+          <tr>
+            <td><strong>Vùng phương ngữ</strong></td>
+            <td>Dùng chung dù phát âm khác nhau</td>
+            <td>Gắn chặt với một cách phát âm</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
-    <table class="cmp-table">
-      <thead>
-        <tr>
-          <th>Tiêu chí</th>
-          <th>词 (Từ)</th>
-          <th>语素 (Hình vị)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Định nghĩa</td>
-          <td>Đơn vị ngôn ngữ <strong>nhỏ nhất có thể dùng độc lập</strong></td>
-          <td>Đơn vị <strong>nhỏ nhất có nghĩa</strong> trong ngôn ngữ</td>
-        </tr>
-        <tr>
-          <td>Dùng độc lập?</td>
-          <td class="zh">✅ Có thể</td>
-          <td class="zh">❌ Thường không</td>
-        </tr>
-        <tr>
-          <td>Ví dụ</td>
-          <td><span class="zh">人 rén</span> — người<br><span class="zh">学习 xuéxí</span> — học tập</td>
-          <td><span class="zh">学 xué</span> (học)<br><span class="zh">习 xí</span> (luyện tập)</td>
-        </tr>
-        <tr>
-          <td>Quan hệ</td>
-          <td colspan="2">Từ được tạo thành từ một hoặc nhiều hình vị (语素)</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="tip-box tip-info" style="margin-top:14px;">
-      <span class="tip-icon">💡</span>
-      <div class="tip-body">
-        <strong>Mẹo nhớ:</strong> 语素 giống như "viên gạch" — có nghĩa nhưng chưa thành "ngôi nhà". 词 là "ngôi nhà" — có thể dùng độc lập trong câu.
+    <!-- Số liệu thực tế -->
+    <div class="card-grid">
+      <div class="card card-blue">
+        <div class="card-title">
+          <div class="icon icon-blue">📈</div>
+          Số chữ cần học
+        </div>
+        <p>
+          <strong style="font-size:28px; color:var(--accent-blue);">3.500</strong><br>
+          chữ thông dụng nhất (《现代汉语常用字表》) đủ để đọc báo, sách phổ thông.<br><br>
+          <strong style="font-size:22px; color:var(--accent-purple);">7.000</strong><br>
+          chữ trong bộ tiêu chuẩn GB2312 (dùng trong máy tính).
+        </p>
+      </div>
+      <div class="card card-teal">
+        <div class="card-title">
+          <div class="icon icon-teal">🎯</div>
+          Mục tiêu thực tế
+        </div>
+        <p>
+          <strong>HSK 1–2:</strong> ~300 chữ<br>
+          <strong>HSK 3–4:</strong> ~1.200 chữ<br>
+          <strong>HSK 5–6:</strong> ~2.500 chữ<br>
+          <strong>Đọc báo thoải mái:</strong> ~3.500 chữ<br><br>
+          <em style="color:var(--text-muted);">Học 10 chữ/ngày → đạt HSK4 trong 4 tháng!</em>
+        </p>
+      </div>
+      <div class="card card-rose">
+        <div class="card-title">
+          <div class="icon icon-rose">🔍</div>
+          Phân bố theo loại
+        </div>
+        <p>
+          <strong>~80%</strong> chữ Hán là <em>hình thanh</em> (形声)<br>
+          <strong>~4%</strong> là <em>tượng hình</em> (象形)<br>
+          <strong>~3%</strong> là <em>chỉ sự</em> (指事)<br>
+          <strong>~13%</strong> là <em>hội ý</em> (会意) và các loại khác<br><br>
+          <em style="color:var(--text-muted);">→ Học bộ thủ (部首) là chiến lược tối ưu!</em>
+        </p>
       </div>
     </div>
-  </div>
 
-  <!-- Phân loại 语素 -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-green">🧩</span>
-      Phân loại 语素 (Hình vị)
+  </section>
+
+  <!-- ==================== SECTION 2 ==================== -->
+  <section class="section" id="s2">
+
+    <div class="section-header">
+      <div class="section-eyebrow">Chương 3 · Mục 1 · 现代汉语</div>
+      <h1 class="section-title">
+        <span class="hanzi">汉字的历史演变</span><br>
+        Lịch sử tiến hóa của chữ Hán
+      </h1>
+      <p class="section-desc">
+        Từ những vết khắc trên xương thú 3.000 năm trước đến chữ in trên màn hình bạn đang đọc — hành trình của chữ Hán là một trong những câu chuyện kỳ diệu nhất của văn minh nhân loại.
+      </p>
     </div>
 
-    <div class="struct-grid">
-      <div class="struct-card sc-1">
-        <div class="sc-header">
-          <div class="sc-num">1</div>
+    <!-- Overview banner -->
+    <div class="hero-banner" style="background: linear-gradient(135deg, #3D5A80 0%, #5B8DEF 50%, #3DBFA8 100%); margin-bottom:32px;">
+      <div class="big-hanzi" style="opacity:.1;">史</div>
+      <h1>3.000+ năm tiến hóa không ngừng</h1>
+      <p>Chữ Hán trải qua 6 giai đoạn phát triển lớn, từ hình vẽ thô sơ đến hệ thống ký tự chuẩn hóa hiện đại. Mỗi giai đoạn phản ánh một thời đại lịch sử và nhu cầu xã hội khác nhau.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">甲骨文 ~1300 TCN</span>
+        <span class="hero-tag">金文 ~1100 TCN</span>
+        <span class="hero-tag">篆书 ~221 TCN</span>
+        <span class="hero-tag">隶书 ~200 TCN</span>
+        <span class="hero-tag">楷书 ~200 SCN</span>
+        <span class="hero-tag">简化字 1956</span>
+      </div>
+    </div>
+
+    <!-- Evolution overview table -->
+    <div class="evolution-chart">
+      <div class="evo-header">
+        📊 Bảng tổng quan: Các giai đoạn tiến hóa chữ Hán
+      </div>
+      <table class="evo-table">
+        <thead>
+          <tr>
+            <th>Tên chữ</th>
+            <th>Hán tự</th>
+            <th>Thời kỳ</th>
+            <th>Ví dụ (chữ 人)</th>
+            <th>Đặc điểm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="script-name">Giáp cốt văn</td>
+            <td class="script-hanzi">甲骨文</td>
+            <td><span class="period-tag">~1300–1046 TCN</span></td>
+            <td class="script-hanzi" style="color:var(--accent-rose);">𠂉</td>
+            <td style="font-size:12px; text-align:left;">Khắc trên xương thú, mai rùa; hình vẽ thô, góc cạnh</td>
+          </tr>
+          <tr>
+            <td class="script-name">Kim văn</td>
+            <td class="script-hanzi">金文</td>
+            <td><span class="period-tag">~1100–221 TCN</span></td>
+            <td class="script-hanzi" style="color:var(--accent-amber);">𠂉</td>
+            <td style="font-size:12px; text-align:left;">Đúc trên đồ đồng; nét tròn hơn, trang trọng hơn</td>
+          </tr>
+          <tr>
+            <td class="script-name">Tiểu triện</td>
+            <td class="script-hanzi">小篆</td>
+            <td><span class="period-tag">~221–206 TCN</span></td>
+            <td class="script-hanzi" style="color:var(--accent-purple);">人</td>
+            <td style="font-size:12px; text-align:left;">Tần Thủy Hoàng thống nhất chữ viết; nét đều, cân đối</td>
+          </tr>
+          <tr>
+            <td class="script-name">Lệ thư</td>
+            <td class="script-hanzi">隶书</td>
+            <td><span class="period-tag">~206 TCN–220 SCN</span></td>
+            <td class="script-hanzi" style="color:var(--accent-teal);">人</td>
+            <td style="font-size:12px; text-align:left;">Viết nhanh hơn; nét ngang có "đuôi" đặc trưng (波磔)</td>
+          </tr>
+          <tr>
+            <td class="script-name">Khải thư</td>
+            <td class="script-hanzi">楷书</td>
+            <td><span class="period-tag">~200 SCN – nay</span></td>
+            <td class="script-hanzi" style="color:var(--accent-blue);">人</td>
+            <td style="font-size:12px; text-align:left;">Chuẩn mực hiện đại; vuông vắn, rõ ràng, dễ học</td>
+          </tr>
+          <tr>
+            <td class="script-name">Giản thể</td>
+            <td class="script-hanzi">简化字</td>
+            <td><span class="period-tag">1956 – nay</span></td>
+            <td class="script-hanzi" style="color:var(--accent-green);">人</td>
+            <td style="font-size:12px; text-align:left;">Cải cách CHND Trung Hoa; giảm số nét, dễ viết hơn</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Timeline chi tiết -->
+    <h2 style="font-family:'Noto Serif SC',serif; font-size:20px; margin:32px 0 20px; color:var(--text-primary);">
+      🕰️ Hành trình chi tiết qua từng thời đại
+    </h2>
+
+    <div class="timeline">
+
+      <!-- 1. Giáp cốt văn -->
+      <div class="tl-item">
+        <div class="tl-dot" style="background: linear-gradient(135deg, #E8748A, #C0392B);">甲</div>
+        <div class="tl-content">
+          <div class="tl-era">Thương triều · ~1300–1046 TCN</div>
+          <div class="tl-title">甲骨文 — Giáp Cốt Văn</div>
+          <div class="tl-subtitle">Jiǎgǔwén · Chữ khắc trên xương và mai rùa</div>
+          <div class="tl-body">
+            <p>Đây là hệ thống chữ viết Hán cổ nhất được phát hiện, dùng để <strong>ghi chép lời bói toán</strong> của các vua nhà Thương. Các thầy bói sẽ khắc câu hỏi lên mai rùa hoặc xương bò, sau đó hơ lửa và đọc các vết nứt để đoán điềm lành dữ.</p>
+            <br>
+            <p>Chữ giáp cốt có hình dạng <strong>gần với hình vẽ thực tế</strong> — chữ 日 (mặt trời) trông như vòng tròn có chấm giữa, chữ 山 (núi) trông như ba đỉnh nhọn. Đây là giai đoạn chữ Hán còn mang tính <em>tượng hình</em> rõ nét nhất.</p>
+          </div>
+          <div class="tl-chars">
+            <div class="tl-char-item">
+              <span class="ancient" style="color:var(--accent-rose);">日</span>
+              <span class="modern">rì · mặt trời</span>
+            </div>
+            <div class="tl-char-item">
+              <span class="ancient" style="color:var(--accent-rose);">月</span>
+              <span class="modern">yuè · mặt trăng</span>
+            </div>
+            <div class="tl-char-item">
+              <span class="ancient" style="color:var(--accent-rose);">山</span>
+              <span class="modern">shān · núi</span>
+            </div>
+            <div class="tl-char-item">
+              <span class="ancient" style="color:var(--accent-rose);">水</span>
+              <span class="modern">shuǐ · nước</span>
+            </div>
+            <div class="tl-char-item">
+              <span class="ancient" style="color:var(--accent-rose);">人</span>
+              <span class="modern">rén · người</span>
+            </div>
+          </div>
           <div>
-            <div class="sc-title">自由语素</div>
-            <div class="sc-pinyin">zìyóu yǔsù — Hình vị tự do</div>
+            <span class="tl-tag">📍 Phát hiện năm 1899</span>
+            <span class="tl-tag">📊 ~4.500 chữ khác nhau</span>
+            <span class="tl-tag">🏛️ Địa điểm: An Dương, Hà Nam</span>
           </div>
         </div>
-        <div class="sc-desc">Có thể dùng độc lập như một từ, hoặc kết hợp tự do với hình vị khác.</div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">人</span><span class="py">rén</span></span>
-          <span class="sc-ex-chip"><span class="zh">走</span><span class="py">zǒu</span></span>
-          <span class="sc-ex-chip"><span class="zh">好</span><span class="py">hǎo</span></span>
-          <span class="sc-ex-chip"><span class="zh">大</span><span class="py">dà</span></span>
-        </div>
       </div>
 
-      <div class="struct-card sc-2">
-        <div class="sc-header">
-          <div class="sc-num">2</div>
+      <!-- 2. Kim văn -->
+      <div class="tl-item">
+        <div class="tl-dot" style="background: linear-gradient(135deg, #F0A500, #E67E22);">金</div>
+        <div class="tl-content">
+          <div class="tl-era">Tây Chu – Xuân Thu · ~1100–221 TCN</div>
+          <div class="tl-title">金文 — Kim Văn</div>
+          <div class="tl-subtitle">Jīnwén · Chữ đúc trên đồ đồng</div>
+          <div class="tl-body">
+            <p>Kim văn (còn gọi là <strong>钟鼎文 Chung Đỉnh Văn</strong>) được đúc hoặc khắc trên các đồ vật bằng đồng như chuông, vạc, bình. Đây là chữ viết của tầng lớp quý tộc, dùng để <strong>ghi lại chiến công, sắc phong, giao ước</strong>.</p>
+            <br>
+            <p>So với giáp cốt văn, kim văn có nét <strong>tròn và đầy đặn hơn</strong>, ít góc cạnh hơn. Một số chữ bắt đầu trở nên <em>trừu tượng hóa</em> — xa dần hình ảnh thực tế ban đầu.</p>
+          </div>
+          <div class="tl-chars">
+            <div class="tl-char-item">
+              <span class="ancient" style="color:var(--accent-amber);">王</span>
+              <span class="modern">wáng · vua</span>
+            </div>
+            <div class="tl-char-item">
+              <span class="ancient" style="color:var(--accent-amber);">天</span>
+              <span class="modern">tiān · trời</span>
+            </div>
+            <div class="tl-char-item">
+              <span class="ancient" style="color:var(--accent-amber);">马</span>
+              <span class="modern">mǎ · ngựa</span>
+            </div>
+            <div class="tl-char-item">
+              <span class="ancient" style="color:var(--accent-amber);">鱼</span>
+              <span class="modern">yú · cá</span>
+            </div>
+          </div>
           <div>
-            <div class="sc-title">半自由语素</div>
-            <div class="sc-pinyin">bàn zìyóu yǔsù — Hình vị bán tự do</div>
+            <span class="tl-tag">📊 ~3.000 chữ được ghi nhận</span>
+            <span class="tl-tag">🏺 Vật liệu: Đồng thanh</span>
           </div>
         </div>
-        <div class="sc-desc">Có thể kết hợp tự do nhưng không dùng độc lập một mình.</div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">民</span><span class="py">mín</span></span>
-          <span class="sc-ex-chip"><span class="zh">军</span><span class="py">jūn</span></span>
-          <span class="sc-ex-chip"><span class="zh">书</span><span class="py">shū</span></span>
-        </div>
       </div>
 
-      <div class="struct-card sc-3">
-        <div class="sc-header">
-          <div class="sc-num">3</div>
+      <!-- 3. Tiểu triện -->
+      <div class="tl-item">
+        <div class="tl-dot" style="background: linear-gradient(135deg, #8B6FD4, #6C3483);">篆</div>
+        <div class="tl-content">
+          <div class="tl-era">Tần triều · ~221–206 TCN</div>
+          <div class="tl-title">小篆 — Tiểu Triện</div>
+          <div class="tl-subtitle">Xiǎozhuàn · Chữ triện nhỏ — chữ viết thống nhất đầu tiên</div>
+          <div class="tl-body">
+            <p>Đây là <strong>cuộc cải cách chữ viết vĩ đại nhất</strong> trong lịch sử Trung Quốc. Sau khi thống nhất sáu nước, Tần Thủy Hoàng ra lệnh cho thừa tướng <strong>Lý Tư (李斯)</strong> chuẩn hóa chữ viết toàn quốc theo kiểu tiểu triện.</p>
+            <br>
+            <p>Tiểu triện có đặc điểm: nét <strong>đều và cân đối</strong>, hình dạng <strong>thon dài</strong>, các đường cong mượt mà. Đây là bước ngoặt quan trọng — lần đầu tiên toàn Trung Quốc dùng chung một hệ thống chữ viết.</p>
+          </div>
+          <div class="highlight-box" style="margin-top:14px; margin-bottom:0;">
+            <strong>Ý nghĩa lịch sử:</strong> "Thư đồng văn" (书同文) — sách viết cùng một loại chữ — là một trong Tam Thống nhất của Tần Thủy Hoàng, cùng với thống nhất đo lường và tiền tệ. Điều này tạo nền tảng cho sự thống nhất văn hóa Trung Hoa kéo dài hàng nghìn năm.
+          </div>
           <div>
-            <div class="sc-title">不自由语素</div>
-            <div class="sc-pinyin">bù zìyóu yǔsù — Hình vị bất tự do</div>
+            <span class="tl-tag">👑 Tần Thủy Hoàng · 221 TCN</span>
+            <span class="tl-tag">✍️ Lý Tư thiết kế</span>
+            <span class="tl-tag">📜 Dùng trên bia đá, con dấu</span>
           </div>
         </div>
-        <div class="sc-desc">Không thể dùng độc lập, chỉ xuất hiện trong từ ghép cố định.</div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">初</span><span class="py">chū</span></span>
-          <span class="sc-ex-chip"><span class="zh">第</span><span class="py">dì</span></span>
-          <span class="sc-ex-chip"><span class="zh">阿</span><span class="py">ā</span></span>
-          <span class="sc-ex-chip"><span class="zh">者</span><span class="py">zhě</span></span>
-        </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Phân loại từ theo số lượng hình vị -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-peach">📊</span>
-      Phân loại từ theo số lượng 语素
-    </div>
-
-    <table class="cmp-table">
-      <thead>
-        <tr><th>Loại từ</th><th>Số 语素</th><th>Ví dụ</th><th>Nghĩa</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span class="hl-purple">单纯词 dānchún cí</span><br><small>Từ đơn thuần</small></td>
-          <td style="text-align:center">1</td>
-          <td class="zh">人 rén / 山 shān / 跑 pǎo</td>
-          <td>người / núi / chạy</td>
-        </tr>
-        <tr>
-          <td><span class="hl-teal">合成词 héchéng cí</span><br><small>Từ ghép</small></td>
-          <td style="text-align:center">≥ 2</td>
-          <td class="zh">学习 xuéxí / 电话 diànhuà</td>
-          <td>học tập / điện thoại</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="sec-divider"><div class="sec-divider-line"></div><div class="sec-divider-label">Từ đơn thuần đặc biệt</div><div class="sec-divider-line"></div></div>
-
-    <div class="vocab-grid">
-      <div class="vocab-chip">
-        <span class="vc-hanzi">葡萄</span>
-        <span class="vc-pinyin">pú táo</span>
-        <span class="vc-viet">nho (2 âm tiết, 1 hình vị)</span>
-      </div>
-      <div class="vocab-chip">
-        <span class="vc-hanzi">蜘蛛</span>
-        <span class="vc-pinyin">zhī zhū</span>
-        <span class="vc-viet">nhện (từ láy âm)</span>
-      </div>
-      <div class="vocab-chip">
-        <span class="vc-hanzi">芙蓉</span>
-        <span class="vc-pinyin">fú róng</span>
-        <span class="vc-viet">hoa phù dung</span>
-      </div>
-      <div class="vocab-chip">
-        <span class="vc-hanzi">沙发</span>
-        <span class="vc-pinyin">shā fā</span>
-        <span class="vc-viet">sofa (từ ngoại lai)</span>
-      </div>
-      <div class="vocab-chip">
-        <span class="vc-hanzi">巧克力</span>
-        <span class="vc-pinyin">qiǎo kè lì</span>
-        <span class="vc-viet">chocolate</span>
-      </div>
-      <div class="vocab-chip">
-        <span class="vc-hanzi">马虎</span>
-        <span class="vc-pinyin">mǎ hu</span>
-        <span class="vc-viet">cẩu thả, qua loa</span>
-      </div>
-    </div>
-
-    <div class="tip-box tip-good" style="margin-top:14px;">
-      <span class="tip-icon">✅</span>
-      <div class="tip-body">
-        <strong>Lưu ý quan trọng:</strong> Từ như <span class="hl-purple">葡萄</span>, <span class="hl-purple">蜘蛛</span> tuy có 2 chữ nhưng là <strong>单纯词</strong> vì mỗi chữ không mang nghĩa độc lập — tách ra thì vô nghĩa!
-      </div>
-    </div>
-  </div>
-
-  <!-- Đối tượng nghiên cứu từ vựng học -->
-  <div class="card card-mint fade-in">
-    <div class="card-title">
-      <span class="icon icon-green">🎯</span>
-      词汇学 nghiên cứu những gì?
-    </div>
-    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:12px; margin-top:8px;">
-      <div style="background:#fff; border-radius:12px; padding:14px; border:1px solid #9AE6B4;">
-        <div style="font-size:1.4rem; margin-bottom:6px;">🔤</div>
-        <div style="font-weight:700; font-size:.9rem; margin-bottom:4px;">Cấu tạo từ</div>
-        <div style="font-size:.8rem; color:var(--text-mid);">词的结构 — Từ được tạo ra như thế nào?</div>
-      </div>
-      <div style="background:#fff; border-radius:12px; padding:14px; border:1px solid #9AE6B4;">
-        <div style="font-size:1.4rem; margin-bottom:6px;">💬</div>
-        <div style="font-weight:700; font-size:.9rem; margin-bottom:4px;">Nghĩa của từ</div>
-        <div style="font-size:.8rem; color:var(--text-mid);">词义 — Từ mang nghĩa gì, nghĩa thay đổi ra sao?</div>
-      </div>
-      <div style="background:#fff; border-radius:12px; padding:14px; border:1px solid #9AE6B4;">
-        <div style="font-size:1.4rem; margin-bottom:6px;">🌐</div>
-        <div style="font-weight:700; font-size:.9rem; margin-bottom:4px;">Thành phần từ vựng</div>
-        <div style="font-size:.8rem; color:var(--text-mid);">词汇构成 — Từ cơ bản, từ ngoại lai, từ địa phương...</div>
-      </div>
-      <div style="background:#fff; border-radius:12px; padding:14px; border:1px solid #9AE6B4;">
-        <div style="font-size:1.4rem; margin-bottom:6px;">📖</div>
-        <div style="font-weight:700; font-size:.9rem; margin-bottom:4px;">Thành ngữ & tục ngữ</div>
-        <div style="font-size:.8rem; color:var(--text-mid);">熟语 — Thành ngữ, quán ngữ, tục ngữ...</div>
-      </div>
-    </div>
-  </div>
-
-</div><!-- /s1 -->
-
-
-<!-- ╔══════════════════════════════════════════════════════╗
-     ║  SECTION 2 — 词的结构 (Cấu tạo từ)                  ║
-     ╚══════════════════════════════════════════════════════╝ -->
-<div id="s2" class="section-panel">
-
-  <div class="section-hero" data-hanzi="构">
-    <div class="hero-tag">第二节 · Section 2</div>
-    <div class="hero-title"><span class="hanzi">词的结构</span></div>
-    <div class="hero-pinyin">cí de jiégòu — Cấu tạo từ</div>
-    <div class="hero-desc">Từ ghép (合成词) trong tiếng Trung được tạo thành theo <strong>6 kiểu cấu tạo</strong> chính. Đây là kiến thức nền tảng để đoán nghĩa từ mới và mở rộng vốn từ hiệu quả.</div>
-  </div>
-
-  <!-- Tổng quan 6 kiểu -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-purple">🗺️</span>
-      Tổng quan 6 kiểu cấu tạo từ ghép (合成词)
-    </div>
-    <div class="progress-row">
-      <span class="prog-pill active" onclick="showStruct('all')"><span class="dot"></span>Tất cả</span>
-      <span class="prog-pill" onclick="showStruct('lianhe')"><span class="dot"></span>联合式</span>
-      <span class="prog-pill" onclick="showStruct('pianzhen')"><span class="dot"></span>偏正式</span>
-      <span class="prog-pill" onclick="showStruct('buchong')"><span class="dot"></span>补充式</span>
-      <span class="prog-pill" onclick="showStruct('dongbin')"><span class="dot"></span>动宾式</span>
-      <span class="prog-pill" onclick="showStruct('zhuwei')"><span class="dot"></span>主谓式</span>
-      <span class="prog-pill" onclick="showStruct('chongdie')"><span class="dot"></span>重叠式</span>
-    </div>
-
-    <div class="struct-grid" id="struct-grid">
-
-      <!-- 1. 联合式 -->
-      <div class="struct-card sc-1" data-type="lianhe">
-        <div class="sc-header">
-          <div class="sc-num">1</div>
-          <div>
-            <div class="sc-title">联合式 liánhé shì</div>
-            <div class="sc-pinyin">Kiểu liên hợp (đẳng lập)</div>
+      <!-- 4. Lệ thư -->
+      <div class="tl-item">
+        <div class="tl-dot" style="background: linear-gradient(135deg, #3DBFA8, #1A8A76);">隶</div>
+        <div class="tl-content">
+          <div class="tl-era">Hán triều · ~206 TCN – 220 SCN</div>
+          <div class="tl-title">隶书 — Lệ Thư</div>
+          <div class="tl-subtitle">Lìshū · Chữ lệ — bước ngoặt từ hình vẽ sang ký hiệu</div>
+          <div class="tl-body">
+            <p>Lệ thư ra đời từ nhu cầu <strong>viết nhanh hơn</strong> trong công việc hành chính. Các quan lại (隶 = nô lệ, người hầu) cần ghi chép nhiều nên đơn giản hóa triện thư thành lệ thư.</p>
+            <br>
+            <p>Đặc điểm nổi bật: nét ngang có <strong>"đuôi" cong lên</strong> (波磔 bōzhé), hình chữ <strong>dẹt ngang</strong> thay vì thon dài. Đây là <em>bước ngoặt quan trọng nhất</em> trong lịch sử chữ Hán — chữ chính thức thoát khỏi hình vẽ, trở thành ký hiệu trừu tượng.</p>
+          </div>
+          <div class="tip-box" style="margin-top:14px; margin-bottom:0;">
+            <span class="tip-icon">🔑</span>
+            <div class="tip-body">
+              <strong>Khái niệm quan trọng — 隶变 (Lệ biến):</strong> Quá trình chuyển từ triện thư sang lệ thư được gọi là "lệ biến". Đây là ranh giới giữa <em>chữ cổ</em> (古文字) và <em>chữ hiện đại</em> (今文字). Sau lệ biến, chữ Hán không còn mang tính tượng hình rõ ràng nữa.
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <span class="tl-tag">⚡ Viết nhanh hơn 3–4 lần</span>
+            <span class="tl-tag">📋 Dùng trong hành chính</span>
+            <span class="tl-tag">🔄 Ranh giới cổ–hiện đại</span>
           </div>
         </div>
-        <div class="sc-desc">
-          Hai hình vị <strong>ngang hàng nhau</strong>, nghĩa tương đồng, tương phản hoặc bổ sung. Công thức: <span class="hl-purple">A + B</span> (A ≈ B hoặc A ↔ B)
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">语言</span><span class="py">yǔyán</span></span>
-          <span class="sc-ex-chip"><span class="zh">道路</span><span class="py">dàolù</span></span>
-          <span class="sc-ex-chip"><span class="zh">买卖</span><span class="py">mǎimài</span></span>
-          <span class="sc-ex-chip"><span class="zh">开关</span><span class="py">kāiguān</span></span>
-          <span class="sc-ex-chip"><span class="zh">大小</span><span class="py">dàxiǎo</span></span>
-          <span class="sc-ex-chip"><span class="zh">是非</span><span class="py">shìfēi</span></span>
-        </div>
       </div>
 
-      <!-- 2. 偏正式 -->
-      <div class="struct-card sc-2" data-type="pianzhen">
-        <div class="sc-header">
-          <div class="sc-num">2</div>
+      <!-- 5. Khải thư -->
+      <div class="tl-item">
+        <div class="tl-dot" style="background: linear-gradient(135deg, #5B8DEF, #2C5FC4);">楷</div>
+        <div class="tl-content">
+          <div class="tl-era">Ngụy–Tấn đến nay · ~200 SCN – hiện tại</div>
+          <div class="tl-title">楷书 — Khải Thư</div>
+          <div class="tl-subtitle">Kǎishū · Chữ khải — chuẩn mực đến ngày nay</div>
+          <div class="tl-body">
+            <p>Khải thư là hình thức chữ Hán <strong>chuẩn mực nhất và được dùng lâu nhất</strong> — từ khoảng thế kỷ 3 SCN đến tận ngày nay. Đây là kiểu chữ bạn thấy trong sách giáo khoa, báo chí, biển hiệu.</p>
+            <br>
+            <p>Đặc điểm: mỗi nét <strong>rõ ràng, tách biệt</strong>, hình chữ <strong>vuông vắn cân đối</strong>. Khải thư có 8 loại nét cơ bản (永字八法 — Tám pháp chữ Vĩnh) là nền tảng của thư pháp Trung Hoa.</p>
+          </div>
+          <div class="tl-chars">
+            <div class="tl-char-item">
+              <span class="ancient" style="color:var(--accent-blue);">永</span>
+              <span class="modern">yǒng · mãi mãi</span>
+            </div>
+            <div class="tl-char-item">
+              <span class="ancient" style="color:var(--accent-blue);">中</span>
+              <span class="modern">zhōng · giữa</span>
+            </div>
+            <div class="tl-char-item">
+              <span class="ancient" style="color:var(--accent-blue);">国</span>
+              <span class="modern">guó · nước</span>
+            </div>
+            <div class="tl-char-item">
+              <span class="ancient" style="color:var(--accent-blue);">学</span>
+              <span class="modern">xué · học</span>
+            </div>
+          </div>
           <div>
-            <div class="sc-title">偏正式 piānzhèng shì</div>
-            <div class="sc-pinyin">Kiểu chính phụ (định ngữ)</div>
+            <span class="tl-tag">📚 Chuẩn mực 1.800+ năm</span>
+            <span class="tl-tag">🖌️ Nền tảng thư pháp</span>
+            <span class="tl-tag">🏫 Dùng trong giáo dục</span>
           </div>
         </div>
-        <div class="sc-desc">
-          Hình vị trước <strong>bổ nghĩa / hạn định</strong> cho hình vị sau. Công thức: <span class="hl-green">修饰语 + 中心语</span>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">火车</span><span class="py">huǒchē</span></span>
-          <span class="sc-ex-chip"><span class="zh">电话</span><span class="py">diànhuà</span></span>
-          <span class="sc-ex-chip"><span class="zh">白菜</span><span class="py">báicài</span></span>
-          <span class="sc-ex-chip"><span class="zh">黑板</span><span class="py">hēibǎn</span></span>
-          <span class="sc-ex-chip"><span class="zh">飞机</span><span class="py">fēijī</span></span>
-          <span class="sc-ex-chip"><span class="zh">汽车</span><span class="py">qìchē</span></span>
-        </div>
       </div>
 
-      <!-- 3. 补充式 -->
-      <div class="struct-card sc-3" data-type="buchong">
-        <div class="sc-header">
-          <div class="sc-num">3</div>
-          <div>
-            <div class="sc-title">补充式 bǔchōng shì</div>
-            <div class="sc-pinyin">Kiểu bổ sung (kết quả)</div>
+      <!-- 6. Giản thể -->
+      <div class="tl-item">
+        <div class="tl-dot" style="background: linear-gradient(135deg, #4CAF82, #27AE60);">简</div>
+        <div class="tl-content">
+          <div class="tl-era">CHND Trung Hoa · 1956 – nay</div>
+          <div class="tl-title">简化字 — Giản Thể Tự</div>
+          <div class="tl-subtitle">Jiǎnhuàzì · Chữ giản thể — cải cách hiện đại</div>
+          <div class="tl-body">
+            <p>Năm 1956, Chính phủ CHND Trung Hoa ban hành <strong>《汉字简化方案》</strong> (Phương án giản hóa chữ Hán), chính thức đưa chữ giản thể vào sử dụng. Mục tiêu: <strong>nâng cao tỷ lệ biết chữ</strong> trong dân chúng bằng cách giảm số nét.</p>
+            <br>
+            <p>Ví dụ điển hình: <span class="hanzi" style="font-size:18px;">愛→爱</span> (từ 13 nét xuống 10 nét), <span class="hanzi" style="font-size:18px;">龍→龙</span> (từ 16 nét xuống 5 nét), <span class="hanzi" style="font-size:18px;">書→书</span> (từ 10 nét xuống 4 nét).</p>
+          </div>
+          <div class="highlight-box teal" style="margin-top:14px; margin-bottom:12px;">
+            <strong>Giản thể vs Phồn thể:</strong> Đài Loan, Hồng Kông, Ma Cao vẫn dùng <strong>phồn thể (繁体字)</strong>. Đại lục Trung Quốc, Singapore dùng <strong>giản thể (简体字)</strong>. Người học tiếng Trung cần xác định mục tiêu để chọn hệ thống phù hợp.
+          </div>
+          <div class="error-box" style="margin-bottom:0;">
+            <span class="tip-icon">⚠️</span>
+            <div class="tip-body">
+              <strong>Lỗi người Việt hay gặp:</strong> Nhiều người học nhầm "giản thể = dễ hơn phồn thể". Thực ra giản thể chỉ có ít nét hơn, nhưng <em>không nhất thiết dễ nhớ hơn</em> — vì đã mất đi nhiều gợi ý về nghĩa từ cấu trúc chữ gốc.
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <span class="tl-tag">📅 Ban hành: 1956</span>
+            <span class="tl-tag">📊 2.235 chữ được giản hóa</span>
+            <span class="tl-tag">🌏 Dùng tại: Đại lục, Singapore</span>
           </div>
         </div>
-        <div class="sc-desc">
-          Hình vị sau <strong>bổ sung / nói rõ kết quả</strong> cho hình vị trước. Công thức: <span class="hl-teal">动词/形容词 + 补语</span>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">提高</span><span class="py">tígāo</span></span>
-          <span class="sc-ex-chip"><span class="zh">扩大</span><span class="py">kuòdà</span></span>
-          <span class="sc-ex-chip"><span class="zh">改变</span><span class="py">gǎibiàn</span></span>
-          <span class="sc-ex-chip"><span class="zh">说明</span><span class="py">shuōmíng</span></span>
-          <span class="sc-ex-chip"><span class="zh">推翻</span><span class="py">tuīfān</span></span>
-          <span class="sc-ex-chip"><span class="zh">降低</span><span class="py">jiàngdī</span></span>
-        </div>
       </div>
 
-      <!-- 4. 动宾式 -->
-      <div class="struct-card sc-4" data-type="dongbin">
-        <div class="sc-header">
-          <div class="sc-num">4</div>
-          <div>
-            <div class="sc-title">动宾式 dòngbīn shì</div>
-            <div class="sc-pinyin">Kiểu động-tân (V + O)</div>
-          </div>
-        </div>
-        <div class="sc-desc">
-          Hình vị trước là <strong>động từ</strong>, hình vị sau là <strong>tân ngữ</strong>. Công thức: <span class="hl-peach">动词 + 宾语</span>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">司机</span><span class="py">sījī</span></span>
-          <span class="sc-ex-chip"><span class="zh">管家</span><span class="py">guǎnjiā</span></span>
-          <span class="sc-ex-chip"><span class="zh">革命</span><span class="py">gémìng</span></span>
-          <span class="sc-ex-chip"><span class="zh">出版</span><span class="py">chūbǎn</span></span>
-          <span class="sc-ex-chip"><span class="zh">动员</span><span class="py">dòngyuán</span></span>
-          <span class="sc-ex-chip"><span class="zh">签名</span><span class="py">qiānmíng</span></span>
-        </div>
+    </div><!-- end timeline -->
+
+    <!-- Tóm tắt -->
+    <div class="card card-purple" style="margin-top:8px;">
+      <div class="card-title">
+        <div class="icon icon-purple">🧠</div>
+        Tóm tắt để ghi nhớ — Quy luật tiến hóa
       </div>
-
-      <!-- 5. 主谓式 -->
-      <div class="struct-card sc-5" data-type="zhuwei">
-        <div class="sc-header">
-          <div class="sc-num">5</div>
-          <div>
-            <div class="sc-title">主谓式 zhǔwèi shì</div>
-            <div class="sc-pinyin">Kiểu chủ-vị (S + V)</div>
-          </div>
-        </div>
-        <div class="sc-desc">
-          Hình vị trước là <strong>chủ ngữ</strong>, hình vị sau là <strong>vị ngữ</strong>. Cấu trúc giống một mệnh đề nhỏ.
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">地震</span><span class="py">dìzhèn</span></span>
-          <span class="sc-ex-chip"><span class="zh">心疼</span><span class="py">xīnténg</span></span>
-          <span class="sc-ex-chip"><span class="zh">眼红</span><span class="py">yǎnhóng</span></span>
-          <span class="sc-ex-chip"><span class="zh">霜降</span><span class="py">shuāngjiàng</span></span>
-          <span class="sc-ex-chip"><span class="zh">年轻</span><span class="py">niánqīng</span></span>
-          <span class="sc-ex-chip"><span class="zh">头疼</span><span class="py">tóuténg</span></span>
-        </div>
-      </div>
-
-      <!-- 6. 重叠式 -->
-      <div class="struct-card sc-6" data-type="chongdie">
-        <div class="sc-header">
-          <div class="sc-num">6</div>
-          <div>
-            <div class="sc-title">重叠式 chóngdié shì</div>
-            <div class="sc-pinyin">Kiểu láy (lặp hình vị)</div>
-          </div>
-        </div>
-        <div class="sc-desc">
-          Lặp lại cùng một hình vị. Thường tạo nghĩa <strong>nhẹ nhàng, thân mật</strong> hoặc <strong>phân phối đều</strong>.
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">爸爸</span><span class="py">bàba</span></span>
-          <span class="sc-ex-chip"><span class="zh">妈妈</span><span class="py">māma</span></span>
-          <span class="sc-ex-chip"><span class="zh">哥哥</span><span class="py">gēge</span></span>
-          <span class="sc-ex-chip"><span class="zh">看看</span><span class="py">kànkan</span></span>
-          <span class="sc-ex-chip"><span class="zh">慢慢</span><span class="py">mànmàn</span></span>
-          <span class="sc-ex-chip"><span class="zh">人人</span><span class="py">rénrén</span></span>
-        </div>
-      </div>
-
-    </div><!-- /struct-grid -->
-  </div>
-
-  <!-- Phân tích sâu từng kiểu -->
-  <div class="sec-divider fade-in">
-    <div class="sec-divider-line"></div>
-    <div class="sec-divider-label">Phân tích chuyên sâu</div>
-    <div class="sec-divider-line"></div>
-  </div>
-
-  <!-- 联合式 chi tiết -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-purple">1️⃣</span>
-      联合式 — Kiểu liên hợp (chi tiết)
-    </div>
-    <p style="font-size:.88rem; color:var(--text-mid); margin-bottom:14px;">Hai hình vị có quan hệ <strong>ngang hàng</strong>. Có 3 tiểu loại:</p>
-
-    <div class="tip-box tip-info">
-      <span class="tip-icon">🔵</span>
-      <div class="tip-body">
-        <strong>Loại A — Nghĩa tương đồng (同义/近义):</strong><br>
-        <span class="hl-purple">语言</span> (ngôn ngữ) — 语 ≈ 言 đều nghĩa là "lời nói"<br>
-        <span class="hl-purple">道路</span> (đường sá) — 道 ≈ 路 đều nghĩa là "đường"<br>
-        <span class="hl-purple">朋友</span> (bạn bè) — 朋 ≈ 友 đều nghĩa là "bạn"
-      </div>
-    </div>
-    <div class="tip-box tip-warn">
-      <span class="tip-icon">🟡</span>
-      <div class="tip-body">
-        <strong>Loại B — Nghĩa tương phản (反义):</strong><br>
-        <span class="hl-peach">买卖</span> (buôn bán) — 买 (mua) ↔ 卖 (bán)<br>
-        <span class="hl-peach">开关</span> (công tắc) — 开 (mở) ↔ 关 (đóng)<br>
-        <span class="hl-peach">大小</span> (kích cỡ) — 大 (to) ↔ 小 (nhỏ)
-      </div>
-    </div>
-    <div class="tip-box tip-good">
-      <span class="tip-icon">🟢</span>
-      <div class="tip-body">
-        <strong>Loại C — Nghĩa liên quan (相关):</strong><br>
-        <span class="hl-green">兄弟</span> (anh em) — 兄 (anh) + 弟 (em)<br>
-        <span class="hl-green">父母</span> (cha mẹ) — 父 (cha) + 母 (mẹ)<br>
-        <span class="hl-green">山水</span> (sơn thủy) — 山 (núi) + 水 (nước)
-      </div>
-    </div>
-  </div>
-
-  <!-- 偏正式 chi tiết -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-green">2️⃣</span>
-      偏正式 — Kiểu chính phụ (chi tiết)
-    </div>
-    <p style="font-size:.88rem; color:var(--text-mid); margin-bottom:14px;">Hình vị trước <strong>hạn định / bổ nghĩa</strong> cho hình vị sau (trung tâm). Có 2 tiểu loại:</p>
-
-    <table class="cmp-table">
-      <thead>
-        <tr><th>Tiểu loại</th><th>Cấu trúc</th><th>Ví dụ</th><th>Phân tích</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Định ngữ + Danh từ</strong></td>
-          <td>形/名 + 名</td>
-          <td><span class="zh">火车 huǒchē</span></td>
-          <td>火(lửa) + 车(xe) → xe lửa</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td></td>
-          <td><span class="zh">黑板 hēibǎn</span></td>
-          <td>黑(đen) + 板(bảng) → bảng đen</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td></td>
-          <td><span class="zh">电话 diànhuà</span></td>
-          <td>电(điện) + 话(lời) → điện thoại</td>
-        </tr>
-        <tr>
-          <td><strong>Trạng ngữ + Động từ</strong></td>
-          <td>副/名 + 动</td>
-          <td><span class="zh">互助 hùzhù</span></td>
-          <td>互(lẫn nhau) + 助(giúp) → giúp đỡ lẫn nhau</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td></td>
-          <td><span class="zh">笔直 bǐzhí</span></td>
-          <td>笔(bút) + 直(thẳng) → thẳng tắp</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="tip-box tip-warn" style="margin-top:14px;">
-      <span class="tip-icon">💡</span>
-      <div class="tip-body">
-        <strong>Mẹo đoán nghĩa từ mới:</strong> Với từ 偏正式, hình vị <strong>sau</strong> thường là nghĩa chính. Ví dụ: <span class="hl-purple">飞机</span> — 机 (máy) là trung tâm, 飞 (bay) là định ngữ → "máy bay".
-      </div>
-    </div>
-  </div>
-
-  <!-- 动宾式 vs 主谓式 so sánh -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-peach">⚖️</span>
-      So sánh: 动宾式 vs 主谓式
+      <ul class="feature-list">
+        <li>
+          <span class="bullet" style="background:var(--accent-rose);">1</span>
+          <div><strong>Từ hình vẽ → ký hiệu:</strong> Chữ Hán ngày càng trừu tượng hóa, xa dần hình ảnh thực tế ban đầu.</div>
+        </li>
+        <li>
+          <span class="bullet" style="background:var(--accent-amber);">2</span>
+          <div><strong>Từ phức tạp → đơn giản:</strong> Số nét giảm dần qua các thời kỳ để viết nhanh hơn, tiện lợi hơn.</div>
+        </li>
+        <li>
+          <span class="bullet" style="background:var(--accent-purple);">3</span>
+          <div><strong>Từ đa dạng → thống nhất:</strong> Mỗi thời đại đều có xu hướng chuẩn hóa chữ viết để phục vụ quản lý nhà nước.</div>
+        </li>
+        <li>
+          <span class="bullet" style="background:var(--accent-teal);">4</span>
+          <div><strong>Ranh giới quan trọng nhất — 隶变:</strong> Lệ biến là điểm phân chia chữ cổ và chữ hiện đại. Sau lệ biến, chữ Hán trở thành hệ thống ký hiệu thực sự.</div>
+        </li>
+      </ul>
     </div>
 
-    <table class="cmp-table">
-      <thead>
-        <tr><th>Tiêu chí</th><th>动宾式 (V+O)</th><th>主谓式 (S+V)</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Cấu trúc</td>
-          <td>Động từ → Tân ngữ</td>
-          <td>Chủ ngữ → Vị ngữ</td>
-        </tr>
-        <tr>
-          <td>Hỏi thế nào?</td>
-          <td>"[A] làm gì?" → [A] + [B]</td>
-          <td>"[A] như thế nào?" → [A] + [B]</td>
-        </tr>
-        <tr>
-          <td>Ví dụ 1</td>
-          <td><span class="zh">革命 gémìng</span><br>革(thay đổi) + 命(mệnh) → cách mạng</td>
-          <td><span class="zh">地震 dìzhèn</span><br>地(đất) + 震(rung) → động đất</td>
-        </tr>
-        <tr>
-          <td>Ví dụ 2</td>
-          <td><span class="zh">出版 chūbǎn</span><br>出(ra) + 版(bản in) → xuất bản</td>
-          <td><span class="zh">心疼 xīnténg</span><br>心(tim) + 疼(đau) → xót xa</td>
-        </tr>
-        <tr>
-          <td>Ví dụ 3</td>
-          <td><span class="zh">签名 qiānmíng</span><br>签(ký) + 名(tên) → ký tên</td>
-          <td><span class="zh">眼红 yǎnhóng</span><br>眼(mắt) + 红(đỏ) → ghen tị</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  </section>
 
-  <!-- 重叠式 chi tiết -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-teal">6️⃣</span>
-      重叠式 — Kiểu láy (chi tiết)
+  <!-- ==================== SECTION 3 (placeholder) ==================== -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <div class="section-eyebrow">Chương 3 · Mục 2 · Sắp ra mắt</div>
+      <h1 class="section-title"><span class="hanzi">六书</span> — Lục Thư</h1>
+      <p class="section-desc">Sáu phương pháp tạo chữ Hán: Tượng hình, Chỉ sự, Hội ý, Hình thanh, Chuyển chú, Giả tá. Nội dung đang được chuẩn bị trong Phase 3.</p>
     </div>
-    <p style="font-size:.88rem; color:var(--text-mid); margin-bottom:14px;">Lặp hình vị tạo ra sắc thái nghĩa khác nhau tùy từ loại:</p>
-
-    <div class="struct-grid">
-      <div class="struct-card sc-1">
-        <div class="sc-header">
-          <div class="sc-num" style="font-size:.7rem">名</div>
-          <div>
-            <div class="sc-title">Danh từ láy</div>
-            <div class="sc-pinyin">Thân mật, gần gũi</div>
-          </div>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">爸爸</span><span class="py">bàba</span></span>
-          <span class="sc-ex-chip"><span class="zh">妈妈</span><span class="py">māma</span></span>
-          <span class="sc-ex-chip"><span class="zh">哥哥</span><span class="py">gēge</span></span>
-          <span class="sc-ex-chip"><span class="zh">姐姐</span><span class="py">jiějie</span></span>
-        </div>
-      </div>
-      <div class="struct-card sc-2">
-        <div class="sc-header">
-          <div class="sc-num" style="font-size:.7rem">动</div>
-          <div>
-            <div class="sc-title">Động từ láy</div>
-            <div class="sc-pinyin">Thử làm, nhẹ nhàng</div>
-          </div>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">看看</span><span class="py">kànkan</span></span>
-          <span class="sc-ex-chip"><span class="zh">说说</span><span class="py">shuōshuo</span></span>
-          <span class="sc-ex-chip"><span class="zh">想想</span><span class="py">xiǎngxiǎng</span></span>
-        </div>
-      </div>
-      <div class="struct-card sc-3">
-        <div class="sc-header">
-          <div class="sc-num" style="font-size:.7rem">形</div>
-          <div>
-            <div class="sc-title">Tính từ láy</div>
-            <div class="sc-pinyin">Tăng mức độ / sinh động</div>
-          </div>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">慢慢</span><span class="py">mànmàn</span></span>
-          <span class="sc-ex-chip"><span class="zh">好好</span><span class="py">hǎohǎo</span></span>
-          <span class="sc-ex-chip"><span class="zh">高高</span><span class="py">gāogāo</span></span>
-        </div>
-      </div>
-      <div class="struct-card sc-4">
-        <div class="sc-header">
-          <div class="sc-num" style="font-size:.7rem">量</div>
-          <div>
-            <div class="sc-title">Lượng từ láy</div>
-            <div class="sc-pinyin">Phân phối đều, mỗi...</div>
-          </div>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">人人</span><span class="py">rénrén</span></span>
-          <span class="sc-ex-chip"><span class="zh">天天</span><span class="py">tiāntiān</span></span>
-          <span class="sc-ex-chip"><span class="zh">个个</span><span class="py">gègè</span></span>
-        </div>
-      </div>
+    <div class="card" style="text-align:center; padding:60px 40px;">
+      <div style="font-size:64px; margin-bottom:16px;">🧩</div>
+      <h2 style="font-family:'Noto Serif SC',serif; font-size:22px; margin-bottom:10px; color:var(--text-primary);">Phase 3 — Đang chuẩn bị</h2>
+      <p style="color:var(--text-muted); font-size:15px;">Nội dung về Lục Thư sẽ được xây dựng trong phase tiếp theo với đầy đủ ví dụ, mẹo ghi nhớ và bài tập tương tác.</p>
     </div>
+  </section>
 
-    <div class="tip-box tip-error" style="margin-top:14px;">
-      <span class="tip-icon">❌</span>
-      <div class="tip-body">
-        <strong>Lỗi thường gặp:</strong> Người Việt hay láy tất cả động từ để tạo nghĩa "thử". Nhưng không phải động từ nào cũng láy được! Ví dụ: <span class="hl-rose">死死</span> ❌ — không nói được. Chỉ động từ đơn âm tiết mới láy được theo kiểu này.
-      </div>
+  <!-- ==================== SECTION 4 (placeholder) ==================== -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <div class="section-eyebrow">Chương 3 · Mục 3 · Sắp ra mắt</div>
+      <h1 class="section-title"><span class="hanzi">汉字规范化</span> — Chuẩn hóa chữ Hán</h1>
+      <p class="section-desc">Tiêu chuẩn GB, bảng chữ thông dụng, chính sách ngôn ngữ. Nội dung đang được chuẩn bị trong Phase 4.</p>
     </div>
-  </div>
-
-  <!-- Bảng tổng kết -->
-  <div class="card card-lavender fade-in">
-    <div class="card-title">
-      <span class="icon icon-purple">📋</span>
-      Bảng tổng kết 6 kiểu cấu tạo từ
+    <div class="card" style="text-align:center; padding:60px 40px;">
+      <div style="font-size:64px; margin-bottom:16px;">📐</div>
+      <h2 style="font-family:'Noto Serif SC',serif; font-size:22px; margin-bottom:10px; color:var(--text-primary);">Phase 4 — Đang chuẩn bị</h2>
+      <p style="color:var(--text-muted); font-size:15px;">Nội dung về chuẩn hóa chữ Hán sẽ được xây dựng trong phase tiếp theo.</p>
     </div>
-    <table class="cmp-table">
-      <thead>
-        <tr><th>#</th><th>Tên</th><th>Công thức</th><th>Ví dụ nhanh</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>1</td>
-          <td><span class="hl-purple">联合式</span></td>
-          <td>A ≈ B hoặc A ↔ B</td>
-          <td class="zh">语言 · 买卖 · 父母</td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td><span class="hl-green">偏正式</span></td>
-          <td>修饰 → 中心</td>
-          <td class="zh">火车 · 电话 · 黑板</td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td><span class="hl-teal">补充式</span></td>
-          <td>动/形 → 补语</td>
-          <td class="zh">提高 · 扩大 · 改变</td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td><span class="hl-peach">动宾式</span></td>
-          <td>动词 → 宾语</td>
-          <td class="zh">革命 · 出版 · 签名</td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td><span class="hl-rose">主谓式</span></td>
-          <td>主语 → 谓语</td>
-          <td class="zh">地震 · 心疼 · 眼红</td>
-        </tr>
-        <tr>
-          <td>6</td>
-          <td><span class="hl-green">重叠式</span></td>
-          <td>A + A</td>
-          <td class="zh">爸爸 · 看看 · 天天</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  </section>
 
-  <!-- Phần phụ: Từ phái sinh (派生词) -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-blue">➕</span>
-      Từ phái sinh — 派生词 (pàishēng cí)
+  <!-- ==================== SECTION 5 (placeholder) ==================== -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <div class="section-eyebrow">Luyện tập · Sắp ra mắt</div>
+      <h1 class="section-title"><span class="hanzi">练习</span> — Bài tập tương tác</h1>
+      <p class="section-desc">Quiz, điền vào chỗ trống, ghép cặp. Nội dung đang được chuẩn bị trong Phase 4.</p>
     </div>
-    <div class="def-box">
-      <strong>派生词</strong> là từ được tạo bằng cách thêm <strong>tiền tố (前缀)</strong> hoặc <strong>hậu tố (后缀)</strong> vào hình vị gốc.
+    <div class="card" style="text-align:center; padding:60px 40px;">
+      <div style="font-size:64px; margin-bottom:16px;">🎯</div>
+      <h2 style="font-family:'Noto Serif SC',serif; font-size:22px; margin-bottom:10px; color:var(--text-primary);">Phase 4 — Đang chuẩn bị</h2>
+      <p style="color:var(--text-muted); font-size:15px;">Các bài tập tương tác sẽ được xây dựng sau khi hoàn thành nội dung học thuật.</p>
     </div>
+  </section>
 
-    <div class="struct-grid" style="margin-top:14px;">
-      <div class="struct-card sc-1">
-        <div class="sc-header">
-          <div class="sc-num" style="font-size:.65rem">前缀</div>
-          <div>
-            <div class="sc-title">Tiền tố phổ biến</div>
-            <div class="sc-pinyin">qiánchuí — Prefix</div>
-          </div>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">老师</span><span class="py">lǎoshī</span></span>
-          <span class="sc-ex-chip"><span class="zh">老虎</span><span class="py">lǎohǔ</span></span>
-          <span class="sc-ex-chip"><span class="zh">第一</span><span class="py">dìyī</span></span>
-          <span class="sc-ex-chip"><span class="zh">初级</span><span class="py">chūjí</span></span>
-          <span class="sc-ex-chip"><span class="zh">阿姨</span><span class="py">āyí</span></span>
-        </div>
-        <div style="margin-top:8px; font-size:.78rem; color:var(--text-mid);">Tiền tố: <span class="hl-purple">老-</span> <span class="hl-purple">第-</span> <span class="hl-purple">初-</span> <span class="hl-purple">阿-</span></div>
-      </div>
+</div><!-- end page-wrapper -->
 
-      <div class="struct-card sc-2">
-        <div class="sc-header">
-          <div class="sc-num" style="font-size:.65rem">后缀</div>
-          <div>
-            <div class="sc-title">Hậu tố phổ biến</div>
-            <div class="sc-pinyin">hòuzhuì — Suffix</div>
-          </div>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">桌子</span><span class="py">zhuōzi</span></span>
-          <span class="sc-ex-chip"><span class="zh">学者</span><span class="py">xuézhě</span></span>
-          <span class="sc-ex-chip"><span class="zh">司机</span><span class="py">sījī</span></span>
-          <span class="sc-ex-chip"><span class="zh">美化</span><span class="py">měihuà</span></span>
-          <span class="sc-ex-chip"><span class="zh">科学家</span><span class="py">kēxuéjiā</span></span>
-        </div>
-        <div style="margin-top:8px; font-size:.78rem; color:var(--text-mid);">Hậu tố: <span class="hl-green">-子</span> <span class="hl-green">-者</span> <span class="hl-green">-化</span> <span class="hl-green">-家</span> <span class="hl-green">-机</span></div>
-      </div>
-    </div>
-  </div>
-
-</div><!-- /s2 -->
-
-
-<!-- ╔══════════════════════════════════════════════════════╗
-     ║  SECTIONS 3-6 — Coming Soon                         ║
-     ╚══════════════════════════════════════════════════════╝ -->
-<div id="s3" class="section-panel">
-  <div class="section-hero" data-hanzi="义">
-    <div class="hero-tag">第三节 · Section 3</div>
-    <div class="hero-title"><span class="hanzi">词义</span> — Nghĩa của từ</div>
-    <div class="hero-pinyin">cí yì</div>
-    <div class="hero-desc">Nghĩa lý tính, nghĩa sắc thái, nghĩa đen, nghĩa bóng... Sẽ được bổ sung trong <strong>Phase 2</strong>.</div>
-  </div>
-  <div class="card" style="text-align:center; padding:48px; color:var(--text-light);">
-    <div style="font-size:3rem; margin-bottom:12px;">🚧</div>
-    <div style="font-size:1rem; font-weight:700; margin-bottom:8px;">Đang xây dựng — Phase 2</div>
-    <div style="font-size:.88rem;">Nội dung Section 3: 词义 sẽ được hoàn thiện trong phase tiếp theo.</div>
-  </div>
-</div>
-
-<div id="s4" class="section-panel">
-  <div class="section-hero" data-hanzi="变">
-    <div class="hero-tag">第四节 · Section 4</div>
-    <div class="hero-title"><span class="hanzi">词义的变化</span></div>
-    <div class="hero-pinyin">cí yì de biànhuà — Biến đổi nghĩa từ</div>
-    <div class="hero-desc">Mở rộng nghĩa, thu hẹp nghĩa, chuyển nghĩa... Sẽ được bổ sung trong <strong>Phase 2</strong>.</div>
-  </div>
-  <div class="card" style="text-align:center; padding:48px; color:var(--text-light);">
-    <div style="font-size:3rem; margin-bottom:12px;">🚧</div>
-    <div style="font-size:1rem; font-weight:700; margin-bottom:8px;">Đang xây dựng — Phase 2</div>
-  </div>
-</div>
-
-<div id="s5" class="section-panel">
-  <div class="section-hero" data-hanzi="成">
-    <div class="hero-tag">第五节 · Section 5</div>
-    <div class="hero-title"><span class="hanzi">词汇的构成</span></div>
-    <div class="hero-pinyin">cí huì de gòuchéng — Thành phần từ vựng</div>
-    <div class="hero-desc">Từ cơ bản, từ ngoại lai, từ địa phương, từ cổ... Sẽ được bổ sung trong <strong>Phase 3</strong>.</div>
-  </div>
-  <div class="card" style="text-align:center; padding:48px; color:var(--text-light);">
-    <div style="font-size:3rem; margin-bottom:12px;">🚧</div>
-    <div style="font-size:1rem; font-weight:700; margin-bottom:8px;">Đang xây dựng — Phase 3</div>
-  </div>
-</div>
-
-<div id="s6" class="section-panel">
-  <div class="section-hero" data-hanzi="语">
-    <div class="hero-tag">第六节 · Section 6</div>
-    <div class="hero-title"><span class="hanzi">熟语</span> — Thành ngữ & Tục ngữ</div>
-    <div class="hero-pinyin">shú yǔ</div>
-    <div class="hero-desc">成语, 惯用语, 歇后语, 谚语... Sẽ được bổ sung trong <strong>Phase 3</strong>.</div>
-  </div>
-  <div class="card" style="text-align:center; padding:48px; color:var(--text-light);">
-    <div style="font-size:3rem; margin-bottom:12px;">🚧</div>
-    <div style="font-size:1rem; font-weight:700; margin-bottom:8px;">Đang xây dựng — Phase 3</div>
-  </div>
-</div>
-
-</main>
-
-<footer class="site-footer">
-  现代汉语 · 词汇学 — Tài liệu học tập tương tác · Phase 1/5 · Dựa trên giáo trình 黄伯荣/廖序东
-</footer>
-
-<!-- ══════════════════════════════════════════════════════════
+<!-- ============================================================
      JAVASCRIPT
-══════════════════════════════════════════════════════════ -->
+     ============================================================ -->
 <script>
-// ── Tab switching ──
-function switchTab(id) {
-  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+// ── Tab navigation ──────────────────────────────────────────
+function showSection(id, btn, fromDrawer) {
+  // Hide all sections
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  // Show target
   document.getElementById(id).classList.add('active');
-  document.querySelector(`[data-tab="${id}"]`).classList.add('active');
+
+  // Update desktop tabs
+  document.querySelectorAll('#navTabs .nav-tab').forEach(t => t.classList.remove('active'));
+  // Update drawer tabs
+  document.querySelectorAll('#navDrawer .nav-tab').forEach(t => t.classList.remove('active'));
+
+  // Find matching tab in both places and activate
+  const idx = [...document.querySelectorAll('#navDrawer .nav-tab')].indexOf(
+    fromDrawer ? btn : null
+  );
+
+  if (fromDrawer) {
+    btn.classList.add('active');
+    // Sync desktop
+    const drawerBtns = [...document.querySelectorAll('#navDrawer .nav-tab')];
+    const i = drawerBtns.indexOf(btn);
+    const desktopBtns = document.querySelectorAll('#navTabs .nav-tab');
+    if (desktopBtns[i]) desktopBtns[i].classList.add('active');
+    closeDrawer();
+  } else {
+    btn.classList.add('active');
+    // Sync drawer
+    const desktopBtns = [...document.querySelectorAll('#navTabs .nav-tab')];
+    const i = desktopBtns.indexOf(btn);
+    const drawerBtns = document.querySelectorAll('#navDrawer .nav-tab');
+    if (drawerBtns[i]) drawerBtns[i].classList.add('active');
+  }
+
+  // Scroll to top
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  // Re-trigger fade-in for new section
-  setTimeout(triggerFadeIn, 50);
 }
 
-// ── Struct filter ──
-function showStruct(type) {
-  document.querySelectorAll('.prog-pill').forEach(p => p.classList.remove('active'));
-  event.currentTarget.classList.add('active');
-
-  document.querySelectorAll('.struct-card[data-type]').forEach(card => {
-    if (type === 'all' || card.dataset.type === type) {
-      card.style.display = '';
-      card.style.animation = 'fadeUp .3s ease forwards';
-    } else {
-      card.style.display = 'none';
-    }
-  });
+// ── Mobile drawer ────────────────────────────────────────────
+function toggleDrawer() {
+  const drawer = document.getElementById('navDrawer');
+  drawer.classList.toggle('open');
 }
-
-// ── Fade-in on scroll ──
-function triggerFadeIn() {
-  const els = document.querySelectorAll('.fade-in:not(.visible)');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 60);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  els.forEach(el => observer.observe(el));
+function closeDrawer() {
+  document.getElementById('navDrawer').classList.remove('open');
 }
-
-// ── Init ──
-document.addEventListener('DOMContentLoaded', () => {
-  triggerFadeIn();
+// Close drawer on outside click
+document.addEventListener('click', function(e) {
+  const drawer = document.getElementById('navDrawer');
+  const toggle = document.getElementById('navToggle');
+  if (drawer.classList.contains('open') &&
+      !drawer.contains(e.target) &&
+      !toggle.contains(e.target)) {
+    closeDrawer();
+  }
 });
 
-// ── Keyframe for struct filter animation ──
-const style = document.createElement('style');
-style.textContent = `
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-`;
-document.head.appendChild(style);
+// ── Scroll-reveal animation ──────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.tl-item, .card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity .4s ease, transform .4s ease';
+  observer.observe(el);
+});
 </script>
+
 </body>
 </html>
