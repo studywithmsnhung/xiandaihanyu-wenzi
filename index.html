@@ -1,1362 +1,1273 @@
 <!DOCTYPE html>
+
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>现代汉语 · 词汇学 — Từ Vựng Tiếng Trung</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>汉字练习 · 225 Câu Luyện Tập</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
 /* ============================================================
-   DESIGN SYSTEM — Academic Pastel
+   DESIGN TOKENS
    ============================================================ */
 :root {
-  --primary:       #6C63FF;
-  --primary-light: #EEF0FF;
-  --primary-mid:   #C5C2FF;
-  --accent-teal:   #38B2AC;
-  --accent-peach:  #F6AD55;
-  --accent-rose:   #FC8181;
-  --accent-green:  #68D391;
-  --accent-blue:   #63B3ED;
+  --bg:           #F4F6FB;
+  --surface:      #FFFFFF;
+  --surface-2:    #EEF2FF;
+  --border:       #DDE3F0;
 
-  --bg-main:   #F7F8FC;
-  --bg-card:   #FFFFFF;
-  --bg-lavender: #F0F0FF;
-  --bg-peach:    #FFF5EB;
-  --bg-mint:     #F0FFF8;
-  --bg-sky:      #EBF8FF;
-  --bg-rose:     #FFF5F5;
+  --accent-blue:   #5B8DEF;
+  --accent-teal:   #3DBFA8;
+  --accent-rose:   #E8748A;
+  --accent-amber:  #F0A500;
+  --accent-purple: #8B6FD4;
+  --accent-green:  #4CAF82;
+  --accent-orange: #F07030;
 
-  --text-dark:  #2D3748;
-  --text-mid:   #4A5568;
-  --text-light: #718096;
-  --text-tiny:  #A0AEC0;
+  --text-primary:   #1A2340;
+  --text-secondary: #4A5568;
+  --text-muted:     #8A96A8;
 
-  --border:     #E2E8F0;
-  --border-mid: #CBD5E0;
-  --radius-sm:  8px;
-  --radius-md:  14px;
-  --radius-lg:  20px;
-  --radius-xl:  28px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
 
-  --shadow-sm: 0 1px 4px rgba(0,0,0,.06);
-  --shadow-md: 0 4px 16px rgba(0,0,0,.08);
-  --shadow-lg: 0 8px 32px rgba(0,0,0,.10);
+  --shadow-sm: 0 2px 8px rgba(91,141,239,.08);
+  --shadow-md: 0 6px 24px rgba(91,141,239,.12);
 
   --nav-h: 64px;
-  --tab-h: 52px;
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+  --transition: 200ms cubic-bezier(.4,0,.2,1);
 }
 
-/* ── Reset ── */
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
 body {
-  font-family: 'Segoe UI', 'PingFang SC', 'Noto Sans SC', sans-serif;
-  background: var(--bg-main);
-  color: var(--text-dark);
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
   line-height: 1.7;
   min-height: 100vh;
 }
+.hanzi { font-family: 'Noto Serif SC', serif; }
+::selection { background: rgba(91,141,239,.18); }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
 
 /* ============================================================
-   TOP HEADER
+   READING PROGRESS
    ============================================================ */
-.site-header {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(255,255,255,.95);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
+.reading-progress {
+  position: fixed; top: var(--nav-h); left: 0; right: 0;
+  height: 3px; z-index: 99;
 }
-.header-inner {
-  max-width: 960px; margin: 0 auto;
-  padding: 0 20px;
+.reading-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-teal));
+  width: 0%; transition: width .1s linear;
+  border-radius: 0 2px 2px 0;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   height: var(--nav-h);
-  display: flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,.93);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 20px; gap: 8px;
+  transition: box-shadow var(--transition);
 }
-.header-logo {
-  font-size: 1.5rem; font-weight: 800;
-  background: linear-gradient(135deg, var(--primary), var(--accent-teal));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  white-space: nowrap;
+.nav.scrolled { box-shadow: 0 4px 20px rgba(26,35,64,.10); }
+
+.nav-brand {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
 }
-.header-sub {
-  font-size: .78rem; color: var(--text-light);
-  border-left: 2px solid var(--border-mid);
-  padding-left: 14px; line-height: 1.4;
+.nav-logo {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px; font-weight: 700; color: #fff;
 }
-.header-badge {
-  margin-left: auto;
-  background: var(--primary-light);
-  color: var(--primary);
-  font-size: .72rem; font-weight: 700;
-  padding: 4px 10px; border-radius: 20px;
-  white-space: nowrap;
+.nav-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.nav-sub   { font-size: 11px; color: var(--text-muted); }
+
+.nav-tabs {
+  display: flex; gap: 4px; overflow-x: auto; flex: 1;
+  scrollbar-width: none; margin-left: 12px;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: var(--radius-sm);
+  font-size: 13px; font-weight: 500; color: var(--text-secondary);
+  cursor: pointer; white-space: nowrap;
+  border: none; background: none;
+  transition: all var(--transition); position: relative;
+}
+.nav-tab:hover { background: var(--surface-2); color: var(--accent-blue); }
+.nav-tab.active { background: var(--accent-blue); color: #fff; }
+.nav-tab .cnt {
+  font-size: 10px; background: rgba(255,255,255,.25);
+  padding: 1px 6px; border-radius: 99px; font-weight: 700;
+}
+.nav-tab:not(.active) .cnt {
+  background: var(--surface-2); color: var(--text-muted);
+}
+
+/* Mobile toggle */
+.nav-toggle {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 8px; margin-left: auto;
+  background: none; border: none;
+}
+.nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text-primary); border-radius: 2px; }
+.nav-drawer {
+  display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 10px 14px; z-index: 99; flex-direction: column; gap: 4px;
+}
+.nav-drawer.open { display: flex; }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.page-wrapper {
+  padding-top: calc(var(--nav-h) + 28px);
+  padding-bottom: 80px;
+  max-width: 960px; margin: 0 auto; padding-left: 20px; padding-right: 20px;
 }
 
 /* ============================================================
-   TAB NAVIGATION
+   HERO
    ============================================================ */
-.tab-nav {
-  position: sticky; top: var(--nav-h); z-index: 90;
-  background: rgba(255,255,255,.97);
-  backdrop-filter: blur(8px);
-  border-bottom: 2px solid var(--border);
-  overflow-x: auto;
-  scrollbar-width: none;
+.hero {
+  background: linear-gradient(135deg, #1A2340 0%, #2C3E6B 50%, #3D5A80 100%);
+  border-radius: var(--radius-xl); padding: 36px 36px 32px;
+  color: #fff; margin-bottom: 28px; position: relative; overflow: hidden;
 }
-.tab-nav::-webkit-scrollbar { display: none; }
-.tab-list {
-  max-width: 960px; margin: 0 auto;
-  padding: 0 12px;
-  display: flex; gap: 2px;
-  height: var(--tab-h);
-  align-items: flex-end;
+.hero::before {
+  content: '练';
+  font-family: 'Noto Serif SC', serif;
+  font-size: 180px; font-weight: 700;
+  position: absolute; right: -10px; top: -30px;
+  opacity: .06; line-height: 1; pointer-events: none;
 }
-.tab-btn {
-  flex-shrink: 0;
-  padding: 10px 16px 12px;
-  border: none; background: none; cursor: pointer;
-  font-size: .82rem; font-weight: 600;
-  color: var(--text-light);
-  border-bottom: 3px solid transparent;
-  transition: all .2s;
-  white-space: nowrap;
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-}
-.tab-btn:hover { color: var(--primary); background: var(--primary-light); }
-.tab-btn.active {
-  color: var(--primary);
-  border-bottom-color: var(--primary);
-  background: var(--primary-light);
-}
-.tab-btn .tab-num {
-  display: inline-block;
-  background: var(--primary-mid);
-  color: var(--primary);
-  font-size: .65rem; font-weight: 800;
-  padding: 1px 6px; border-radius: 10px;
-  margin-right: 5px;
-}
-.tab-btn.active .tab-num { background: var(--primary); color: #fff; }
-
-/* ============================================================
-   MAIN LAYOUT
-   ============================================================ */
-.main-wrap {
-  max-width: 960px; margin: 0 auto;
-  padding: 32px 20px 80px;
-}
-.section-panel { display: none; }
-.section-panel.active { display: block; }
-
-/* ============================================================
-   SECTION HERO
-   ============================================================ */
-.section-hero {
-  background: linear-gradient(135deg, var(--primary-light) 0%, var(--bg-mint) 100%);
-  border-radius: var(--radius-xl);
-  padding: 32px 36px;
-  margin-bottom: 32px;
-  border: 1px solid var(--primary-mid);
-  position: relative; overflow: hidden;
-}
-.section-hero::before {
-  content: attr(data-hanzi);
-  position: absolute; right: 24px; top: 50%; transform: translateY(-50%);
-  font-size: 6rem; font-weight: 900; opacity: .07;
-  color: var(--primary); line-height: 1;
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.04) 50%, transparent 60%);
+  animation: shimmer 5s ease-in-out infinite;
   pointer-events: none;
 }
+@keyframes shimmer { 0%{transform:translateX(-100%)} 60%,100%{transform:translateX(100%)} }
+.hero h1 { font-family: 'Noto Serif SC', serif; font-size: clamp(20px,3.5vw,28px); font-weight: 700; margin-bottom: 8px; }
+.hero p  { font-size: 14px; opacity: .85; max-width: 500px; line-height: 1.8; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .hero-tag {
-  display: inline-block;
-  background: var(--primary); color: #fff;
-  font-size: .72rem; font-weight: 700;
-  padding: 3px 12px; border-radius: 20px;
-  margin-bottom: 10px; letter-spacing: .05em;
+  background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+  border-radius: 99px; padding: 4px 14px; font-size: 12px; font-weight: 500;
 }
-.hero-title {
-  font-size: 1.7rem; font-weight: 800;
-  color: var(--text-dark); margin-bottom: 6px;
-}
-.hero-title .hanzi { color: var(--primary); }
-.hero-pinyin { font-size: .9rem; color: var(--primary); font-style: italic; margin-bottom: 8px; }
-.hero-desc { font-size: .92rem; color: var(--text-mid); max-width: 560px; }
 
 /* ============================================================
-   CARDS
+   SCORE DASHBOARD
    ============================================================ */
-.card {
-  background: var(--bg-card);
-  border-radius: var(--radius-lg);
-  padding: 24px 28px;
-  margin-bottom: 20px;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow .2s, transform .2s;
+.score-dashboard {
+  display: flex; align-items: center; gap: 0;
+  background: var(--surface); border-radius: var(--radius-lg);
+  border: 1px solid var(--border); overflow: hidden;
+  margin-bottom: 28px; box-shadow: var(--shadow-sm);
 }
-.card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.score-cell {
+  flex: 1; padding: 18px 16px; text-align: center;
+  border-right: 1px solid var(--border);
+  transition: background var(--transition);
+}
+.score-cell:last-of-type { border-right: none; }
+.score-cell:hover { background: var(--surface-2); }
+.score-num {
+  font-size: 26px; font-weight: 800; line-height: 1;
+  font-family: 'Inter', sans-serif;
+  transition: all .3s var(--ease-spring);
+}
+.score-label { font-size: 11px; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
+.score-correct .score-num { color: var(--accent-green); }
+.score-wrong   .score-num { color: var(--accent-rose); }
+.score-pct     .score-num { color: var(--accent-blue); }
+.score-total   .score-num { color: var(--accent-purple); }
+.score-actions {
+  padding: 12px 16px; display: flex; flex-direction: column; gap: 6px;
+}
+.btn-reset {
+  background: var(--accent-blue); color: #fff;
+  border: none; border-radius: var(--radius-sm);
+  padding: 8px 16px; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all var(--transition); white-space: nowrap;
+}
+.btn-reset:hover { background: #4A7DE0; transform: translateY(-1px); }
+.btn-section {
+  background: var(--surface-2); color: var(--text-secondary);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 6px 12px; font-size: 11px; font-weight: 500;
+  cursor: pointer; transition: all var(--transition); white-space: nowrap;
+}
+.btn-section:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
 
-.card-title {
-  font-size: 1.05rem; font-weight: 700;
-  color: var(--text-dark); margin-bottom: 14px;
-  display: flex; align-items: center; gap: 8px;
+/* ============================================================
+   QUIZ SECTION WRAPPER
+   ============================================================ */
+.quiz-section { display: none; animation: fadeIn .3s ease both; }
+.quiz-section.active { display: block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+.quiz-section-header {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 20px; flex-wrap: wrap;
 }
-.card-title .icon {
-  width: 30px; height: 30px; border-radius: 8px;
+.qsh-icon {
+  width: 48px; height: 48px; border-radius: var(--radius-md);
   display: flex; align-items: center; justify-content: center;
-  font-size: 1rem; flex-shrink: 0;
+  font-size: 22px; flex-shrink: 0;
 }
-.icon-purple { background: var(--primary-light); }
-.icon-teal   { background: #E6FFFA; }
-.icon-peach  { background: #FFFAF0; }
-.icon-rose   { background: var(--bg-rose); }
-.icon-green  { background: var(--bg-mint); }
-.icon-blue   { background: var(--bg-sky); }
-
-/* ── Colored card variants ── */
-.card-lavender { background: var(--bg-lavender); border-color: var(--primary-mid); }
-.card-peach    { background: var(--bg-peach);    border-color: #FBD38D; }
-.card-mint     { background: var(--bg-mint);     border-color: #9AE6B4; }
-.card-sky      { background: var(--bg-sky);      border-color: #90CDF4; }
-.card-rose     { background: var(--bg-rose);     border-color: #FEB2B2; }
-
-/* ============================================================
-   VOCAB CHIP — 汉字 + pīnyīn + nghĩa
-   ============================================================ */
-.vocab-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 12px; margin-top: 12px;
+.qsh-title { font-family: 'Noto Serif SC', serif; font-size: 20px; font-weight: 700; }
+.qsh-desc  { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.qsh-meta  { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.qsh-progress {
+  font-size: 13px; font-weight: 700; color: var(--accent-blue);
+  background: var(--surface-2); padding: 4px 14px;
+  border-radius: 99px; border: 1px solid var(--border);
 }
-.vocab-chip {
-  background: var(--bg-card);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 12px 14px;
-  text-align: center;
-  transition: all .2s; cursor: default;
-  position: relative;
-}
-.vocab-chip:hover {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-light);
-  transform: translateY(-2px);
-}
-.vc-hanzi {
-  font-size: 1.4rem; font-weight: 700;
-  color: var(--text-dark); display: block; margin-bottom: 2px;
-}
-.vc-pinyin {
-  font-size: .75rem; color: var(--primary);
-  font-style: italic; display: block; margin-bottom: 4px;
-}
-.vc-viet {
-  font-size: .72rem; color: var(--text-mid);
-  display: block; line-height: 1.3;
+.qsh-score-mini {
+  font-size: 11px; color: var(--text-muted);
 }
 
 /* ============================================================
-   DEFINITION BOX
+   QUIZ 1 — MULTIPLE CHOICE (150 câu)
    ============================================================ */
-.def-box {
-  background: var(--bg-lavender);
-  border-left: 4px solid var(--primary);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  padding: 14px 18px;
-  margin: 12px 0;
-  font-size: .9rem; color: var(--text-mid);
+.q1-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
 }
-.def-box strong { color: var(--primary); }
+.q1-card {
+  background: var(--surface); border-radius: var(--radius-lg);
+  border: 1px solid var(--border); padding: 20px;
+  box-shadow: var(--shadow-sm); transition: box-shadow var(--transition);
+}
+.q1-card:hover { box-shadow: var(--shadow-md); }
+.q1-num {
+  font-size: 10px; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px;
+}
+.q1-char {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 52px; font-weight: 700; color: var(--text-primary);
+  text-align: center; line-height: 1; margin-bottom: 6px;
+  transition: color var(--transition);
+}
+.q1-hint { font-size: 12px; color: var(--text-muted); text-align: center; margin-bottom: 14px; }
+.q1-opts {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
+}
+.q1-opt {
+  padding: 8px 10px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--surface-2);
+  cursor: pointer; font-size: 12px; font-weight: 600;
+  color: var(--text-secondary); text-align: center;
+  transition: all 160ms var(--ease-spring);
+}
+.q1-opt:hover:not(.disabled) {
+  border-color: var(--accent-blue); color: var(--accent-blue);
+  background: #EEF4FF; transform: translateY(-1px);
+}
+.q1-opt.correct { background: #EDFAF3; border-color: var(--accent-green); color: var(--accent-green); }
+.q1-opt.wrong   { background: #FFF5F7; border-color: var(--accent-rose);  color: var(--accent-rose); }
+.q1-opt.disabled { cursor: default; }
+.q1-fb {
+  margin-top: 10px; padding: 9px 12px; border-radius: var(--radius-sm);
+  font-size: 12px; line-height: 1.6; display: none;
+}
+.q1-fb.show { display: block; }
+.q1-fb.ok  { background: #EDFAF3; color: #1A6B3C; border: 1px solid #A8DFC0; }
+.q1-fb.err { background: #FFF5F7; color: #9B2335; border: 1px solid #F5C6CE; }
 
 /* ============================================================
-   EXAMPLE SENTENCE
+   QUIZ 2 — MATCHING (25 câu, 5 rounds × 5 pairs)
    ============================================================ */
-.example {
-  background: var(--bg-sky);
-  border-radius: var(--radius-md);
-  padding: 12px 16px;
-  margin: 8px 0;
-  font-size: .88rem;
+.q2-round {
+  background: var(--surface); border-radius: var(--radius-lg);
+  border: 1px solid var(--border); padding: 20px;
+  margin-bottom: 16px; box-shadow: var(--shadow-sm);
 }
-.ex-zh { color: var(--text-dark); font-weight: 600; margin-bottom: 2px; }
-.ex-py { color: var(--accent-teal); font-style: italic; font-size: .82rem; margin-bottom: 2px; }
-.ex-vn { color: var(--text-mid); font-size: .82rem; }
-
-/* ============================================================
-   COMPARISON TABLE
-   ============================================================ */
-.cmp-table {
-  width: 100%; border-collapse: collapse;
-  font-size: .88rem; margin-top: 12px;
+.q2-round-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
 }
-.cmp-table th {
-  background: var(--primary);
-  color: #fff; font-weight: 700;
-  padding: 10px 14px; text-align: left;
+.q2-round-title { font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+.q2-round-status { font-size: 12px; color: var(--text-muted); }
+.q2-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.q2-col-label {
+  font-size: 10px; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px;
 }
-.cmp-table th:first-child { border-radius: var(--radius-sm) 0 0 0; }
-.cmp-table th:last-child  { border-radius: 0 var(--radius-sm) 0 0; }
-.cmp-table td {
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-.cmp-table tr:nth-child(even) td { background: var(--bg-lavender); }
-.cmp-table tr:last-child td { border-bottom: none; }
-.cmp-table .zh { font-weight: 700; color: var(--text-dark); }
-.cmp-table .py { color: var(--primary); font-style: italic; font-size: .82rem; }
-
-/* ============================================================
-   STRUCTURE DIAGRAM (词的结构)
-   ============================================================ */
-.struct-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px; margin-top: 16px;
-}
-.struct-card {
-  border-radius: var(--radius-md);
-  padding: 18px 20px;
-  border: 1.5px solid var(--border);
-  background: var(--bg-card);
-  transition: all .2s;
-}
-.struct-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-.sc-header {
-  display: flex; align-items: center; gap: 10px;
-  margin-bottom: 12px;
-}
-.sc-num {
-  width: 28px; height: 28px; border-radius: 50%;
+.q2-item {
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--surface-2);
+  cursor: pointer; font-size: 13px; font-weight: 500;
+  text-align: center; transition: all 160ms var(--ease-spring);
+  user-select: none; min-height: 42px;
   display: flex; align-items: center; justify-content: center;
-  font-size: .8rem; font-weight: 800; flex-shrink: 0;
 }
-.sc-title { font-size: .95rem; font-weight: 700; }
-.sc-pinyin { font-size: .75rem; color: var(--text-light); font-style: italic; }
-.sc-desc { font-size: .83rem; color: var(--text-mid); margin-bottom: 10px; line-height: 1.5; }
-.sc-examples {
-  display: flex; flex-wrap: wrap; gap: 6px;
+.q2-item.hz { font-family: 'Noto Serif SC', serif; font-size: 22px; }
+.q2-item:hover:not(.matched):not(.disabled) {
+  border-color: var(--accent-purple); background: #F3EFFF;
 }
-.sc-ex-chip {
-  background: var(--bg-main);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 3px 10px;
-  font-size: .8rem;
+.q2-item.selected { border-color: var(--accent-blue); background: #EEF4FF; color: var(--accent-blue); }
+.q2-item.matched  {
+  border-color: var(--accent-green); background: #EDFAF3;
+  color: var(--accent-green); cursor: default;
+  animation: matchPop .35s var(--ease-spring) both;
 }
-.sc-ex-chip .zh { font-weight: 700; color: var(--text-dark); }
-.sc-ex-chip .py { color: var(--primary); font-size: .72rem; margin-left: 3px; }
-
-/* Color variants for struct cards */
-.sc-1 { border-color: #C5C2FF; background: #F5F4FF; }
-.sc-1 .sc-num { background: var(--primary); color: #fff; }
-.sc-2 { border-color: #9AE6B4; background: #F0FFF8; }
-.sc-2 .sc-num { background: var(--accent-green); color: #fff; }
-.sc-3 { border-color: #90CDF4; background: #EBF8FF; }
-.sc-3 .sc-num { background: var(--accent-blue); color: #fff; }
-.sc-4 { border-color: #FBD38D; background: #FFFAF0; }
-.sc-4 .sc-num { background: var(--accent-peach); color: #fff; }
-.sc-5 { border-color: #FEB2B2; background: #FFF5F5; }
-.sc-5 .sc-num { background: var(--accent-rose); color: #fff; }
-.sc-6 { border-color: #B2F5EA; background: #E6FFFA; }
-.sc-6 .sc-num { background: var(--accent-teal); color: #fff; }
+.q2-item.wrong-flash { border-color: var(--accent-rose); background: #FFF5F7; animation: shake .3s ease; }
+@keyframes matchPop { 0%{transform:scale(.95)} 60%{transform:scale(1.05)} 100%{transform:scale(1)} }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+.q2-round-result {
+  margin-top: 12px; padding: 10px 14px; border-radius: var(--radius-sm);
+  font-size: 13px; text-align: center; display: none;
+}
+.q2-round-result.show { display: block; }
 
 /* ============================================================
-   TIP / NOTE BOX
+   QUIZ 3 — FILL PINYIN (25 câu)
    ============================================================ */
-.tip-box {
-  border-radius: var(--radius-md);
-  padding: 14px 18px;
-  margin: 14px 0;
-  font-size: .87rem;
-  display: flex; gap: 10px; align-items: flex-start;
+.q3-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px; margin-bottom: 16px;
 }
-.tip-box .tip-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
-.tip-box .tip-body { color: var(--text-mid); line-height: 1.6; }
-.tip-box .tip-body strong { color: var(--text-dark); }
-.tip-warn  { background: #FFFBEB; border: 1px solid #F6E05E; }
-.tip-info  { background: var(--bg-sky); border: 1px solid #90CDF4; }
-.tip-good  { background: var(--bg-mint); border: 1px solid #9AE6B4; }
-.tip-error { background: var(--bg-rose); border: 1px solid #FEB2B2; }
+.q3-card {
+  background: var(--surface); border-radius: var(--radius-md);
+  border: 1px solid var(--border); padding: 16px 12px;
+  text-align: center; box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
+}
+.q3-card:hover { box-shadow: var(--shadow-md); }
+.q3-char { font-family: 'Noto Serif SC', serif; font-size: 38px; font-weight: 700; margin-bottom: 4px; }
+.q3-vn   { font-size: 11px; color: var(--text-muted); margin-bottom: 10px; }
+.q3-input {
+  width: 100%; padding: 7px 8px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); font-size: 13px;
+  text-align: center; outline: none; background: var(--surface-2);
+  transition: border-color var(--transition);
+}
+.q3-input:focus { border-color: var(--accent-teal); background: #F0FDFB; }
+.q3-input.correct { border-color: var(--accent-green); background: #EDFAF3; color: var(--accent-green); font-weight: 700; }
+.q3-input.wrong   { border-color: var(--accent-rose);  background: #FFF5F7; color: var(--accent-rose); }
+.q3-ans { font-size: 11px; margin-top: 5px; min-height: 16px; font-weight: 600; }
+.q3-check-btn {
+  width: 100%; padding: 12px; border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--accent-teal), #2FA090);
+  color: #fff; border: none; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all var(--transition);
+  box-shadow: 0 4px 14px rgba(61,191,168,.3);
+}
+.q3-check-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(61,191,168,.4); }
+.q3-check-btn:disabled { background: var(--border); color: var(--text-muted); cursor: default; box-shadow: none; }
 
 /* ============================================================
-   SECTION DIVIDER
+   QUIZ 4 — CHOOSE MEANING (25 câu)
    ============================================================ */
-.sec-divider {
-  display: flex; align-items: center; gap: 12px;
-  margin: 28px 0 20px;
+.q4-list { display: flex; flex-direction: column; gap: 14px; }
+.q4-card {
+  background: var(--surface); border-radius: var(--radius-lg);
+  border: 1px solid var(--border); padding: 20px 22px;
+  box-shadow: var(--shadow-sm); display: flex; gap: 20px; align-items: flex-start;
+  transition: box-shadow var(--transition);
 }
-.sec-divider-line { flex: 1; height: 1px; background: var(--border); }
-.sec-divider-label {
-  font-size: .78rem; font-weight: 700;
-  color: var(--text-light); letter-spacing: .08em;
-  text-transform: uppercase; white-space: nowrap;
+.q4-card:hover { box-shadow: var(--shadow-md); }
+.q4-left { flex-shrink: 0; text-align: center; min-width: 70px; }
+.q4-char { font-family: 'Noto Serif SC', serif; font-size: 44px; font-weight: 700; line-height: 1; }
+.q4-py   { font-size: 12px; color: var(--accent-blue); font-weight: 600; margin-top: 4px; }
+.q4-right { flex: 1; }
+.q4-num  { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+.q4-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.q4-opt {
+  padding: 9px 14px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--surface-2);
+  cursor: pointer; font-size: 13px; font-weight: 500;
+  color: var(--text-secondary); transition: all 160ms var(--ease-spring);
 }
+.q4-opt:hover:not(.disabled) {
+  border-color: var(--accent-amber); color: var(--accent-amber);
+  background: #FFF8E6; transform: translateY(-1px);
+}
+.q4-opt.correct { background: #EDFAF3; border-color: var(--accent-green); color: var(--accent-green); font-weight: 700; }
+.q4-opt.wrong   { background: #FFF5F7; border-color: var(--accent-rose);  color: var(--accent-rose); font-weight: 700; }
+.q4-opt.disabled { cursor: default; }
+.q4-fb {
+  margin-top: 10px; padding: 9px 12px; border-radius: var(--radius-sm);
+  font-size: 12px; line-height: 1.6; display: none;
+}
+.q4-fb.show { display: block; }
+.q4-fb.ok  { background: #EDFAF3; color: #1A6B3C; border: 1px solid #A8DFC0; }
+.q4-fb.err { background: #FFF5F7; color: #9B2335; border: 1px solid #F5C6CE; }
 
 /* ============================================================
-   PROGRESS PILL
+   RESULT BANNER
    ============================================================ */
-.progress-row {
-  display: flex; flex-wrap: wrap; gap: 8px;
-  margin-bottom: 24px;
+.result-banner {
+  background: linear-gradient(135deg, #1A2340, #2C3E6B);
+  border-radius: var(--radius-xl); padding: 32px 36px;
+  color: #fff; text-align: center; margin-top: 24px;
+  display: none;
 }
-.prog-pill {
-  background: var(--bg-card);
-  border: 1.5px solid var(--border);
-  border-radius: 20px;
-  padding: 6px 14px;
-  font-size: .78rem; font-weight: 600;
-  color: var(--text-mid);
-  display: flex; align-items: center; gap: 6px;
-  cursor: pointer; transition: all .2s;
-}
-.prog-pill:hover, .prog-pill.active {
-  background: var(--primary-light);
-  border-color: var(--primary);
-  color: var(--primary);
-}
-.prog-pill .dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--border-mid);
-}
-.prog-pill.active .dot { background: var(--primary); }
+.result-banner.show { display: block; animation: fadeIn .5s ease both; }
+.result-banner h2 { font-family: 'Noto Serif SC', serif; font-size: 24px; margin-bottom: 8px; }
+.result-banner p  { font-size: 14px; opacity: .85; }
+.result-stars { font-size: 36px; margin: 12px 0; }
 
 /* ============================================================
-   HIGHLIGHT INLINE
+   SCROLL TO TOP
    ============================================================ */
-.hl-purple { background: var(--primary-light); color: var(--primary); padding: 1px 6px; border-radius: 4px; font-weight: 700; }
-.hl-teal   { background: #E6FFFA; color: #2C7A7B; padding: 1px 6px; border-radius: 4px; font-weight: 700; }
-.hl-peach  { background: #FFFAF0; color: #C05621; padding: 1px 6px; border-radius: 4px; font-weight: 700; }
-.hl-rose   { background: var(--bg-rose); color: #C53030; padding: 1px 6px; border-radius: 4px; font-weight: 700; }
-.hl-green  { background: var(--bg-mint); color: #276749; padding: 1px 6px; border-radius: 4px; font-weight: 700; }
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media (max-width: 640px) {
-  .header-inner { gap: 8px; }
-  .header-logo  { font-size: 1.2rem; }
-  .header-sub   { display: none; }
-  .section-hero { padding: 22px 20px; }
-  .hero-title   { font-size: 1.3rem; }
-  .section-hero::before { font-size: 4rem; }
-  .card         { padding: 18px 16px; }
-  .struct-grid  { grid-template-columns: 1fr; }
-  .vocab-grid   { grid-template-columns: repeat(2, 1fr); }
-  .main-wrap    { padding: 20px 12px 60px; }
-  .tab-btn      { padding: 8px 12px 10px; font-size: .76rem; }
+.scroll-top {
+  position: fixed; bottom: 28px; right: 24px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent-blue); color: #fff;
+  border: none; cursor: pointer; font-size: 18px;
+  box-shadow: 0 4px 16px rgba(91,141,239,.35);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transform: translateY(12px);
+  transition: all var(--transition); z-index: 50;
 }
-
-/* ============================================================
-   SCROLL ANIMATION
-   ============================================================ */
-.fade-in {
-  opacity: 0; transform: translateY(16px);
-  transition: opacity .4s ease, transform .4s ease;
-}
-.fade-in.visible { opacity: 1; transform: translateY(0); }
+.scroll-top.visible { opacity: 1; transform: translateY(0); }
+.scroll-top:hover { background: #4A7DE0; transform: translateY(-2px); }
 
 /* ============================================================
    FOOTER
    ============================================================ */
 .site-footer {
-  text-align: center; padding: 24px;
-  font-size: .78rem; color: var(--text-tiny);
+  margin-top: 48px; padding: 24px 0 40px;
   border-top: 1px solid var(--border);
-  margin-top: 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-text { font-size: 13px; color: var(--text-muted); }
+.footer-text strong { color: var(--text-secondary); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 680px) {
+  .nav-tabs { display: none; }
+  .nav-toggle { display: flex; }
+  .q1-grid { grid-template-columns: 1fr; }
+  .q4-card { flex-direction: column; gap: 12px; }
+  .q4-opts { grid-template-columns: 1fr; }
+  .q3-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .score-dashboard { flex-wrap: wrap; }
+  .score-cell { min-width: 70px; }
+  .hero { padding: 24px 20px; }
+  .page-wrapper { padding-left: 14px; padding-right: 14px; }
+}
+@media (max-width: 420px) {
+  .q2-cols { grid-template-columns: 1fr; }
+  .q1-opts { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print {
+  .nav, .nav-drawer, .scroll-top, .reading-progress,
+  .score-dashboard, .site-footer, .q3-check-btn { display: none !important; }
+  .quiz-section { display: block !important; page-break-after: always; }
+  body { background: #fff; }
 }
 </style>
 </head>
 <body>
-
-<!-- ══════════════════════════════════════════════════════════
-     HEADER
-══════════════════════════════════════════════════════════ -->
-<header class="site-header">
-  <div class="header-inner">
-    <div class="header-logo">现代汉语 · 词汇</div>
-    <div class="header-sub">Từ Vựng Tiếng Trung Hiện Đại<br>Chương 3 — Giáo trình đại học</div>
-    <div class="header-badge">📚 Phase 1</div>
-  </div>
-</header>
-
-<!-- ══════════════════════════════════════════════════════════
-     TAB NAVIGATION
-══════════════════════════════════════════════════════════ -->
-<nav class="tab-nav" role="navigation">
-  <div class="tab-list">
-    <button class="tab-btn active" onclick="switchTab('s1')" data-tab="s1">
-      <span class="tab-num">1</span>词汇学 Tổng quan
-    </button>
-    <button class="tab-btn" onclick="switchTab('s2')" data-tab="s2">
-      <span class="tab-num">2</span>词的结构 Cấu tạo từ
-    </button>
-    <button class="tab-btn" onclick="switchTab('s3')" data-tab="s3">
-      <span class="tab-num">3</span>词义 Nghĩa từ
-    </button>
-    <button class="tab-btn" onclick="switchTab('s4')" data-tab="s4">
-      <span class="tab-num">4</span>词义变化 Biến đổi nghĩa
-    </button>
-    <button class="tab-btn" onclick="switchTab('s5')" data-tab="s5">
-      <span class="tab-num">5</span>词汇构成 Thành phần
-    </button>
-    <button class="tab-btn" onclick="switchTab('s6')" data-tab="s6">
-      <span class="tab-num">6</span>熟语 Thành ngữ
-    </button>
-  </div>
+<!-- Reading progress -->
+<div class="reading-progress"><div class="reading-progress-bar" id="readingBar"></div></div>
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="nav" id="mainNav">
+<div class="nav-brand">
+<div class="nav-logo">练</div>
+<div>
+<div class="nav-title">汉字练习</div>
+<div class="nav-sub">225 câu luyện tập</div>
+</div>
+</div>
+<div class="nav-tabs" id="navTabs">
+<button class="nav-tab active" onclick="showQuiz('q1',this)">
+      🧩 Lục Thư <span class="cnt">150</span>
+</button>
+<button class="nav-tab" onclick="showQuiz('q2',this)">
+      🔗 Ghép cặp <span class="cnt">25</span>
+</button>
+<button class="nav-tab" onclick="showQuiz('q3',this)">
+      🔤 Pinyin <span class="cnt">25</span>
+</button>
+<button class="nav-tab" onclick="showQuiz('q4',this)">
+      📖 Chọn nghĩa <span class="cnt">25</span>
+</button>
+</div>
+<button aria-label="Menu" class="nav-toggle" id="navToggle" onclick="toggleDrawer()">
+<span></span><span></span><span></span>
+</button>
 </nav>
-
-<!-- ══════════════════════════════════════════════════════════
-     MAIN CONTENT
-══════════════════════════════════════════════════════════ -->
-<main class="main-wrap">
-
-<!-- ╔══════════════════════════════════════════════════════╗
-     ║  SECTION 1 — 词汇和词汇学                            ║
-     ╚══════════════════════════════════════════════════════╝ -->
-<div id="s1" class="section-panel active">
-
-  <div class="section-hero" data-hanzi="词">
-    <div class="hero-tag">第一节 · Section 1</div>
-    <div class="hero-title"><span class="hanzi">词汇</span>和<span class="hanzi">词汇学</span></div>
-    <div class="hero-pinyin">cí huì hé cí huì xué</div>
-    <div class="hero-desc">Từ vựng là gì? Từ vựng học nghiên cứu điều gì? Phân biệt <strong>词</strong> và <strong>语素</strong> — nền tảng để hiểu toàn bộ hệ thống từ tiếng Trung.</div>
-  </div>
-
-  <!-- Khái niệm cơ bản -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-purple">🔑</span>
-      Khái niệm cốt lõi
-    </div>
-
-    <div class="def-box">
-      <strong>词汇 (cí huì)</strong> — Từ vựng: Toàn bộ tập hợp các từ và ngữ cố định trong một ngôn ngữ, hoặc trong một tác phẩm / lĩnh vực cụ thể.
-    </div>
-    <div class="def-box" style="border-color: var(--accent-teal); background: var(--bg-mint);">
-      <strong>词汇学 (cí huì xué)</strong> — Từ vựng học: Ngành ngôn ngữ học chuyên nghiên cứu từ vựng — nguồn gốc, cấu tạo, nghĩa, sự biến đổi và hệ thống từ vựng.
-    </div>
-
-    <div class="tip-box tip-warn">
-      <span class="tip-icon">⚠️</span>
-      <div class="tip-body">
-        <strong>Lỗi người Việt hay mắc:</strong> Nhầm lẫn <span class="hl-purple">词汇</span> (toàn bộ vốn từ) với <span class="hl-teal">词</span> (một từ đơn lẻ). Ví dụ: "Tôi học được nhiều <em>词汇</em>" ✅ — không nói "Tôi học được nhiều <em>词</em>" khi muốn nói về số lượng từ đã học.
-      </div>
-    </div>
-  </div>
-
-  <!-- Phân biệt 词 vs 语素 -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-teal">⚖️</span>
-      Phân biệt: <span class="hl-purple">词 cí</span> vs <span class="hl-teal">语素 yǔsù</span>
-    </div>
-
-    <table class="cmp-table">
-      <thead>
-        <tr>
-          <th>Tiêu chí</th>
-          <th>词 (Từ)</th>
-          <th>语素 (Hình vị)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Định nghĩa</td>
-          <td>Đơn vị ngôn ngữ <strong>nhỏ nhất có thể dùng độc lập</strong></td>
-          <td>Đơn vị <strong>nhỏ nhất có nghĩa</strong> trong ngôn ngữ</td>
-        </tr>
-        <tr>
-          <td>Dùng độc lập?</td>
-          <td class="zh">✅ Có thể</td>
-          <td class="zh">❌ Thường không</td>
-        </tr>
-        <tr>
-          <td>Ví dụ</td>
-          <td><span class="zh">人 rén</span> — người<br><span class="zh">学习 xuéxí</span> — học tập</td>
-          <td><span class="zh">学 xué</span> (học)<br><span class="zh">习 xí</span> (luyện tập)</td>
-        </tr>
-        <tr>
-          <td>Quan hệ</td>
-          <td colspan="2">Từ được tạo thành từ một hoặc nhiều hình vị (语素)</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="tip-box tip-info" style="margin-top:14px;">
-      <span class="tip-icon">💡</span>
-      <div class="tip-body">
-        <strong>Mẹo nhớ:</strong> 语素 giống như "viên gạch" — có nghĩa nhưng chưa thành "ngôi nhà". 词 là "ngôi nhà" — có thể dùng độc lập trong câu.
-      </div>
-    </div>
-  </div>
-
-  <!-- Phân loại 语素 -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-green">🧩</span>
-      Phân loại 语素 (Hình vị)
-    </div>
-
-    <div class="struct-grid">
-      <div class="struct-card sc-1">
-        <div class="sc-header">
-          <div class="sc-num">1</div>
-          <div>
-            <div class="sc-title">自由语素</div>
-            <div class="sc-pinyin">zìyóu yǔsù — Hình vị tự do</div>
-          </div>
-        </div>
-        <div class="sc-desc">Có thể dùng độc lập như một từ, hoặc kết hợp tự do với hình vị khác.</div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">人</span><span class="py">rén</span></span>
-          <span class="sc-ex-chip"><span class="zh">走</span><span class="py">zǒu</span></span>
-          <span class="sc-ex-chip"><span class="zh">好</span><span class="py">hǎo</span></span>
-          <span class="sc-ex-chip"><span class="zh">大</span><span class="py">dà</span></span>
-        </div>
-      </div>
-
-      <div class="struct-card sc-2">
-        <div class="sc-header">
-          <div class="sc-num">2</div>
-          <div>
-            <div class="sc-title">半自由语素</div>
-            <div class="sc-pinyin">bàn zìyóu yǔsù — Hình vị bán tự do</div>
-          </div>
-        </div>
-        <div class="sc-desc">Có thể kết hợp tự do nhưng không dùng độc lập một mình.</div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">民</span><span class="py">mín</span></span>
-          <span class="sc-ex-chip"><span class="zh">军</span><span class="py">jūn</span></span>
-          <span class="sc-ex-chip"><span class="zh">书</span><span class="py">shū</span></span>
-        </div>
-      </div>
-
-      <div class="struct-card sc-3">
-        <div class="sc-header">
-          <div class="sc-num">3</div>
-          <div>
-            <div class="sc-title">不自由语素</div>
-            <div class="sc-pinyin">bù zìyóu yǔsù — Hình vị bất tự do</div>
-          </div>
-        </div>
-        <div class="sc-desc">Không thể dùng độc lập, chỉ xuất hiện trong từ ghép cố định.</div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">初</span><span class="py">chū</span></span>
-          <span class="sc-ex-chip"><span class="zh">第</span><span class="py">dì</span></span>
-          <span class="sc-ex-chip"><span class="zh">阿</span><span class="py">ā</span></span>
-          <span class="sc-ex-chip"><span class="zh">者</span><span class="py">zhě</span></span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Phân loại từ theo số lượng hình vị -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-peach">📊</span>
-      Phân loại từ theo số lượng 语素
-    </div>
-
-    <table class="cmp-table">
-      <thead>
-        <tr><th>Loại từ</th><th>Số 语素</th><th>Ví dụ</th><th>Nghĩa</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span class="hl-purple">单纯词 dānchún cí</span><br><small>Từ đơn thuần</small></td>
-          <td style="text-align:center">1</td>
-          <td class="zh">人 rén / 山 shān / 跑 pǎo</td>
-          <td>người / núi / chạy</td>
-        </tr>
-        <tr>
-          <td><span class="hl-teal">合成词 héchéng cí</span><br><small>Từ ghép</small></td>
-          <td style="text-align:center">≥ 2</td>
-          <td class="zh">学习 xuéxí / 电话 diànhuà</td>
-          <td>học tập / điện thoại</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="sec-divider"><div class="sec-divider-line"></div><div class="sec-divider-label">Từ đơn thuần đặc biệt</div><div class="sec-divider-line"></div></div>
-
-    <div class="vocab-grid">
-      <div class="vocab-chip">
-        <span class="vc-hanzi">葡萄</span>
-        <span class="vc-pinyin">pú táo</span>
-        <span class="vc-viet">nho (2 âm tiết, 1 hình vị)</span>
-      </div>
-      <div class="vocab-chip">
-        <span class="vc-hanzi">蜘蛛</span>
-        <span class="vc-pinyin">zhī zhū</span>
-        <span class="vc-viet">nhện (từ láy âm)</span>
-      </div>
-      <div class="vocab-chip">
-        <span class="vc-hanzi">芙蓉</span>
-        <span class="vc-pinyin">fú róng</span>
-        <span class="vc-viet">hoa phù dung</span>
-      </div>
-      <div class="vocab-chip">
-        <span class="vc-hanzi">沙发</span>
-        <span class="vc-pinyin">shā fā</span>
-        <span class="vc-viet">sofa (từ ngoại lai)</span>
-      </div>
-      <div class="vocab-chip">
-        <span class="vc-hanzi">巧克力</span>
-        <span class="vc-pinyin">qiǎo kè lì</span>
-        <span class="vc-viet">chocolate</span>
-      </div>
-      <div class="vocab-chip">
-        <span class="vc-hanzi">马虎</span>
-        <span class="vc-pinyin">mǎ hu</span>
-        <span class="vc-viet">cẩu thả, qua loa</span>
-      </div>
-    </div>
-
-    <div class="tip-box tip-good" style="margin-top:14px;">
-      <span class="tip-icon">✅</span>
-      <div class="tip-body">
-        <strong>Lưu ý quan trọng:</strong> Từ như <span class="hl-purple">葡萄</span>, <span class="hl-purple">蜘蛛</span> tuy có 2 chữ nhưng là <strong>单纯词</strong> vì mỗi chữ không mang nghĩa độc lập — tách ra thì vô nghĩa!
-      </div>
-    </div>
-  </div>
-
-  <!-- Đối tượng nghiên cứu từ vựng học -->
-  <div class="card card-mint fade-in">
-    <div class="card-title">
-      <span class="icon icon-green">🎯</span>
-      词汇学 nghiên cứu những gì?
-    </div>
-    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:12px; margin-top:8px;">
-      <div style="background:#fff; border-radius:12px; padding:14px; border:1px solid #9AE6B4;">
-        <div style="font-size:1.4rem; margin-bottom:6px;">🔤</div>
-        <div style="font-weight:700; font-size:.9rem; margin-bottom:4px;">Cấu tạo từ</div>
-        <div style="font-size:.8rem; color:var(--text-mid);">词的结构 — Từ được tạo ra như thế nào?</div>
-      </div>
-      <div style="background:#fff; border-radius:12px; padding:14px; border:1px solid #9AE6B4;">
-        <div style="font-size:1.4rem; margin-bottom:6px;">💬</div>
-        <div style="font-weight:700; font-size:.9rem; margin-bottom:4px;">Nghĩa của từ</div>
-        <div style="font-size:.8rem; color:var(--text-mid);">词义 — Từ mang nghĩa gì, nghĩa thay đổi ra sao?</div>
-      </div>
-      <div style="background:#fff; border-radius:12px; padding:14px; border:1px solid #9AE6B4;">
-        <div style="font-size:1.4rem; margin-bottom:6px;">🌐</div>
-        <div style="font-weight:700; font-size:.9rem; margin-bottom:4px;">Thành phần từ vựng</div>
-        <div style="font-size:.8rem; color:var(--text-mid);">词汇构成 — Từ cơ bản, từ ngoại lai, từ địa phương...</div>
-      </div>
-      <div style="background:#fff; border-radius:12px; padding:14px; border:1px solid #9AE6B4;">
-        <div style="font-size:1.4rem; margin-bottom:6px;">📖</div>
-        <div style="font-weight:700; font-size:.9rem; margin-bottom:4px;">Thành ngữ & tục ngữ</div>
-        <div style="font-size:.8rem; color:var(--text-mid);">熟语 — Thành ngữ, quán ngữ, tục ngữ...</div>
-      </div>
-    </div>
-  </div>
-
-</div><!-- /s1 -->
-
-
-<!-- ╔══════════════════════════════════════════════════════╗
-     ║  SECTION 2 — 词的结构 (Cấu tạo từ)                  ║
-     ╚══════════════════════════════════════════════════════╝ -->
-<div id="s2" class="section-panel">
-
-  <div class="section-hero" data-hanzi="构">
-    <div class="hero-tag">第二节 · Section 2</div>
-    <div class="hero-title"><span class="hanzi">词的结构</span></div>
-    <div class="hero-pinyin">cí de jiégòu — Cấu tạo từ</div>
-    <div class="hero-desc">Từ ghép (合成词) trong tiếng Trung được tạo thành theo <strong>6 kiểu cấu tạo</strong> chính. Đây là kiến thức nền tảng để đoán nghĩa từ mới và mở rộng vốn từ hiệu quả.</div>
-  </div>
-
-  <!-- Tổng quan 6 kiểu -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-purple">🗺️</span>
-      Tổng quan 6 kiểu cấu tạo từ ghép (合成词)
-    </div>
-    <div class="progress-row">
-      <span class="prog-pill active" onclick="showStruct('all')"><span class="dot"></span>Tất cả</span>
-      <span class="prog-pill" onclick="showStruct('lianhe')"><span class="dot"></span>联合式</span>
-      <span class="prog-pill" onclick="showStruct('pianzhen')"><span class="dot"></span>偏正式</span>
-      <span class="prog-pill" onclick="showStruct('buchong')"><span class="dot"></span>补充式</span>
-      <span class="prog-pill" onclick="showStruct('dongbin')"><span class="dot"></span>动宾式</span>
-      <span class="prog-pill" onclick="showStruct('zhuwei')"><span class="dot"></span>主谓式</span>
-      <span class="prog-pill" onclick="showStruct('chongdie')"><span class="dot"></span>重叠式</span>
-    </div>
-
-    <div class="struct-grid" id="struct-grid">
-
-      <!-- 1. 联合式 -->
-      <div class="struct-card sc-1" data-type="lianhe">
-        <div class="sc-header">
-          <div class="sc-num">1</div>
-          <div>
-            <div class="sc-title">联合式 liánhé shì</div>
-            <div class="sc-pinyin">Kiểu liên hợp (đẳng lập)</div>
-          </div>
-        </div>
-        <div class="sc-desc">
-          Hai hình vị <strong>ngang hàng nhau</strong>, nghĩa tương đồng, tương phản hoặc bổ sung. Công thức: <span class="hl-purple">A + B</span> (A ≈ B hoặc A ↔ B)
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">语言</span><span class="py">yǔyán</span></span>
-          <span class="sc-ex-chip"><span class="zh">道路</span><span class="py">dàolù</span></span>
-          <span class="sc-ex-chip"><span class="zh">买卖</span><span class="py">mǎimài</span></span>
-          <span class="sc-ex-chip"><span class="zh">开关</span><span class="py">kāiguān</span></span>
-          <span class="sc-ex-chip"><span class="zh">大小</span><span class="py">dàxiǎo</span></span>
-          <span class="sc-ex-chip"><span class="zh">是非</span><span class="py">shìfēi</span></span>
-        </div>
-      </div>
-
-      <!-- 2. 偏正式 -->
-      <div class="struct-card sc-2" data-type="pianzhen">
-        <div class="sc-header">
-          <div class="sc-num">2</div>
-          <div>
-            <div class="sc-title">偏正式 piānzhèng shì</div>
-            <div class="sc-pinyin">Kiểu chính phụ (định ngữ)</div>
-          </div>
-        </div>
-        <div class="sc-desc">
-          Hình vị trước <strong>bổ nghĩa / hạn định</strong> cho hình vị sau. Công thức: <span class="hl-green">修饰语 + 中心语</span>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">火车</span><span class="py">huǒchē</span></span>
-          <span class="sc-ex-chip"><span class="zh">电话</span><span class="py">diànhuà</span></span>
-          <span class="sc-ex-chip"><span class="zh">白菜</span><span class="py">báicài</span></span>
-          <span class="sc-ex-chip"><span class="zh">黑板</span><span class="py">hēibǎn</span></span>
-          <span class="sc-ex-chip"><span class="zh">飞机</span><span class="py">fēijī</span></span>
-          <span class="sc-ex-chip"><span class="zh">汽车</span><span class="py">qìchē</span></span>
-        </div>
-      </div>
-
-      <!-- 3. 补充式 -->
-      <div class="struct-card sc-3" data-type="buchong">
-        <div class="sc-header">
-          <div class="sc-num">3</div>
-          <div>
-            <div class="sc-title">补充式 bǔchōng shì</div>
-            <div class="sc-pinyin">Kiểu bổ sung (kết quả)</div>
-          </div>
-        </div>
-        <div class="sc-desc">
-          Hình vị sau <strong>bổ sung / nói rõ kết quả</strong> cho hình vị trước. Công thức: <span class="hl-teal">动词/形容词 + 补语</span>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">提高</span><span class="py">tígāo</span></span>
-          <span class="sc-ex-chip"><span class="zh">扩大</span><span class="py">kuòdà</span></span>
-          <span class="sc-ex-chip"><span class="zh">改变</span><span class="py">gǎibiàn</span></span>
-          <span class="sc-ex-chip"><span class="zh">说明</span><span class="py">shuōmíng</span></span>
-          <span class="sc-ex-chip"><span class="zh">推翻</span><span class="py">tuīfān</span></span>
-          <span class="sc-ex-chip"><span class="zh">降低</span><span class="py">jiàngdī</span></span>
-        </div>
-      </div>
-
-      <!-- 4. 动宾式 -->
-      <div class="struct-card sc-4" data-type="dongbin">
-        <div class="sc-header">
-          <div class="sc-num">4</div>
-          <div>
-            <div class="sc-title">动宾式 dòngbīn shì</div>
-            <div class="sc-pinyin">Kiểu động-tân (V + O)</div>
-          </div>
-        </div>
-        <div class="sc-desc">
-          Hình vị trước là <strong>động từ</strong>, hình vị sau là <strong>tân ngữ</strong>. Công thức: <span class="hl-peach">动词 + 宾语</span>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">司机</span><span class="py">sījī</span></span>
-          <span class="sc-ex-chip"><span class="zh">管家</span><span class="py">guǎnjiā</span></span>
-          <span class="sc-ex-chip"><span class="zh">革命</span><span class="py">gémìng</span></span>
-          <span class="sc-ex-chip"><span class="zh">出版</span><span class="py">chūbǎn</span></span>
-          <span class="sc-ex-chip"><span class="zh">动员</span><span class="py">dòngyuán</span></span>
-          <span class="sc-ex-chip"><span class="zh">签名</span><span class="py">qiānmíng</span></span>
-        </div>
-      </div>
-
-      <!-- 5. 主谓式 -->
-      <div class="struct-card sc-5" data-type="zhuwei">
-        <div class="sc-header">
-          <div class="sc-num">5</div>
-          <div>
-            <div class="sc-title">主谓式 zhǔwèi shì</div>
-            <div class="sc-pinyin">Kiểu chủ-vị (S + V)</div>
-          </div>
-        </div>
-        <div class="sc-desc">
-          Hình vị trước là <strong>chủ ngữ</strong>, hình vị sau là <strong>vị ngữ</strong>. Cấu trúc giống một mệnh đề nhỏ.
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">地震</span><span class="py">dìzhèn</span></span>
-          <span class="sc-ex-chip"><span class="zh">心疼</span><span class="py">xīnténg</span></span>
-          <span class="sc-ex-chip"><span class="zh">眼红</span><span class="py">yǎnhóng</span></span>
-          <span class="sc-ex-chip"><span class="zh">霜降</span><span class="py">shuāngjiàng</span></span>
-          <span class="sc-ex-chip"><span class="zh">年轻</span><span class="py">niánqīng</span></span>
-          <span class="sc-ex-chip"><span class="zh">头疼</span><span class="py">tóuténg</span></span>
-        </div>
-      </div>
-
-      <!-- 6. 重叠式 -->
-      <div class="struct-card sc-6" data-type="chongdie">
-        <div class="sc-header">
-          <div class="sc-num">6</div>
-          <div>
-            <div class="sc-title">重叠式 chóngdié shì</div>
-            <div class="sc-pinyin">Kiểu láy (lặp hình vị)</div>
-          </div>
-        </div>
-        <div class="sc-desc">
-          Lặp lại cùng một hình vị. Thường tạo nghĩa <strong>nhẹ nhàng, thân mật</strong> hoặc <strong>phân phối đều</strong>.
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">爸爸</span><span class="py">bàba</span></span>
-          <span class="sc-ex-chip"><span class="zh">妈妈</span><span class="py">māma</span></span>
-          <span class="sc-ex-chip"><span class="zh">哥哥</span><span class="py">gēge</span></span>
-          <span class="sc-ex-chip"><span class="zh">看看</span><span class="py">kànkan</span></span>
-          <span class="sc-ex-chip"><span class="zh">慢慢</span><span class="py">mànmàn</span></span>
-          <span class="sc-ex-chip"><span class="zh">人人</span><span class="py">rénrén</span></span>
-        </div>
-      </div>
-
-    </div><!-- /struct-grid -->
-  </div>
-
-  <!-- Phân tích sâu từng kiểu -->
-  <div class="sec-divider fade-in">
-    <div class="sec-divider-line"></div>
-    <div class="sec-divider-label">Phân tích chuyên sâu</div>
-    <div class="sec-divider-line"></div>
-  </div>
-
-  <!-- 联合式 chi tiết -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-purple">1️⃣</span>
-      联合式 — Kiểu liên hợp (chi tiết)
-    </div>
-    <p style="font-size:.88rem; color:var(--text-mid); margin-bottom:14px;">Hai hình vị có quan hệ <strong>ngang hàng</strong>. Có 3 tiểu loại:</p>
-
-    <div class="tip-box tip-info">
-      <span class="tip-icon">🔵</span>
-      <div class="tip-body">
-        <strong>Loại A — Nghĩa tương đồng (同义/近义):</strong><br>
-        <span class="hl-purple">语言</span> (ngôn ngữ) — 语 ≈ 言 đều nghĩa là "lời nói"<br>
-        <span class="hl-purple">道路</span> (đường sá) — 道 ≈ 路 đều nghĩa là "đường"<br>
-        <span class="hl-purple">朋友</span> (bạn bè) — 朋 ≈ 友 đều nghĩa là "bạn"
-      </div>
-    </div>
-    <div class="tip-box tip-warn">
-      <span class="tip-icon">🟡</span>
-      <div class="tip-body">
-        <strong>Loại B — Nghĩa tương phản (反义):</strong><br>
-        <span class="hl-peach">买卖</span> (buôn bán) — 买 (mua) ↔ 卖 (bán)<br>
-        <span class="hl-peach">开关</span> (công tắc) — 开 (mở) ↔ 关 (đóng)<br>
-        <span class="hl-peach">大小</span> (kích cỡ) — 大 (to) ↔ 小 (nhỏ)
-      </div>
-    </div>
-    <div class="tip-box tip-good">
-      <span class="tip-icon">🟢</span>
-      <div class="tip-body">
-        <strong>Loại C — Nghĩa liên quan (相关):</strong><br>
-        <span class="hl-green">兄弟</span> (anh em) — 兄 (anh) + 弟 (em)<br>
-        <span class="hl-green">父母</span> (cha mẹ) — 父 (cha) + 母 (mẹ)<br>
-        <span class="hl-green">山水</span> (sơn thủy) — 山 (núi) + 水 (nước)
-      </div>
-    </div>
-  </div>
-
-  <!-- 偏正式 chi tiết -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-green">2️⃣</span>
-      偏正式 — Kiểu chính phụ (chi tiết)
-    </div>
-    <p style="font-size:.88rem; color:var(--text-mid); margin-bottom:14px;">Hình vị trước <strong>hạn định / bổ nghĩa</strong> cho hình vị sau (trung tâm). Có 2 tiểu loại:</p>
-
-    <table class="cmp-table">
-      <thead>
-        <tr><th>Tiểu loại</th><th>Cấu trúc</th><th>Ví dụ</th><th>Phân tích</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Định ngữ + Danh từ</strong></td>
-          <td>形/名 + 名</td>
-          <td><span class="zh">火车 huǒchē</span></td>
-          <td>火(lửa) + 车(xe) → xe lửa</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td></td>
-          <td><span class="zh">黑板 hēibǎn</span></td>
-          <td>黑(đen) + 板(bảng) → bảng đen</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td></td>
-          <td><span class="zh">电话 diànhuà</span></td>
-          <td>电(điện) + 话(lời) → điện thoại</td>
-        </tr>
-        <tr>
-          <td><strong>Trạng ngữ + Động từ</strong></td>
-          <td>副/名 + 动</td>
-          <td><span class="zh">互助 hùzhù</span></td>
-          <td>互(lẫn nhau) + 助(giúp) → giúp đỡ lẫn nhau</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td></td>
-          <td><span class="zh">笔直 bǐzhí</span></td>
-          <td>笔(bút) + 直(thẳng) → thẳng tắp</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="tip-box tip-warn" style="margin-top:14px;">
-      <span class="tip-icon">💡</span>
-      <div class="tip-body">
-        <strong>Mẹo đoán nghĩa từ mới:</strong> Với từ 偏正式, hình vị <strong>sau</strong> thường là nghĩa chính. Ví dụ: <span class="hl-purple">飞机</span> — 机 (máy) là trung tâm, 飞 (bay) là định ngữ → "máy bay".
-      </div>
-    </div>
-  </div>
-
-  <!-- 动宾式 vs 主谓式 so sánh -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-peach">⚖️</span>
-      So sánh: 动宾式 vs 主谓式
-    </div>
-
-    <table class="cmp-table">
-      <thead>
-        <tr><th>Tiêu chí</th><th>动宾式 (V+O)</th><th>主谓式 (S+V)</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Cấu trúc</td>
-          <td>Động từ → Tân ngữ</td>
-          <td>Chủ ngữ → Vị ngữ</td>
-        </tr>
-        <tr>
-          <td>Hỏi thế nào?</td>
-          <td>"[A] làm gì?" → [A] + [B]</td>
-          <td>"[A] như thế nào?" → [A] + [B]</td>
-        </tr>
-        <tr>
-          <td>Ví dụ 1</td>
-          <td><span class="zh">革命 gémìng</span><br>革(thay đổi) + 命(mệnh) → cách mạng</td>
-          <td><span class="zh">地震 dìzhèn</span><br>地(đất) + 震(rung) → động đất</td>
-        </tr>
-        <tr>
-          <td>Ví dụ 2</td>
-          <td><span class="zh">出版 chūbǎn</span><br>出(ra) + 版(bản in) → xuất bản</td>
-          <td><span class="zh">心疼 xīnténg</span><br>心(tim) + 疼(đau) → xót xa</td>
-        </tr>
-        <tr>
-          <td>Ví dụ 3</td>
-          <td><span class="zh">签名 qiānmíng</span><br>签(ký) + 名(tên) → ký tên</td>
-          <td><span class="zh">眼红 yǎnhóng</span><br>眼(mắt) + 红(đỏ) → ghen tị</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- 重叠式 chi tiết -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-teal">6️⃣</span>
-      重叠式 — Kiểu láy (chi tiết)
-    </div>
-    <p style="font-size:.88rem; color:var(--text-mid); margin-bottom:14px;">Lặp hình vị tạo ra sắc thái nghĩa khác nhau tùy từ loại:</p>
-
-    <div class="struct-grid">
-      <div class="struct-card sc-1">
-        <div class="sc-header">
-          <div class="sc-num" style="font-size:.7rem">名</div>
-          <div>
-            <div class="sc-title">Danh từ láy</div>
-            <div class="sc-pinyin">Thân mật, gần gũi</div>
-          </div>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">爸爸</span><span class="py">bàba</span></span>
-          <span class="sc-ex-chip"><span class="zh">妈妈</span><span class="py">māma</span></span>
-          <span class="sc-ex-chip"><span class="zh">哥哥</span><span class="py">gēge</span></span>
-          <span class="sc-ex-chip"><span class="zh">姐姐</span><span class="py">jiějie</span></span>
-        </div>
-      </div>
-      <div class="struct-card sc-2">
-        <div class="sc-header">
-          <div class="sc-num" style="font-size:.7rem">动</div>
-          <div>
-            <div class="sc-title">Động từ láy</div>
-            <div class="sc-pinyin">Thử làm, nhẹ nhàng</div>
-          </div>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">看看</span><span class="py">kànkan</span></span>
-          <span class="sc-ex-chip"><span class="zh">说说</span><span class="py">shuōshuo</span></span>
-          <span class="sc-ex-chip"><span class="zh">想想</span><span class="py">xiǎngxiǎng</span></span>
-        </div>
-      </div>
-      <div class="struct-card sc-3">
-        <div class="sc-header">
-          <div class="sc-num" style="font-size:.7rem">形</div>
-          <div>
-            <div class="sc-title">Tính từ láy</div>
-            <div class="sc-pinyin">Tăng mức độ / sinh động</div>
-          </div>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">慢慢</span><span class="py">mànmàn</span></span>
-          <span class="sc-ex-chip"><span class="zh">好好</span><span class="py">hǎohǎo</span></span>
-          <span class="sc-ex-chip"><span class="zh">高高</span><span class="py">gāogāo</span></span>
-        </div>
-      </div>
-      <div class="struct-card sc-4">
-        <div class="sc-header">
-          <div class="sc-num" style="font-size:.7rem">量</div>
-          <div>
-            <div class="sc-title">Lượng từ láy</div>
-            <div class="sc-pinyin">Phân phối đều, mỗi...</div>
-          </div>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">人人</span><span class="py">rénrén</span></span>
-          <span class="sc-ex-chip"><span class="zh">天天</span><span class="py">tiāntiān</span></span>
-          <span class="sc-ex-chip"><span class="zh">个个</span><span class="py">gègè</span></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="tip-box tip-error" style="margin-top:14px;">
-      <span class="tip-icon">❌</span>
-      <div class="tip-body">
-        <strong>Lỗi thường gặp:</strong> Người Việt hay láy tất cả động từ để tạo nghĩa "thử". Nhưng không phải động từ nào cũng láy được! Ví dụ: <span class="hl-rose">死死</span> ❌ — không nói được. Chỉ động từ đơn âm tiết mới láy được theo kiểu này.
-      </div>
-    </div>
-  </div>
-
-  <!-- Bảng tổng kết -->
-  <div class="card card-lavender fade-in">
-    <div class="card-title">
-      <span class="icon icon-purple">📋</span>
-      Bảng tổng kết 6 kiểu cấu tạo từ
-    </div>
-    <table class="cmp-table">
-      <thead>
-        <tr><th>#</th><th>Tên</th><th>Công thức</th><th>Ví dụ nhanh</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>1</td>
-          <td><span class="hl-purple">联合式</span></td>
-          <td>A ≈ B hoặc A ↔ B</td>
-          <td class="zh">语言 · 买卖 · 父母</td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td><span class="hl-green">偏正式</span></td>
-          <td>修饰 → 中心</td>
-          <td class="zh">火车 · 电话 · 黑板</td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td><span class="hl-teal">补充式</span></td>
-          <td>动/形 → 补语</td>
-          <td class="zh">提高 · 扩大 · 改变</td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td><span class="hl-peach">动宾式</span></td>
-          <td>动词 → 宾语</td>
-          <td class="zh">革命 · 出版 · 签名</td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td><span class="hl-rose">主谓式</span></td>
-          <td>主语 → 谓语</td>
-          <td class="zh">地震 · 心疼 · 眼红</td>
-        </tr>
-        <tr>
-          <td>6</td>
-          <td><span class="hl-green">重叠式</span></td>
-          <td>A + A</td>
-          <td class="zh">爸爸 · 看看 · 天天</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- Phần phụ: Từ phái sinh (派生词) -->
-  <div class="card fade-in">
-    <div class="card-title">
-      <span class="icon icon-blue">➕</span>
-      Từ phái sinh — 派生词 (pàishēng cí)
-    </div>
-    <div class="def-box">
-      <strong>派生词</strong> là từ được tạo bằng cách thêm <strong>tiền tố (前缀)</strong> hoặc <strong>hậu tố (后缀)</strong> vào hình vị gốc.
-    </div>
-
-    <div class="struct-grid" style="margin-top:14px;">
-      <div class="struct-card sc-1">
-        <div class="sc-header">
-          <div class="sc-num" style="font-size:.65rem">前缀</div>
-          <div>
-            <div class="sc-title">Tiền tố phổ biến</div>
-            <div class="sc-pinyin">qiánchuí — Prefix</div>
-          </div>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">老师</span><span class="py">lǎoshī</span></span>
-          <span class="sc-ex-chip"><span class="zh">老虎</span><span class="py">lǎohǔ</span></span>
-          <span class="sc-ex-chip"><span class="zh">第一</span><span class="py">dìyī</span></span>
-          <span class="sc-ex-chip"><span class="zh">初级</span><span class="py">chūjí</span></span>
-          <span class="sc-ex-chip"><span class="zh">阿姨</span><span class="py">āyí</span></span>
-        </div>
-        <div style="margin-top:8px; font-size:.78rem; color:var(--text-mid);">Tiền tố: <span class="hl-purple">老-</span> <span class="hl-purple">第-</span> <span class="hl-purple">初-</span> <span class="hl-purple">阿-</span></div>
-      </div>
-
-      <div class="struct-card sc-2">
-        <div class="sc-header">
-          <div class="sc-num" style="font-size:.65rem">后缀</div>
-          <div>
-            <div class="sc-title">Hậu tố phổ biến</div>
-            <div class="sc-pinyin">hòuzhuì — Suffix</div>
-          </div>
-        </div>
-        <div class="sc-examples">
-          <span class="sc-ex-chip"><span class="zh">桌子</span><span class="py">zhuōzi</span></span>
-          <span class="sc-ex-chip"><span class="zh">学者</span><span class="py">xuézhě</span></span>
-          <span class="sc-ex-chip"><span class="zh">司机</span><span class="py">sījī</span></span>
-          <span class="sc-ex-chip"><span class="zh">美化</span><span class="py">měihuà</span></span>
-          <span class="sc-ex-chip"><span class="zh">科学家</span><span class="py">kēxuéjiā</span></span>
-        </div>
-        <div style="margin-top:8px; font-size:.78rem; color:var(--text-mid);">Hậu tố: <span class="hl-green">-子</span> <span class="hl-green">-者</span> <span class="hl-green">-化</span> <span class="hl-green">-家</span> <span class="hl-green">-机</span></div>
-      </div>
-    </div>
-  </div>
-
-</div><!-- /s2 -->
-
-
-<!-- ╔══════════════════════════════════════════════════════╗
-     ║  SECTIONS 3-6 — Coming Soon                         ║
-     ╚══════════════════════════════════════════════════════╝ -->
-<div id="s3" class="section-panel">
-  <div class="section-hero" data-hanzi="义">
-    <div class="hero-tag">第三节 · Section 3</div>
-    <div class="hero-title"><span class="hanzi">词义</span> — Nghĩa của từ</div>
-    <div class="hero-pinyin">cí yì</div>
-    <div class="hero-desc">Nghĩa lý tính, nghĩa sắc thái, nghĩa đen, nghĩa bóng... Sẽ được bổ sung trong <strong>Phase 2</strong>.</div>
-  </div>
-  <div class="card" style="text-align:center; padding:48px; color:var(--text-light);">
-    <div style="font-size:3rem; margin-bottom:12px;">🚧</div>
-    <div style="font-size:1rem; font-weight:700; margin-bottom:8px;">Đang xây dựng — Phase 2</div>
-    <div style="font-size:.88rem;">Nội dung Section 3: 词义 sẽ được hoàn thiện trong phase tiếp theo.</div>
-  </div>
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="navDrawer">
+<button class="nav-tab active" onclick="showQuiz('q1',this,true)">🧩 Lục Thư <span class="cnt">150</span></button>
+<button class="nav-tab" onclick="showQuiz('q2',this,true)">🔗 Ghép cặp <span class="cnt">25</span></button>
+<button class="nav-tab" onclick="showQuiz('q3',this,true)">🔤 Pinyin <span class="cnt">25</span></button>
+<button class="nav-tab" onclick="showQuiz('q4',this,true)">📖 Chọn nghĩa <span class="cnt">25</span></button>
 </div>
-
-<div id="s4" class="section-panel">
-  <div class="section-hero" data-hanzi="变">
-    <div class="hero-tag">第四节 · Section 4</div>
-    <div class="hero-title"><span class="hanzi">词义的变化</span></div>
-    <div class="hero-pinyin">cí yì de biànhuà — Biến đổi nghĩa từ</div>
-    <div class="hero-desc">Mở rộng nghĩa, thu hẹp nghĩa, chuyển nghĩa... Sẽ được bổ sung trong <strong>Phase 2</strong>.</div>
-  </div>
-  <div class="card" style="text-align:center; padding:48px; color:var(--text-light);">
-    <div style="font-size:3rem; margin-bottom:12px;">🚧</div>
-    <div style="font-size:1rem; font-weight:700; margin-bottom:8px;">Đang xây dựng — Phase 2</div>
-  </div>
+<!-- ============================================================
+     MAIN
+     ============================================================ -->
+<div class="page-wrapper">
+<!-- Hero -->
+<div class="hero">
+<h1>汉字练习 · 225 Câu Luyện Tập</h1>
+<p>Bốn dạng bài tập với 225 câu hỏi sử dụng chữ Hán phổ biến nhất. Luyện tập đều đặn để củng cố kiến thức Lục Thư, Pinyin và từ vựng cơ bản.</p>
+<div class="hero-tags">
+<span class="hero-tag">🧩 150 câu nhận biết Lục Thư</span>
+<span class="hero-tag">🔗 25 câu ghép chữ–nghĩa</span>
+<span class="hero-tag">🔤 25 câu điền Pinyin</span>
+<span class="hero-tag">📖 25 câu chọn nghĩa đúng</span>
 </div>
-
-<div id="s5" class="section-panel">
-  <div class="section-hero" data-hanzi="成">
-    <div class="hero-tag">第五节 · Section 5</div>
-    <div class="hero-title"><span class="hanzi">词汇的构成</span></div>
-    <div class="hero-pinyin">cí huì de gòuchéng — Thành phần từ vựng</div>
-    <div class="hero-desc">Từ cơ bản, từ ngoại lai, từ địa phương, từ cổ... Sẽ được bổ sung trong <strong>Phase 3</strong>.</div>
-  </div>
-  <div class="card" style="text-align:center; padding:48px; color:var(--text-light);">
-    <div style="font-size:3rem; margin-bottom:12px;">🚧</div>
-    <div style="font-size:1rem; font-weight:700; margin-bottom:8px;">Đang xây dựng — Phase 3</div>
-  </div>
 </div>
-
-<div id="s6" class="section-panel">
-  <div class="section-hero" data-hanzi="语">
-    <div class="hero-tag">第六节 · Section 6</div>
-    <div class="hero-title"><span class="hanzi">熟语</span> — Thành ngữ & Tục ngữ</div>
-    <div class="hero-pinyin">shú yǔ</div>
-    <div class="hero-desc">成语, 惯用语, 歇后语, 谚语... Sẽ được bổ sung trong <strong>Phase 3</strong>.</div>
-  </div>
-  <div class="card" style="text-align:center; padding:48px; color:var(--text-light);">
-    <div style="font-size:3rem; margin-bottom:12px;">🚧</div>
-    <div style="font-size:1rem; font-weight:700; margin-bottom:8px;">Đang xây dựng — Phase 3</div>
-  </div>
+<!-- Score Dashboard -->
+<div class="score-dashboard">
+<div class="score-cell score-correct">
+<div class="score-num" id="sdCorrect">0</div>
+<div class="score-label">✅ Đúng</div>
 </div>
-
-</main>
-
+<div class="score-cell score-wrong">
+<div class="score-num" id="sdWrong">0</div>
+<div class="score-label">❌ Sai</div>
+</div>
+<div class="score-cell score-pct">
+<div class="score-num" id="sdPct">—</div>
+<div class="score-label">📊 Tỉ lệ</div>
+</div>
+<div class="score-cell score-total">
+<div class="score-num" id="sdTotal">0/225</div>
+<div class="score-label">📝 Đã làm</div>
+</div>
+<div class="score-actions">
+<button class="btn-reset" onclick="resetAll()">🔄 Làm lại</button>
+<button class="btn-section" onclick="resetSection()">↩ Reset tab này</button>
+</div>
+</div>
+<!-- ── QUIZ 1 ── -->
+<div class="quiz-section active" id="qs-q1">
+<div class="quiz-section-header">
+<div class="qsh-icon" style="background:#EEF4FF;">🧩</div>
+<div>
+<div class="qsh-title">Bài 1 — Nhận biết Lục Thư</div>
+<div class="qsh-desc">Mỗi chữ Hán thuộc loại nào trong Lục Thư? Chọn đáp án đúng.</div>
+</div>
+<div class="qsh-meta">
+<div class="qsh-progress" id="q1prog">0 / 150</div>
+<div class="qsh-score-mini" id="q1mini">Chưa làm</div>
+</div>
+</div>
+<div class="q1-grid" id="q1grid"></div>
+</div>
+<!-- ── QUIZ 2 ── -->
+<div class="quiz-section" id="qs-q2">
+<div class="quiz-section-header">
+<div class="qsh-icon" style="background:#F3EFFF;">🔗</div>
+<div>
+<div class="qsh-title">Bài 2 — Ghép chữ với nghĩa</div>
+<div class="qsh-desc">Nhấn một chữ Hán rồi nhấn nghĩa tương ứng để ghép cặp. 5 vòng × 5 cặp.</div>
+</div>
+<div class="qsh-meta">
+<div class="qsh-progress" id="q2prog">0 / 25</div>
+<div class="qsh-score-mini" id="q2mini">Chưa làm</div>
+</div>
+</div>
+<div id="q2container"></div>
+</div>
+<!-- ── QUIZ 3 ── -->
+<div class="quiz-section" id="qs-q3">
+<div class="quiz-section-header">
+<div class="qsh-icon" style="background:#E6FAF7;">🔤</div>
+<div>
+<div class="qsh-title">Bài 3 — Điền Pinyin</div>
+<div class="qsh-desc">Nhìn chữ Hán và nghĩa, điền pinyin không dấu thanh (ví dụ: shui, shan, ren…)</div>
+</div>
+<div class="qsh-meta">
+<div class="qsh-progress" id="q3prog">0 / 25</div>
+<div class="qsh-score-mini" id="q3mini">Chưa làm</div>
+</div>
+</div>
+<div class="q3-grid" id="q3grid"></div>
+<button class="q3-check-btn" id="q3btn" onclick="checkQ3()">✅ Kiểm tra tất cả 25 câu</button>
+</div>
+<!-- ── QUIZ 4 ── -->
+<div class="quiz-section" id="qs-q4">
+<div class="quiz-section-header">
+<div class="qsh-icon" style="background:#FFF8E6;">📖</div>
+<div>
+<div class="qsh-title">Bài 4 — Chọn nghĩa đúng</div>
+<div class="qsh-desc">Nhìn chữ Hán và pinyin, chọn nghĩa tiếng Việt chính xác nhất.</div>
+</div>
+<div class="qsh-meta">
+<div class="qsh-progress" id="q4prog">0 / 25</div>
+<div class="qsh-score-mini" id="q4mini">Chưa làm</div>
+</div>
+</div>
+<div class="q4-list" id="q4list"></div>
+</div>
+<!-- Footer -->
 <footer class="site-footer">
-  现代汉语 · 词汇学 — Tài liệu học tập tương tác · Phase 1/5 · Dựa trên giáo trình 黄伯荣/廖序东
+<div class="footer-text">
+<strong>现代汉语 · 汉字练习</strong> — 225 câu luyện tập chữ Hán phổ biến
+    </div>
+<div class="footer-text">Dùng ← → để chuyển tab · Enter để kiểm tra Pinyin</div>
 </footer>
-
-<!-- ══════════════════════════════════════════════════════════
+</div><!-- end page-wrapper -->
+<!-- Scroll to top -->
+<button aria-label="Lên đầu" class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<!-- ============================================================
      JAVASCRIPT
-══════════════════════════════════════════════════════════ -->
+     ============================================================ -->
 <script>
-// ── Tab switching ──
-function switchTab(id) {
-  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelector(`[data-tab="${id}"]`).classList.add('active');
+'use strict';
+
+// ============================================================
+//  DATA — 100 chữ Hán phổ biến
+// ============================================================
+
+// ── Quiz 1: Nhận biết Lục Thư (150 câu) ─────────────────────
+const Q1_DATA = [
+  // ── 象形 (40 câu) ──────────────────────────────────────────
+  { char:'日', hint:'mặt trời', ans:'象形', explain:'日 vẽ vòng tròn có chấm giữa = mặt trời. Tượng hình điển hình.' },
+  { char:'月', hint:'mặt trăng', ans:'象形', explain:'月 vẽ hình lưỡi liềm = trăng khuyết. Tượng hình.' },
+  { char:'山', hint:'núi', ans:'象形', explain:'山 vẽ ba đỉnh núi nhô lên. Tượng hình.' },
+  { char:'水', hint:'nước', ans:'象形', explain:'水 vẽ đường lượn sóng của dòng chảy. Tượng hình.' },
+  { char:'火', hint:'lửa', ans:'象形', explain:'火 vẽ ngọn lửa bốc lên. Tượng hình.' },
+  { char:'木', hint:'cây gỗ', ans:'象形', explain:'木 vẽ thân cây có cành và rễ. Tượng hình.' },
+  { char:'口', hint:'miệng', ans:'象形', explain:'口 vẽ hình cái miệng mở ra. Tượng hình.' },
+  { char:'目', hint:'mắt', ans:'象形', explain:'目 vẽ hình con mắt nhìn thẳng. Tượng hình.' },
+  { char:'耳', hint:'tai', ans:'象形', explain:'耳 vẽ hình cái tai. Tượng hình.' },
+  { char:'手', hint:'tay', ans:'象形', explain:'手 vẽ bàn tay xòe ra với các ngón. Tượng hình.' },
+  { char:'足', hint:'chân', ans:'象形', explain:'足 vẽ hình bàn chân và cẳng chân. Tượng hình.' },
+  { char:'心', hint:'tim, lòng', ans:'象形', explain:'心 vẽ hình trái tim với các ngăn. Tượng hình.' },
+  { char:'鱼', hint:'cá', ans:'象形', explain:'鱼 vẽ con cá nhìn nghiêng có đầu, thân, đuôi. Tượng hình.' },
+  { char:'鸟', hint:'chim', ans:'象形', explain:'鸟 vẽ con chim có mỏ, cánh và đuôi. Tượng hình.' },
+  { char:'马', hint:'ngựa', ans:'象形', explain:'马 vẽ con ngựa với bờm và bốn chân. Tượng hình.' },
+  { char:'牛', hint:'bò', ans:'象形', explain:'牛 vẽ đầu bò nhìn thẳng với hai sừng. Tượng hình.' },
+  { char:'羊', hint:'dê, cừu', ans:'象形', explain:'羊 vẽ đầu dê với hai sừng cong. Tượng hình.' },
+  { char:'犬', hint:'chó', ans:'象形', explain:'犬 vẽ con chó đứng nghiêng. Tượng hình.' },
+  { char:'门', hint:'cửa', ans:'象形', explain:'门 vẽ hai cánh cửa đối xứng. Tượng hình.' },
+  { char:'田', hint:'ruộng', ans:'象形', explain:'田 vẽ thửa ruộng chia ô vuông. Tượng hình.' },
+  { char:'土', hint:'đất', ans:'象形', explain:'土 vẽ đất đắp thành gò. Tượng hình.' },
+  { char:'石', hint:'đá', ans:'象形', explain:'石 vẽ tảng đá dưới vách núi. Tượng hình.' },
+  { char:'竹', hint:'tre, trúc', ans:'象形', explain:'竹 vẽ hai cành tre với lá rủ xuống. Tượng hình.' },
+  { char:'米', hint:'gạo', ans:'象形', explain:'米 vẽ hạt gạo tỏa ra bốn phía. Tượng hình.' },
+  { char:'禾', hint:'lúa', ans:'象形', explain:'禾 vẽ cây lúa có bông cúi đầu. Tượng hình.' },
+  { char:'贝', hint:'vỏ sò, tiền', ans:'象形', explain:'贝 vẽ hình vỏ sò — thời cổ dùng làm tiền. Tượng hình.' },
+  { char:'刀', hint:'dao', ans:'象形', explain:'刀 vẽ hình lưỡi dao cong. Tượng hình.' },
+  { char:'弓', hint:'cung (vũ khí)', ans:'象形', explain:'弓 vẽ hình cây cung uốn cong. Tượng hình.' },
+  { char:'车', hint:'xe', ans:'象形', explain:'车 vẽ xe có bánh và trục. Tượng hình.' },
+  { char:'舟', hint:'thuyền', ans:'象形', explain:'舟 vẽ hình con thuyền nhỏ. Tượng hình.' },
+  { char:'网', hint:'lưới', ans:'象形', explain:'网 vẽ hình tấm lưới đan chéo. Tượng hình.' },
+  { char:'雨', hint:'mưa', ans:'象形', explain:'雨 vẽ những giọt mưa rơi từ đám mây. Tượng hình.' },
+  { char:'云', hint:'mây', ans:'象形', explain:'云 vẽ hình đám mây cuộn. Tượng hình.' },
+  { char:'龙', hint:'rồng', ans:'象形', explain:'龙 vẽ hình con rồng uốn lượn. Tượng hình.' },
+  { char:'虎', hint:'hổ', ans:'象形', explain:'虎 vẽ con hổ với sọc và nanh vuốt. Tượng hình.' },
+  { char:'象', hint:'voi', ans:'象形', explain:'象 vẽ con voi với vòi dài đặc trưng. Tượng hình.' },
+  { char:'龟', hint:'rùa', ans:'象形', explain:'龟 vẽ con rùa với mai và bốn chân. Tượng hình.' },
+  { char:'眉', hint:'lông mày', ans:'象形', explain:'眉 vẽ lông mày trên con mắt (目). Tượng hình.' },
+  { char:'齿', hint:'răng', ans:'象形', explain:'齿 vẽ hàm răng đều nhau. Tượng hình.' },
+  { char:'骨', hint:'xương', ans:'象形', explain:'骨 vẽ hình xương với khớp. Tượng hình.' },
+
+  // ── 指事 (20 câu) ──────────────────────────────────────────
+  { char:'上', hint:'phía trên', ans:'指事', explain:'上: đường ngang = mặt đất, nét trên = "phía trên". Chỉ sự.' },
+  { char:'下', hint:'phía dưới', ans:'指事', explain:'下: đường ngang = mặt đất, nét dưới = "phía dưới". Chỉ sự.' },
+  { char:'本', hint:'gốc, căn bản', ans:'指事', explain:'本 = 木(cây) + dấu ở gốc → "gốc rễ". Chỉ sự.' },
+  { char:'末', hint:'ngọn, cuối', ans:'指事', explain:'末 = 木(cây) + dấu ở ngọn → "ngọn cây, tận cùng". Chỉ sự.' },
+  { char:'刃', hint:'lưỡi dao', ans:'指事', explain:'刃 = 刀(dao) + dấu ở lưỡi → "lưỡi sắc". Chỉ sự.' },
+  { char:'一', hint:'số một', ans:'指事', explain:'一 là một nét ngang = số một. Chỉ sự đơn giản nhất.' },
+  { char:'二', hint:'số hai', ans:'指事', explain:'二 là hai nét ngang = số hai. Chỉ sự.' },
+  { char:'三', hint:'số ba', ans:'指事', explain:'三 là ba nét ngang = số ba. Chỉ sự.' },
+  { char:'中', hint:'giữa, trung tâm', ans:'指事', explain:'中 vẽ đường thẳng xuyên qua giữa hình chữ nhật = "ở giữa". Chỉ sự.' },
+  { char:'寸', hint:'tấc (đơn vị)', ans:'指事', explain:'寸 = 手(tay) + dấu chỉ vị trí một tấc từ cổ tay. Chỉ sự.' },
+  { char:'亦', hint:'cũng, cũng vậy', ans:'指事', explain:'亦 = 大(người) + hai dấu chỉ hai bên nách = "cũng vậy". Chỉ sự.' },
+  { char:'甘', hint:'ngọt', ans:'指事', explain:'甘 = 口(miệng) + dấu trong miệng = vị ngọt trong miệng. Chỉ sự.' },
+  { char:'旦', hint:'bình minh', ans:'指事', explain:'旦 = 日(mặt trời) + đường ngang (chân trời) = mặt trời mọc. Chỉ sự.' },
+  { char:'朱', hint:'màu đỏ son', ans:'指事', explain:'朱 = 木(cây) + dấu ở thân = lõi đỏ của cây. Chỉ sự.' },
+  { char:'叉', hint:'chạc, ngã ba', ans:'指事', explain:'叉 = 手(tay) + dấu chỉ ngón tay xen kẽ = chạc ba. Chỉ sự.' },
+  { char:'凸', hint:'lồi ra', ans:'指事', explain:'凸 vẽ hình khối nhô lên = "lồi". Chỉ sự trực quan.' },
+  { char:'凹', hint:'lõm vào', ans:'指事', explain:'凹 vẽ hình khối lõm xuống = "lõm". Chỉ sự trực quan.' },
+  { char:'天', hint:'trời, bầu trời', ans:'指事', explain:'天 = 大(người) + dấu trên đầu = bầu trời phía trên đầu người. Chỉ sự.' },
+  { char:'立', hint:'đứng', ans:'指事', explain:'立 = người đứng thẳng trên mặt đất. Chỉ sự.' },
+  { char:'尺', hint:'thước (đơn vị)', ans:'指事', explain:'尺 = hình bàn tay + dấu chỉ độ dài một thước. Chỉ sự.' },
+
+  // ── 会意 (40 câu) ──────────────────────────────────────────
+  { char:'明', hint:'sáng, rõ ràng', ans:'会意', explain:'明 = 日(mặt trời) + 月(mặt trăng) → hai nguồn sáng = sáng rõ.' },
+  { char:'休', hint:'nghỉ ngơi', ans:'会意', explain:'休 = 人(người) + 木(cây) → người tựa vào cây nghỉ ngơi.' },
+  { char:'森', hint:'rừng rậm', ans:'会意', explain:'森 = 木 × 3 → ba cây = rừng rậm.' },
+  { char:'众', hint:'đám đông', ans:'会意', explain:'众 = 人 × 3 → ba người = đám đông.' },
+  { char:'好', hint:'tốt, đẹp', ans:'会意', explain:'好 = 女(phụ nữ) + 子(con) → mẹ có con = hạnh phúc, tốt đẹp.' },
+  { char:'炎', hint:'nóng bức', ans:'会意', explain:'炎 = 火 × 2 → hai lửa = rất nóng.' },
+  { char:'忘', hint:'quên', ans:'会意', explain:'忘 = 亡(mất) + 心(tim) → tim mất đi = quên lãng.' },
+  { char:'岩', hint:'vách đá', ans:'会意', explain:'岩 = 山(núi) + 石(đá) → đá trên núi = vách đá.' },
+  { char:'尖', hint:'nhọn', ans:'会意', explain:'尖 = 小(nhỏ) + 大(lớn) → trên nhỏ dưới lớn = hình nhọn.' },
+  { char:'泪', hint:'nước mắt', ans:'会意', explain:'泪 = 水(nước) + 目(mắt) → nước từ mắt = nước mắt.' },
+  { char:'看', hint:'nhìn, xem', ans:'会意', explain:'看 = 手(tay) + 目(mắt) → tay che mắt nhìn xa = xem.' },
+  { char:'采', hint:'hái, thu hoạch', ans:'会意', explain:'采 = 手(tay) + 木(cây) → tay hái trên cây = thu hoạch.' },
+  { char:'步', hint:'bước đi', ans:'会意', explain:'步 = 止(chân phải) + 止(chân trái) → hai chân bước = bước đi.' },
+  { char:'从', hint:'theo, đi theo', ans:'会意', explain:'从 = 人 + 人 → người đi theo người = đi theo.' },
+  { char:'比', hint:'so sánh', ans:'会意', explain:'比 = 人 + 人 → hai người đứng cạnh nhau = so sánh.' },
+  { char:'北', hint:'phía bắc', ans:'会意', explain:'北 = hai người quay lưng nhau → quay lưng về phía bắc (lạnh).' },
+  { char:'坐', hint:'ngồi', ans:'会意', explain:'坐 = 人 × 2 + 土(đất) → hai người ngồi trên đất.' },
+  { char:'男', hint:'nam, đàn ông', ans:'会意', explain:'男 = 田(ruộng) + 力(sức mạnh) → người có sức làm ruộng = đàn ông.' },
+  { char:'安', hint:'bình an', ans:'会意', explain:'安 = 宀(mái nhà) + 女(phụ nữ) → phụ nữ trong nhà = bình an.' },
+  { char:'家', hint:'nhà, gia đình', ans:'会意', explain:'家 = 宀(mái nhà) + 豕(lợn) → nhà có nuôi lợn = gia đình.' },
+  { char:'字', hint:'chữ, ký tự', ans:'会意', explain:'字 = 宀(mái nhà) + 子(con) → con sinh ra trong nhà = sinh sôi, chữ viết.' },
+  { char:'武', hint:'võ, quân sự', ans:'会意', explain:'武 = 止(dừng) + 戈(vũ khí) → dừng vũ khí = võ thuật (dừng chiến tranh).' },
+  { char:'信', hint:'tin tưởng, thư', ans:'会意', explain:'信 = 人(người) + 言(lời nói) → người giữ lời = tin tưởng.' },
+  { char:'保', hint:'bảo vệ', ans:'会意', explain:'保 = 人(người) + 子(con) → người ôm con = bảo vệ.' },
+  { char:'伐', hint:'chặt, đánh', ans:'会意', explain:'伐 = 人(người) + 戈(vũ khí) → người cầm vũ khí = đánh, chặt.' },
+  { char:'取', hint:'lấy, lấy đi', ans:'会意', explain:'取 = 耳(tai) + 手(tay) → tay cầm tai (chiến lợi phẩm) = lấy.' },
+  { char:'及', hint:'kịp, đến', ans:'会意', explain:'及 = 人(người) + 手(tay) → tay với kịp người = đến kịp.' },
+  { char:'牧', hint:'chăn nuôi', ans:'会意', explain:'牧 = 牛(bò) + 攴(roi) → dùng roi chăn bò = chăn nuôi.' },
+  { char:'析', hint:'phân tích', ans:'会意', explain:'析 = 木(cây) + 斤(rìu) → rìu chẻ cây = phân tích, tách ra.' },
+  { char:'折', hint:'gãy, bẻ', ans:'会意', explain:'折 = 手(tay) + 斤(rìu) → tay dùng rìu bẻ = gãy, bẻ.' },
+  { char:'涉', hint:'lội qua', ans:'会意', explain:'涉 = 水(nước) + 步(bước) → bước qua nước = lội qua.' },
+  { char:'莫', hint:'không, chớ', ans:'会意', explain:'莫 = 日(mặt trời) + 草(cỏ) → mặt trời lặn vào cỏ = tối, không thấy.' },
+  { char:'益', hint:'lợi ích, thêm', ans:'会意', explain:'益 = 水(nước) + 皿(bát) → nước tràn khỏi bát = thêm, lợi ích.' },
+  { char:'囚', hint:'tù nhân', ans:'会意', explain:'囚 = 囗(vây quanh) + 人(người) → người bị vây = tù nhân.' },
+  { char:'困', hint:'khó khăn, mệt', ans:'会意', explain:'困 = 囗(vây quanh) + 木(cây) → cây bị vây = bị bó buộc, khó khăn.' },
+  { char:'回', hint:'quay lại', ans:'会意', explain:'回 = vòng tròn trong vòng tròn → xoáy nước quay lại.' },
+  { char:'品', hint:'phẩm chất, hàng', ans:'会意', explain:'品 = 口 × 3 → nhiều miệng bàn tán = phẩm chất, hàng hóa.' },
+  { char:'晶', hint:'tinh thể, sáng', ans:'会意', explain:'晶 = 日 × 3 → ba mặt trời = rất sáng, tinh thể.' },
+  { char:'磊', hint:'đống đá, ngay thẳng', ans:'会意', explain:'磊 = 石 × 3 → nhiều đá chồng lên = đống đá lớn.' },
+  { char:'鑫', hint:'thịnh vượng (tên)', ans:'会意', explain:'鑫 = 金 × 3 → ba vàng = rất giàu có, thịnh vượng.' },
+
+  // ── 形声 (50 câu) ──────────────────────────────────────────
+  { char:'妈', hint:'mẹ', ans:'形声', explain:'妈 = 女(nghĩa: phụ nữ) + 马(âm: mǎ). Hình thanh.' },
+  { char:'河', hint:'sông', ans:'形声', explain:'河 = 氵(nghĩa: nước) + 可(âm: kě). Hình thanh.' },
+  { char:'请', hint:'mời, xin', ans:'形声', explain:'请 = 讠(nghĩa: lời nói) + 青(âm: qīng). Hình thanh.' },
+  { char:'烧', hint:'đốt, nướng', ans:'形声', explain:'烧 = 火(nghĩa: lửa) + 尧(âm: yáo). Hình thanh.' },
+  { char:'铜', hint:'đồng (kim loại)', ans:'形声', explain:'铜 = 钅(nghĩa: kim loại) + 同(âm: tóng). Hình thanh.' },
+  { char:'语', hint:'ngôn ngữ', ans:'形声', explain:'语 = 讠(nghĩa: lời nói) + 吾(âm: wú). Hình thanh.' },
+  { char:'海', hint:'biển', ans:'形声', explain:'海 = 氵(nghĩa: nước) + 每(âm: měi). Hình thanh.' },
+  { char:'湖', hint:'hồ', ans:'形声', explain:'湖 = 氵(nghĩa: nước) + 胡(âm: hú). Hình thanh.' },
+  { char:'洗', hint:'rửa', ans:'形声', explain:'洗 = 氵(nghĩa: nước) + 先(âm: xiān). Hình thanh.' },
+  { char:'泳', hint:'bơi lội', ans:'形声', explain:'泳 = 氵(nghĩa: nước) + 永(âm: yǒng). Hình thanh.' },
+  { char:'炒', hint:'xào, rang', ans:'形声', explain:'炒 = 火(nghĩa: lửa) + 少(âm: shǎo). Hình thanh.' },
+  { char:'煮', hint:'nấu, luộc', ans:'形声', explain:'煮 = 灬(nghĩa: lửa) + 者(âm: zhě). Hình thanh.' },
+  { char:'热', hint:'nóng', ans:'形声', explain:'热 = 灬(nghĩa: lửa) + 执(âm: zhí). Hình thanh.' },
+  { char:'灯', hint:'đèn', ans:'形声', explain:'灯 = 火(nghĩa: lửa/ánh sáng) + 丁(âm: dīng). Hình thanh.' },
+  { char:'烟', hint:'khói', ans:'形声', explain:'烟 = 火(nghĩa: lửa) + 因(âm: yīn). Hình thanh.' },
+  { char:'姐', hint:'chị gái', ans:'形声', explain:'姐 = 女(nghĩa: phụ nữ) + 且(âm: qiě). Hình thanh.' },
+  { char:'妹', hint:'em gái', ans:'形声', explain:'妹 = 女(nghĩa: phụ nữ) + 未(âm: wèi). Hình thanh.' },
+  { char:'婚', hint:'kết hôn', ans:'形声', explain:'婚 = 女(nghĩa: phụ nữ) + 昏(âm: hūn). Hình thanh.' },
+  { char:'姓', hint:'họ (tên)', ans:'形声', explain:'姓 = 女(nghĩa: phụ nữ) + 生(âm: shēng). Hình thanh.' },
+  { char:'说', hint:'nói', ans:'形声', explain:'说 = 讠(nghĩa: lời nói) + 兑(âm: duì). Hình thanh.' },
+  { char:'谢', hint:'cảm ơn', ans:'形声', explain:'谢 = 讠(nghĩa: lời nói) + 射(âm: shè). Hình thanh.' },
+  { char:'读', hint:'đọc', ans:'形声', explain:'读 = 讠(nghĩa: lời nói) + 卖(âm: mài). Hình thanh.' },
+  { char:'话', hint:'lời nói', ans:'形声', explain:'话 = 讠(nghĩa: lời nói) + 舌(âm: shé). Hình thanh.' },
+  { char:'铁', hint:'sắt', ans:'形声', explain:'铁 = 钅(nghĩa: kim loại) + 失(âm: shī). Hình thanh.' },
+  { char:'银', hint:'bạc (kim loại)', ans:'形声', explain:'银 = 钅(nghĩa: kim loại) + 艮(âm: gěn). Hình thanh.' },
+  { char:'钱', hint:'tiền', ans:'形声', explain:'钱 = 钅(nghĩa: kim loại) + 戋(âm: jiān). Hình thanh.' },
+  { char:'钟', hint:'chuông, đồng hồ', ans:'形声', explain:'钟 = 钅(nghĩa: kim loại) + 中(âm: zhōng). Hình thanh.' },
+  { char:'松', hint:'cây thông', ans:'形声', explain:'松 = 木(nghĩa: cây) + 公(âm: gōng). Hình thanh.' },
+  { char:'桌', hint:'bàn (đồ vật)', ans:'形声', explain:'桌 = 木(nghĩa: gỗ) + 卓(âm: zhuō). Hình thanh.' },
+  { char:'椅', hint:'ghế', ans:'形声', explain:'椅 = 木(nghĩa: gỗ) + 奇(âm: qí). Hình thanh.' },
+  { char:'板', hint:'tấm ván', ans:'形声', explain:'板 = 木(nghĩa: gỗ) + 反(âm: fǎn). Hình thanh.' },
+  { char:'树', hint:'cây (to)', ans:'形声', explain:'树 = 木(nghĩa: cây) + 对(âm: shù). Hình thanh.' },
+  { char:'花', hint:'hoa', ans:'形声', explain:'花 = 艹(nghĩa: cỏ cây) + 化(âm: huā). Hình thanh.' },
+  { char:'草', hint:'cỏ', ans:'形声', explain:'草 = 艹(nghĩa: cỏ) + 早(âm: cǎo). Hình thanh.' },
+  { char:'蓝', hint:'màu xanh lam', ans:'形声', explain:'蓝 = 艹(nghĩa: cây) + 监(âm: lán). Hình thanh.' },
+  { char:'路', hint:'đường', ans:'形声', explain:'路 = 足(nghĩa: chân) + 各(âm: lù). Hình thanh.' },
+  { char:'跑', hint:'chạy', ans:'形声', explain:'跑 = 足(nghĩa: chân) + 包(âm: páo). Hình thanh.' },
+  { char:'跳', hint:'nhảy', ans:'形声', explain:'跳 = 足(nghĩa: chân) + 兆(âm: tiào). Hình thanh.' },
+  { char:'踢', hint:'đá (bóng)', ans:'形声', explain:'踢 = 足(nghĩa: chân) + 易(âm: tī). Hình thanh.' },
+  { char:'眼', hint:'mắt', ans:'形声', explain:'眼 = 目(nghĩa: mắt) + 艮(âm: yǎn). Hình thanh.' },
+  { char:'睡', hint:'ngủ', ans:'形声', explain:'睡 = 目(nghĩa: mắt) + 垂(âm: shuì). Hình thanh.' },
+  { char:'看', hint:'nhìn, xem', ans:'形声', explain:'看 = 目(nghĩa: mắt) + 手(âm gợi ý). Hình thanh biến thể.' },
+  { char:'冷', hint:'lạnh', ans:'形声', explain:'冷 = 冫(nghĩa: nước đá) + 令(âm: lěng). Hình thanh.' },
+  { char:'冰', hint:'băng, đá', ans:'形声', explain:'冰 = 冫(nghĩa: nước đá) + 水(âm: bīng). Hình thanh.' },
+  { char:'清', hint:'trong sạch', ans:'形声', explain:'清 = 氵(nghĩa: nước) + 青(âm: qīng). Hình thanh.' },
+  { char:'流', hint:'chảy', ans:'形声', explain:'流 = 氵(nghĩa: nước) + 㐬(âm: liú). Hình thanh.' },
+  { char:'泡', hint:'bọt, ngâm', ans:'形声', explain:'泡 = 氵(nghĩa: nước) + 包(âm: pào). Hình thanh.' },
+  { char:'饭', hint:'cơm', ans:'形声', explain:'饭 = 饣(nghĩa: ăn uống) + 反(âm: fàn). Hình thanh.' },
+  { char:'饿', hint:'đói', ans:'形声', explain:'饿 = 饣(nghĩa: ăn uống) + 我(âm: è). Hình thanh.' },
+  { char:'馆', hint:'quán, nhà hàng', ans:'形声', explain:'馆 = 饣(nghĩa: ăn uống) + 官(âm: guǎn). Hình thanh.' },
+];
+
+// ── Quiz 2: Ghép cặp (25 cặp, 5 vòng × 5) ──────────────────
+const Q2_ROUNDS = [
+  // Vòng 1 — Thiên nhiên cơ bản
+  [
+    { char:'天', vn:'bầu trời' },
+    { char:'地', vn:'mặt đất' },
+    { char:'风', vn:'gió' },
+    { char:'雨', vn:'mưa' },
+    { char:'雪', vn:'tuyết' },
+  ],
+  // Vòng 2 — Con người & gia đình
+  [
+    { char:'父', vn:'cha, bố' },
+    { char:'母', vn:'mẹ' },
+    { char:'子', vn:'con trai' },
+    { char:'女', vn:'con gái, phụ nữ' },
+    { char:'兄', vn:'anh trai' },
+  ],
+  // Vòng 3 — Màu sắc & số
+  [
+    { char:'红', vn:'màu đỏ' },
+    { char:'白', vn:'màu trắng' },
+    { char:'黑', vn:'màu đen' },
+    { char:'大', vn:'to, lớn' },
+    { char:'小', vn:'nhỏ, bé' },
+  ],
+  // Vòng 4 — Động từ thông dụng
+  [
+    { char:'吃', vn:'ăn' },
+    { char:'喝', vn:'uống' },
+    { char:'走', vn:'đi bộ' },
+    { char:'看', vn:'nhìn, xem' },
+    { char:'听', vn:'nghe' },
+  ],
+  // Vòng 5 — Địa điểm & thời gian
+  [
+    { char:'家', vn:'nhà, gia đình' },
+    { char:'学', vn:'học' },
+    { char:'年', vn:'năm' },
+    { char:'月', vn:'tháng, mặt trăng' },
+    { char:'日', vn:'ngày, mặt trời' },
+  ],
+];
+
+// ── Quiz 3: Điền Pinyin (25 câu) ────────────────────────────
+const Q3_DATA = [
+  { char:'人', vn:'người',        ans:'ren',    show:'rén'   },
+  { char:'大', vn:'to, lớn',      ans:'da',     show:'dà'    },
+  { char:'中', vn:'giữa, trung',  ans:'zhong',  show:'zhōng' },
+  { char:'国', vn:'nước, quốc',   ans:'guo',    show:'guó'   },
+  { char:'我', vn:'tôi, ta',      ans:'wo',     show:'wǒ'    },
+  { char:'你', vn:'bạn, anh/chị', ans:'ni',     show:'nǐ'    },
+  { char:'他', vn:'anh ấy',       ans:'ta',     show:'tā'    },
+  { char:'好', vn:'tốt, đẹp',     ans:'hao',    show:'hǎo'   },
+  { char:'是', vn:'là, đúng',     ans:'shi',    show:'shì'   },
+  { char:'不', vn:'không, chẳng', ans:'bu',     show:'bù'    },
+  { char:'有', vn:'có',           ans:'you',    show:'yǒu'   },
+  { char:'来', vn:'đến, tới',     ans:'lai',    show:'lái'   },
+  { char:'去', vn:'đi, rời',      ans:'qu',     show:'qù'    },
+  { char:'说', vn:'nói',          ans:'shuo',   show:'shuō'  },
+  { char:'看', vn:'nhìn, xem',    ans:'kan',    show:'kàn'   },
+  { char:'吃', vn:'ăn',           ans:'chi',    show:'chī'   },
+  { char:'喝', vn:'uống',         ans:'he',     show:'hē'    },
+  { char:'爱', vn:'yêu thương',   ans:'ai',     show:'ài'    },
+  { char:'学', vn:'học',          ans:'xue',    show:'xué'   },
+  { char:'书', vn:'sách',         ans:'shu',    show:'shū'   },
+  { char:'水', vn:'nước',         ans:'shui',   show:'shuǐ'  },
+  { char:'火', vn:'lửa',          ans:'huo',    show:'huǒ'   },
+  { char:'山', vn:'núi',          ans:'shan',   show:'shān'  },
+  { char:'天', vn:'trời, ngày',   ans:'tian',   show:'tiān'  },
+  { char:'心', vn:'tim, lòng',    ans:'xin',    show:'xīn'   },
+];
+
+// ── Quiz 4: Chọn nghĩa đúng (25 câu) ────────────────────────
+const Q4_DATA = [
+  { char:'明', py:'míng', ans:'sáng, rõ ràng',   opts:['sáng, rõ ràng','tối tăm','mờ nhạt','ồn ào'],        explain:'明 = 日+月, hai nguồn sáng → sáng rõ.' },
+  { char:'休', py:'xiū',  ans:'nghỉ ngơi',        opts:['nghỉ ngơi','làm việc','chạy nhanh','ăn uống'],      explain:'休 = người tựa vào cây → nghỉ ngơi.' },
+  { char:'森', py:'sēn',  ans:'rừng rậm',         opts:['rừng rậm','sa mạc','biển cả','đồng bằng'],          explain:'森 = 木×3 → rừng nhiều cây.' },
+  { char:'众', py:'zhòng',ans:'đám đông',         opts:['đám đông','một mình','im lặng','nhỏ bé'],           explain:'众 = 人×3 → nhiều người.' },
+  { char:'家', py:'jiā',  ans:'nhà, gia đình',    opts:['nhà, gia đình','trường học','bệnh viện','chợ'],     explain:'家 = mái nhà + lợn → nhà có gia súc = gia đình.' },
+  { char:'爱', py:'ài',   ans:'yêu thương',       opts:['yêu thương','ghét bỏ','sợ hãi','buồn bã'],         explain:'爱 là chữ hội ý: tim + bước đi = yêu thương.' },
+  { char:'国', py:'guó',  ans:'nước, quốc gia',   opts:['nước, quốc gia','thành phố','làng xã','tỉnh'],     explain:'国 = 囗(biên giới) + 玉(ngọc quý) → lãnh thổ quý giá.' },
+  { char:'学', py:'xué',  ans:'học',              opts:['học','dạy','quên','nhớ'],                           explain:'学 là chữ hình thanh, bộ 子 (trẻ em) + âm 觉.' },
+  { char:'话', py:'huà',  ans:'lời nói, câu',     opts:['lời nói, câu','im lặng','tiếng ồn','âm nhạc'],     explain:'话 = 讠(lời nói) + 舌(lưỡi) → lời từ lưỡi.' },
+  { char:'心', py:'xīn',  ans:'tim, lòng',        opts:['tim, lòng','đầu','tay','chân'],                    explain:'心 là chữ tượng hình vẽ hình trái tim.' },
+  { char:'手', py:'shǒu', ans:'tay',              opts:['tay','chân','đầu','mắt'],                          explain:'手 là chữ tượng hình vẽ bàn tay xòe ra.' },
+  { char:'眼', py:'yǎn',  ans:'mắt',              opts:['mắt','tai','mũi','miệng'],                         explain:'眼 = 目(mắt) + 艮(âm) → hình thanh.' },
+  { char:'耳', py:'ěr',   ans:'tai',              opts:['tai','mắt','mũi','miệng'],                         explain:'耳 là chữ tượng hình vẽ hình cái tai.' },
+  { char:'鱼', py:'yú',   ans:'cá',               opts:['cá','chim','rắn','thỏ'],                           explain:'鱼 là chữ tượng hình vẽ con cá nhìn nghiêng.' },
+  { char:'鸟', py:'niǎo', ans:'chim',             opts:['chim','cá','thú','côn trùng'],                     explain:'鸟 là chữ tượng hình vẽ con chim có đuôi.' },
+  { char:'马', py:'mǎ',   ans:'ngựa',             opts:['ngựa','bò','lợn','dê'],                            explain:'马 là chữ tượng hình vẽ con ngựa.' },
+  { char:'门', py:'mén',  ans:'cửa, cổng',        opts:['cửa, cổng','cửa sổ','tường','mái nhà'],            explain:'门 là chữ tượng hình vẽ hai cánh cửa.' },
+  { char:'路', py:'lù',   ans:'đường, con đường', opts:['đường, con đường','nhà','cầu','sông'],              explain:'路 = 足(chân) + 各(âm) → hình thanh.' },
+  { char:'花', py:'huā',  ans:'hoa',              opts:['hoa','lá','cành','rễ'],                            explain:'花 = 艹(cỏ cây) + 化(âm) → hình thanh.' },
+  { char:'草', py:'cǎo',  ans:'cỏ',               opts:['cỏ','hoa','cây','rừng'],                           explain:'草 = 艹(cỏ) + 早(âm) → hình thanh.' },
+  { char:'雨', py:'yǔ',   ans:'mưa',              opts:['mưa','tuyết','gió','sấm'],                         explain:'雨 là chữ tượng hình vẽ những giọt mưa rơi.' },
+  { char:'风', py:'fēng', ans:'gió',              opts:['gió','mưa','tuyết','bão'],                         explain:'风 = 几(âm) + 虫(nghĩa cổ: sinh vật bay) → hình thanh.' },
+  { char:'冷', py:'lěng', ans:'lạnh',             opts:['lạnh','nóng','ấm','mát'],                          explain:'冷 = 冫(nước đá) + 令(âm) → hình thanh.' },
+  { char:'热', py:'rè',   ans:'nóng',             opts:['nóng','lạnh','ấm','mát'],                          explain:'热 = 灬(lửa) + 执(âm) → hình thanh.' },
+  { char:'新', py:'xīn',  ans:'mới',              opts:['mới','cũ','xưa','cổ'],                             explain:'新 = 斤(rìu) + 亲(âm) → hình thanh, nghĩa: chặt cây mới.' },
+];
+
+// ============================================================
+//  GLOBAL STATE
+// ============================================================
+let gCorrect = 0, gWrong = 0, gDone = 0;
+const sectionScores = { q1:{c:0,w:0,d:0}, q2:{c:0,w:0,d:0}, q3:{c:0,w:0,d:0}, q4:{c:0,w:0,d:0} };
+let currentSection = 'q1';
+
+// Q2 state
+const q2State = {};
+
+// Q3 state
+let q3Checked = false;
+
+// ============================================================
+//  SCORE ENGINE
+// ============================================================
+function addScore(section, isCorrect) {
+  const s = sectionScores[section];
+  if (isCorrect) { s.c++; gCorrect++; } else { s.w++; gWrong++; }
+  s.d++;
+  gDone = sectionScores.q1.d + sectionScores.q2.d + sectionScores.q3.d + sectionScores.q4.d;
+  updateDashboard();
+  updateSectionProgress(section);
+}
+
+function updateDashboard() {
+  document.getElementById('sdCorrect').textContent = gCorrect;
+  document.getElementById('sdWrong').textContent   = gWrong;
+  document.getElementById('sdPct').textContent     = gDone ? Math.round(gCorrect/gDone*100)+'%' : '—';
+  document.getElementById('sdTotal').textContent   = gDone+'/225';
+}
+
+function updateSectionProgress(sec) {
+  const s = sectionScores[sec];
+  const total = sec === 'q1' ? Q1_DATA.length : 25;
+  document.getElementById(sec+'prog').textContent = s.d+' / '+(sec==='q1'?Q1_DATA.length:25);
+  const mini = document.getElementById(sec+'mini');
+  if (s.d === 0) { mini.textContent = 'Chưa làm'; mini.style.color = 'var(--text-muted)'; return; }
+  const pct = Math.round(s.c/s.d*100);
+  mini.textContent = s.c+' đúng / '+s.d+' câu ('+pct+'%)';
+  mini.style.color = pct >= 80 ? 'var(--accent-green)' : pct >= 50 ? 'var(--accent-amber)' : 'var(--accent-rose)';
+}
+
+// ============================================================
+//  NAVIGATION
+// ============================================================
+function showQuiz(id, btn, fromDrawer) {
+  document.querySelectorAll('.quiz-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('qs-'+id).classList.add('active');
+  currentSection = id;
+
+  document.querySelectorAll('#navTabs .nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('#navDrawer .nav-tab').forEach(t => t.classList.remove('active'));
+
+  if (fromDrawer) {
+    btn.classList.add('active');
+    const i = [...document.querySelectorAll('#navDrawer .nav-tab')].indexOf(btn);
+    const dt = document.querySelectorAll('#navTabs .nav-tab')[i];
+    if (dt) dt.classList.add('active');
+    closeDrawer();
+  } else {
+    btn.classList.add('active');
+    const i = [...document.querySelectorAll('#navTabs .nav-tab')].indexOf(btn);
+    const dt = document.querySelectorAll('#navDrawer .nav-tab')[i];
+    if (dt) dt.classList.add('active');
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  // Re-trigger fade-in for new section
-  setTimeout(triggerFadeIn, 50);
 }
 
-// ── Struct filter ──
-function showStruct(type) {
-  document.querySelectorAll('.prog-pill').forEach(p => p.classList.remove('active'));
-  event.currentTarget.classList.add('active');
-
-  document.querySelectorAll('.struct-card[data-type]').forEach(card => {
-    if (type === 'all' || card.dataset.type === type) {
-      card.style.display = '';
-      card.style.animation = 'fadeUp .3s ease forwards';
-    } else {
-      card.style.display = 'none';
-    }
-  });
-}
-
-// ── Fade-in on scroll ──
-function triggerFadeIn() {
-  const els = document.querySelectorAll('.fade-in:not(.visible)');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 60);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  els.forEach(el => observer.observe(el));
-}
-
-// ── Init ──
-document.addEventListener('DOMContentLoaded', () => {
-  triggerFadeIn();
+function toggleDrawer() { document.getElementById('navDrawer').classList.toggle('open'); }
+function closeDrawer()  { document.getElementById('navDrawer').classList.remove('open'); }
+document.addEventListener('click', e => {
+  const d = document.getElementById('navDrawer');
+  const t = document.getElementById('navToggle');
+  if (d.classList.contains('open') && !d.contains(e.target) && !t.contains(e.target)) closeDrawer();
 });
 
-// ── Keyframe for struct filter animation ──
-const style = document.createElement('style');
-style.textContent = `
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
+// ============================================================
+//  QUIZ 1 — BUILD & ANSWER
+// ============================================================
+const Q1_OPTS = ['象形','指事','会意','形声'];
+
+function buildQ1() {
+  sectionScores.q1 = {c:0,w:0,d:0};
+  updateSectionProgress('q1');
+  const grid = document.getElementById('q1grid');
+  grid.innerHTML = Q1_DATA.map((d,i) => `
+    <div class="q1-card" id="q1c${i}">
+      <div class="q1-num">Câu ${i+1} / ${Q1_DATA.length}</div>
+      <div class="q1-char">${d.char}</div>
+      <div class="q1-hint">${d.hint}</div>
+      <div class="q1-opts">
+        ${Q1_OPTS.map(o => `<button class="q1-opt" onclick="ansQ1(${i},'${o}')">${o}</button>`).join('')}
+      </div>
+      <div class="q1-fb" id="q1fb${i}"></div>
+    </div>
+  `).join('');
+}
+
+function ansQ1(idx, chosen) {
+  const card = document.getElementById('q1c'+idx);
+  if (card.dataset.done) return;
+  card.dataset.done = '1';
+  const d = Q1_DATA[idx];
+  const ok = chosen === d.ans;
+  addScore('q1', ok);
+  card.querySelectorAll('.q1-opt').forEach(b => {
+    b.classList.add('disabled');
+    if (b.textContent === d.ans) b.classList.add('correct');
+    else if (b.textContent === chosen && !ok) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('q1fb'+idx);
+  fb.className = 'q1-fb show ' + (ok ? 'ok' : 'err');
+  fb.innerHTML = ok
+    ? `✅ <strong>Chính xác!</strong> ${d.explain}`
+    : `❌ <strong>Chưa đúng.</strong> Đáp án: <strong>${d.ans}</strong>. ${d.explain}`;
+  if (ok) document.getElementById('q1c'+idx).querySelector('.q1-char').style.color = 'var(--accent-green)';
+}
+
+// ============================================================
+//  QUIZ 2 — BUILD & MATCH
+// ============================================================
+function buildQ2() {
+  sectionScores.q2 = {c:0,w:0,d:0};
+  updateSectionProgress('q2');
+  const container = document.getElementById('q2container');
+  container.innerHTML = Q2_ROUNDS.map((round, ri) => {
+    const shuffled = [...round].sort(() => Math.random()-.5);
+    q2State[ri] = { selected: null, selectedType: null, matched: 0 };
+    return `
+      <div class="q2-round" id="q2r${ri}">
+        <div class="q2-round-header">
+          <div class="q2-round-title">Vòng ${ri+1} / ${Q2_ROUNDS.length}</div>
+          <div class="q2-round-status" id="q2rs${ri}">0 / ${round.length} cặp</div>
+        </div>
+        <div class="q2-cols">
+          <div>
+            <div class="q2-col-label">Chữ Hán</div>
+            ${round.map((d,ci) => `
+              <div class="q2-item hz" id="q2hz${ri}_${ci}" data-ri="${ri}" data-ci="${ci}" data-type="hz" onclick="selectQ2(this)">${d.char}</div>
+            `).join('')}
+          </div>
+          <div>
+            <div class="q2-col-label">Nghĩa tiếng Việt</div>
+            ${shuffled.map((d,si) => `
+              <div class="q2-item" id="q2vn${ri}_${si}" data-ri="${ri}" data-char="${d.char}" data-type="vn" onclick="selectQ2(this)">${d.vn}</div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="q2-round-result" id="q2rr${ri}"></div>
+      </div>
+    `;
+  }).join('');
+}
+
+function selectQ2(el) {
+  if (el.classList.contains('matched') || el.classList.contains('disabled')) return;
+  const ri   = parseInt(el.dataset.ri);
+  const type = el.dataset.type;
+  const st   = q2State[ri];
+
+  if (!st.selected) {
+    el.classList.add('selected');
+    st.selected = el; st.selectedType = type;
+    return;
   }
-`;
-document.head.appendChild(style);
+  if (st.selectedType === type) {
+    st.selected.classList.remove('selected');
+    el.classList.add('selected');
+    st.selected = el; st.selectedType = type;
+    return;
+  }
+
+  const hzEl = type === 'vn' ? st.selected : el;
+  const vnEl = type === 'vn' ? el : st.selected;
+  const ci   = parseInt(hzEl.dataset.ci);
+  const correctVn = Q2_ROUNDS[ri][ci].vn;
+  const chosenVn  = vnEl.textContent.trim();
+
+  if (correctVn === chosenVn) {
+    hzEl.classList.remove('selected'); hzEl.classList.add('matched');
+    vnEl.classList.add('matched');
+    st.matched++;
+    addScore('q2', true);
+    document.getElementById('q2rs'+ri).textContent = st.matched+' / '+Q2_ROUNDS[ri].length+' cặp';
+    if (st.matched === Q2_ROUNDS[ri].length) {
+      const res = document.getElementById('q2rr'+ri);
+      res.className = 'q2-round-result show';
+      res.style.cssText = 'background:#EDFAF3;color:#1A6B3C;border:1px solid #A8DFC0;';
+      res.innerHTML = '🎉 Hoàn thành vòng '+(ri+1)+'! Ghép đúng tất cả '+Q2_ROUNDS[ri].length+' cặp.';
+    }
+  } else {
+    hzEl.classList.add('wrong-flash'); vnEl.classList.add('wrong-flash');
+    addScore('q2', false);
+    setTimeout(() => {
+      hzEl.classList.remove('wrong-flash','selected');
+      vnEl.classList.remove('wrong-flash');
+    }, 500);
+  }
+  st.selected = null; st.selectedType = null;
+}
+
+// ============================================================
+//  QUIZ 3 — BUILD & CHECK
+// ============================================================
+function buildQ3() {
+  sectionScores.q3 = {c:0,w:0,d:0};
+  q3Checked = false;
+  updateSectionProgress('q3');
+  const btn = document.getElementById('q3btn');
+  btn.disabled = false;
+  btn.textContent = '✅ Kiểm tra tất cả 25 câu';
+
+  document.getElementById('q3grid').innerHTML = Q3_DATA.map((d,i) => `
+    <div class="q3-card">
+      <div class="q3-char">${d.char}</div>
+      <div class="q3-vn">${d.vn}</div>
+      <input class="q3-input" id="q3in${i}" type="text" placeholder="pinyin…" autocomplete="off" spellcheck="false">
+      <div class="q3-ans" id="q3ans${i}"></div>
+    </div>
+  `).join('');
+}
+
+function checkQ3() {
+  if (q3Checked) return;
+  q3Checked = true;
+  const btn = document.getElementById('q3btn');
+  btn.disabled = true;
+  btn.textContent = '✅ Đã kiểm tra';
+  let correct = 0;
+  Q3_DATA.forEach((d,i) => {
+    const inp = document.getElementById('q3in'+i);
+    const ans = document.getElementById('q3ans'+i);
+    const val = inp.value.trim().toLowerCase().replace(/\s+/g,'');
+    const ok  = val === d.ans;
+    inp.classList.add(ok ? 'correct' : 'wrong');
+    inp.disabled = true;
+    ans.textContent = ok ? '✓ '+d.show : '→ '+d.show;
+    ans.style.color = ok ? 'var(--accent-green)' : 'var(--accent-rose)';
+    addScore('q3', ok);
+    if (ok) correct++;
+  });
+  document.getElementById('q3prog').textContent = correct+' / 25';
+}
+
+// ============================================================
+//  QUIZ 4 — BUILD & ANSWER
+// ============================================================
+function buildQ4() {
+  sectionScores.q4 = {c:0,w:0,d:0};
+  updateSectionProgress('q4');
+  document.getElementById('q4list').innerHTML = Q4_DATA.map((d,i) => {
+    const shuffled = [...d.opts].sort(() => Math.random()-.5);
+    return `
+      <div class="q4-card" id="q4c${i}">
+        <div class="q4-left">
+          <div class="q4-char">${d.char}</div>
+          <div class="q4-py">${d.py}</div>
+        </div>
+        <div class="q4-right">
+          <div class="q4-num">Câu ${i+1} / ${Q4_DATA.length}</div>
+          <div class="q4-opts">
+            ${shuffled.map(o => `<button class="q4-opt" onclick="ansQ4(${i},'${o.replace(/'/g,"\\'")}',this)">${o}</button>`).join('')}
+          </div>
+          <div class="q4-fb" id="q4fb${i}"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function ansQ4(idx, chosen, btn) {
+  const card = document.getElementById('q4c'+idx);
+  if (card.dataset.done) return;
+  card.dataset.done = '1';
+  const d  = Q4_DATA[idx];
+  const ok = chosen === d.ans;
+  addScore('q4', ok);
+  card.querySelectorAll('.q4-opt').forEach(b => {
+    b.classList.add('disabled');
+    if (b.textContent === d.ans) b.classList.add('correct');
+    else if (b === btn && !ok) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('q4fb'+idx);
+  fb.className = 'q4-fb show ' + (ok ? 'ok' : 'err');
+  fb.innerHTML = ok
+    ? `✅ <strong>Chính xác!</strong> ${d.explain}`
+    : `❌ <strong>Chưa đúng.</strong> Đáp án: <strong>${d.ans}</strong>. ${d.explain}`;
+}
+
+// ============================================================
+//  RESET
+// ============================================================
+function resetAll() {
+  gCorrect = 0; gWrong = 0; gDone = 0;
+  updateDashboard();
+  buildQ1(); buildQ2(); buildQ3(); buildQ4();
+  ['q1','q2','q3','q4'].forEach(updateSectionProgress);
+}
+
+function resetSection() {
+  const sec = currentSection;
+  const s = sectionScores[sec];
+  gCorrect -= s.c; gWrong -= s.w; gDone -= s.d;
+  if (gCorrect < 0) gCorrect = 0;
+  if (gWrong   < 0) gWrong   = 0;
+  if (gDone    < 0) gDone    = 0;
+  updateDashboard();
+  if (sec === 'q1') buildQ1();
+  if (sec === 'q2') buildQ2();
+  if (sec === 'q3') buildQ3();
+  if (sec === 'q4') buildQ4();
+}
+
+// ============================================================
+//  SCROLL & KEYBOARD
+// ============================================================
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 10);
+  const btn = document.getElementById('scrollTop');
+  if (btn) btn.classList.toggle('visible', window.scrollY > 300);
+  const bar = document.getElementById('readingBar');
+  if (bar) {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = h > 0 ? (window.scrollY/h*100)+'%' : '0%';
+  }
+}, { passive: true });
+
+document.addEventListener('keydown', e => {
+  // Arrow keys: switch tabs
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    const tabs = [...document.querySelectorAll('#navTabs .nav-tab')];
+    const active = tabs.findIndex(t => t.classList.contains('active'));
+    const next = e.key === 'ArrowRight' ? Math.min(active+1, tabs.length-1) : Math.max(active-1, 0);
+    if (next !== active) tabs[next].click();
+  }
+  // Enter: submit Q3
+  if (e.key === 'Enter' && document.activeElement?.classList.contains('q3-input')) {
+    const btn = document.getElementById('q3btn');
+    if (btn && !btn.disabled) btn.click();
+  }
+});
+
+// ============================================================
+//  INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  buildQ1();
+  buildQ2();
+  buildQ3();
+  buildQ4();
+});
 </script>
 </body>
 </html>
